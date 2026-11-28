@@ -10,7 +10,7 @@
     "db:stop": "./scripts/db.sh stop",
     "dev:backend": "npm run dev -w backend",
     "dev:frontend": "npm run dev -w frontend",
-    "dev": "npm run db:start; (npm run dev -w backend & npm run dev -w frontend & wait)",
+    "dev": "node scripts/dev.mjs",
     "seed": "npm run seed -w backend",
     "typecheck": "npm run typecheck -w backend && npx -w frontend tsc --noEmit",
     "demo": "npm run demo -w backend",
