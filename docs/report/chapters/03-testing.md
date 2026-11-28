@@ -73,9 +73,9 @@ Deals in fresh produce are made on FreshNest between four types of users, so a m
 
 **End-to-end testing with Selenium:**
 
-- **Tools:** Selenium WebDriver controls Google Chrome (without a window by default; `SHOW=1` shows it), and Vitest runs the 8 flows in `backend/test/e2e`.
+- **Tools:** Selenium WebDriver controls Google Chrome (without a window by default; `SHOW=1` shows it), and Vitest runs the 7 flows in `backend/test/e2e`.
 - **Method:** each flow does what a user does: it opens pages, types into the fields, chooses from the lists and clicks the buttons. It then waits for the expected message on the page and checks the result in the database with Prisma. Flows 2 to 5 follow one lot from the farmer to the transport offer. The phone flow sets Chrome to a 375-pixel-wide phone screen. A screenshot of every step is saved.
-- **Data:** the test listing, its deal and offer, and a test dealer made for the admin flow are deleted after the run. The demo accounts use English during the run and get their own language back afterwards.
+- **Data:** the test listing, its deal and offer, and a test dealer made for the admin flow are deleted after the run.
 - **Command:** `npm run test:e2e`.
 
 **Static testing:**
@@ -108,7 +108,7 @@ Table 3.1: Test environment
 **Pass criteria:**
 
 - Each test step should return the expected status code, while the response and the database should show the expected result.
-- 100% of the 81 Vitest test cases, the 119 Postman assertions and the 8 Selenium flows pass in one run.
+- 100% of the 81 Vitest test cases, the 119 Postman assertions and the 7 Selenium flows pass in one run.
 - TypeScript check succeeds with no errors.
 
 **Fail criteria:**
@@ -179,12 +179,11 @@ Table 3.3: End-to-end test cases (Selenium)
 | E2E-04 | Buy Now (FR08) | Dealer clicks Buy Now and confirms | Deal created; listing closed | "Deal FN-… created"; AWAITING_TRANSPORT | PASS |
 | E2E-05 | Transport offer (FR13) | Transport provider opens the deal, enters Tk 3,000 and sends | Offer saved for the dealer to choose | PENDING offer of Tk 3,000 | PASS |
 | E2E-06 | Verification (FR05) | Admin opens a dealer waiting with both documents and approves | Dealer approved | "Approved"; status ACTIVE | PASS |
-| E2E-07 | Language (FR02) | Farmer switches to বাংলা, then back to English | Pages in Bangla and saved to the account; then English again | Bangla headings; language "bn"; English | PASS |
-| E2E-08 | Phone layout | Farmer's home at 375 pixels wide; tap the menu button | Side menu hidden, then slides in | Hidden; open | PASS |
+| E2E-07 | Phone layout | Farmer's home at 375 pixels wide; tap the menu button | Side menu hidden, then slides in | Hidden; open | PASS |
 
 ### 3.4.1 Test Summary
 
-The last run was made on the development computer on 29 November 2026. Vitest executed 81 test cases containing 352 assertions, the Postman collection made 42 requests with 119 assertions, and Selenium completed 8 flows, all of them passing (Table 3.4). The Vitest run took 63 seconds; eight waits of 6.5 seconds each are for the background job, which takes up most of this time. The TypeScript compiler found no errors in the backend or the frontend. Figure 3.1 shows the Vitest run.
+The last run was made on the development computer on 29 November 2026. Vitest executed 81 test cases containing 352 assertions, the Postman collection made 42 requests with 119 assertions, and Selenium completed 7 flows, all of them passing (Table 3.4). The Vitest run took 63 seconds; eight waits of 6.5 seconds each are for the background job, which takes up most of this time. The TypeScript compiler found no errors in the backend or the frontend. Figure 3.1 shows the Vitest run.
 
 Table 3.4: Automated test results
 
@@ -197,7 +196,7 @@ Table 3.4: Automated test results
 | Vitest | API: Phase 4 | Delivery failure and emergency sale | 11 | 55 | 11 | 0 | 20 s |
 | Vitest | API: Phase 5 | Verification, cases and the admin office | 12 | 63 | 12 | 0 | 1 s |
 | Postman | 7 folders | Requests of all four roles (Table 3.5) | 42 requests | 119 | 119 | 0 | 2 s |
-| Selenium | 8 flows | The website in Chrome (Table 3.3) | 8 | 16 | 8 | 0 | 19 s |
+| Selenium | 7 flows | The website in Chrome (Table 3.3) | 7 | 15 | 7 | 0 | 15 s |
 
 ![Figure 3.1: Vitest run with code coverage](screenshots/test-vitest.jpg)
 
@@ -236,4 +235,4 @@ Table 3.6: Defect found and fixed
 
 ## 3.5 Summary
 
-The testing used three tools. Vitest ran 20 unit tests and 61 API test cases against the real API and database, Postman (through Newman) sent 42 requests with 119 checks, and Selenium completed 8 flows in Chrome. All of them passed in the last run, the tests reached 80% of the backend's lines, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved, and the live updates were verified manually in the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.
+The testing used three tools. Vitest ran 20 unit tests and 61 API test cases against the real API and database, Postman (through Newman) sent 42 requests with 119 checks, and Selenium completed 7 flows in Chrome. All of them passed in the last run, the tests reached 80% of the backend's lines, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved, and the live updates were verified manually in the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.

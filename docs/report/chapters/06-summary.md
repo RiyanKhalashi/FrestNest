@@ -16,7 +16,7 @@ FreshNest was designed, built, tested and deployed as a fully operational system
 - Less loss on the road: if a vehicle breaks down, an admin approved emergency sale offers the produce to dealers around the vehicle, widening step by step, and it can start by itself.
 - A complete admin office: verification of documents with case locks; reports, warnings, suspensions and bans; cancellation requests; products and seasons; a group of admins with particular permissions; activity log; analytics and a business model for agricultural companies.
 - Reliable timed rules and live updates: one background job closes bidding, expires offers and creates alerts, and open pages update without refreshing.
-- Automated tests that all pass (81 Vitest unit and API tests, 119 Postman checks and 8 Selenium browser tests), and a deployment on Vercel, Render, Neon and Cloudinary, which updates itself from GitHub, with the Android app built by GitHub Actions.
+- Automated tests that all pass (81 Vitest unit and API tests, 119 Postman checks and 7 Selenium browser tests), and a deployment on Vercel, Render, Neon and Cloudinary, which updates itself from GitHub, with the Android app built by GitHub Actions.
 
 ## 6.3 Project Limitations
 
