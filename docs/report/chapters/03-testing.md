@@ -196,15 +196,15 @@ Table 3.4: Automated test results
 | Vitest | API: Phase 4 | Delivery failure and emergency sale | 11 | 55 | 11 | 0 | 20 s |
 | Vitest | API: Phase 5 | Verification, cases and the admin office | 12 | 63 | 12 | 0 | 1 s |
 | Postman | 7 folders | Requests of all four roles (Table 3.5) | 42 requests | 119 | 119 | 0 | 2 s |
-| Selenium | 7 flows | The website in Chrome (Table 3.3) | 7 | 15 | 7 | 0 | 15 s |
+| Selenium | 7 flows | The website in Chrome (Table 3.3) | 7 | 15 | 7 | 0 | 16 s |
 
 ![Figure 3.1: Vitest run with code coverage](screenshots/test-vitest.jpg)
 
-Vitest also measured which parts of the backend code the tests ran (Figure 3.2): 80.2% of the lines, 69.5% of the statements, 61.2% of the branches and 57.4% of the functions. The business rules in `src/services` reached 99.2% of their lines. The lowest parts are the admin analytics and the vehicle form, which are listed in Section 3.2.2 as not tested automatically.
+Vitest also measured which parts of the backend code the tests ran (Figure 3.2): 79.0% of the lines, 68.3% of the statements, 60.3% of the branches and 57.0% of the functions. The business rules in `src/services` reached 97.3% of their lines. The lowest parts are the admin analytics and the vehicle form, which are listed in Section 3.2.2 as not tested automatically.
 
 ![Figure 3.2: Code coverage report of the backend](screenshots/test-coverage.jpg)
 
-Table 3.5 lists the Postman results for each folder, and Figure 3.3 shows the report written by Newman. The average response time was 30 ms and the slowest was 118 ms.
+Table 3.5 lists the Postman results for each folder, and Figure 3.3 shows the report written by Newman. The average response time was 31 ms and the slowest was 119 ms.
 
 Table 3.5: Postman results by folder
 
@@ -235,4 +235,4 @@ Table 3.6: Defect found and fixed
 
 ## 3.5 Summary
 
-The testing used three tools. Vitest ran 20 unit tests and 61 API test cases against the real API and database, Postman (through Newman) sent 42 requests with 119 checks, and Selenium completed 7 flows in Chrome. All of them passed in the last run, the tests reached 80% of the backend's lines, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved, and the live updates were verified manually in the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.
+The testing used three tools. Vitest ran 20 unit tests and 61 API test cases against the real API and database, Postman (through Newman) sent 42 requests with 119 checks, and Selenium completed 7 flows in Chrome. All of them passed in the last run, the tests reached 79% of the backend's lines, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved, and the live updates were verified manually in the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.
