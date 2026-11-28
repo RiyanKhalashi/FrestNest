@@ -19,3 +19,4 @@ backend/skills-lock.json
 .env*
 coverage/
 backend/test/postman/report.html
+backend/test/e2e/screenshots/

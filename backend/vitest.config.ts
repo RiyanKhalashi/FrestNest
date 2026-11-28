@@ -23,6 +23,8 @@ export default defineConfig({
       { extends: true, test: { name: "unit", include: ["test/unit/**/*.test.ts"] } },
       // real API (started by start-api.ts) + real PostgreSQL with the demo data
       { extends: true, test: { name: "api", include: ["test/phase*.test.ts"], setupFiles: ["test/start-api.ts"], testTimeout: 60_000, hookTimeout: 60_000 } },
+      // Selenium in Chrome against the running website (npm run dev); run with npm run test:e2e
+      { extends: true, test: { name: "e2e", include: ["test/e2e/**/*.test.ts"], testTimeout: 120_000, hookTimeout: 60_000 } },
     ],
   },
 });
