@@ -18,3 +18,4 @@ backend/skills-lock.json
 .vercel
 .env*
 coverage/
+backend/test/postman/report.html
