@@ -17,3 +17,4 @@ backend/skills-lock.json
 .env.deploy
 .vercel
 .env*
+coverage/
