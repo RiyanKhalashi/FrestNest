@@ -2,7 +2,7 @@
 
 ## 3.1 Introduction
 
-Deals in fresh produce are made on FreshNest between four types of users, so a mistake in the rules has an immediate price: a truck that is booked for two different trips, a winning bid that is ignored, a lot sold to two dealers or a deadline that passes the shelf life of the produce. To this end, every build phase was accompanied by testing, rather than leaving it to the end. Automated testing of its business rules was performed at the end of each phase; and one single command was used to run the tests of all phases, and therefore a change in one phase was also tested with the rules of the others. The features tested, the methodology and the passing and failing criteria are discussed in this chapter followed by the test cases and their outcomes.
+Deals in fresh produce are made on FreshNest between four types of users, so a mistake in the rules has an immediate price: a truck that is booked for two different trips, a winning bid that is ignored, a lot sold to two dealers or a deadline that passes the shelf life of the produce. To this end, every build phase was accompanied by testing, rather than leaving it to the end. Automated testing of its business rules was performed at the end of each phase; and one single command was used to run the tests of all phases, and therefore a change in one phase was also tested with the rules of the others. Three tools were used: Vitest for unit and API tests, Postman (run from the command line by Newman) for API requests as a client sends them, and Selenium WebDriver for end-to-end tests of the website in a real Chrome browser. The features tested, the methodology and the passing and failing criteria are discussed in this chapter followed by the test cases and their outcomes.
 
 ## 3.2 Testing Features
 
@@ -30,8 +30,8 @@ Deals in fresh produce are made on FreshNest between four types of users, so a m
 
 ### 3.2.2 Features Not Tested Automatically
 
-- Appearance and action of the pages, such as their layout on phones and live updating via Socket.IO. These were verified by hand in the browser.
-- Profile editing, adding vehicles using the form, logging out and failed logins – none of these have automated testing of their own. Each test script does log in at the beginning.
+- Live updating via Socket.IO and the look of each page. These were verified by hand in the browser. The main flow of each role and the menu at phone width are tested by Selenium (Section 3.3.1).
+- Profile editing and adding vehicles using the form have no automated tests of their own.
 - Market analytics, the CSV export and company subscriptions (FR22).
 - Uploads to Cloudinary, which are only used by the online version. The tests run with the local file storage of the development server.
 - Load and stress testing with multiple users at the same time.
@@ -40,13 +40,17 @@ Deals in fresh produce are made on FreshNest between four types of users, so a m
 
 ### 3.3.1 Test Approach
 
-**Integration (API) testing:**
+**Unit testing (Vitest):**
 
-- **Tools:** 4 TypeScript scripts in `backend/test`, one for each build phase from Phase 2 to Phase 5, using tsx. They utilise the assert module and fetch that come with Node.js - no external test frameworks required.
-- **Method:** each script logs in as demo accounts and sends HTTP requests to the real Express API using real session cookies, in the same way as the website. After each step it checks the status code as well as the response, and then fetches the data from the database using Prisma to verify the data stored.
+- **Tools:** Vitest 5 runs 20 unit tests in `backend/test/unit`. They test the pure functions of the business rules without the API or the database: the visibility suggestion, the vehicle a product needs, the season warnings, the 4-digit handover codes and the conversion between kg, mon and ton.
+
+**Integration (API) testing (Vitest):**
+
+- **Tools:** 4 Vitest files in `backend/test`, one for each build phase from Phase 2 to Phase 5. Before they run, a setup file starts the real FreshNest API, with its background job, inside the test process, so Vitest can also measure which lines of the server code the tests reach (code coverage, with V8).
+- **Method:** each test file logs in as demo accounts and sends HTTP requests to the real Express API using real session cookies, in the same way as the website. After each step it checks the status code as well as the response, and then fetches the data from the database using Prisma to verify the data stored.
 - **Accounts:** ten demo accounts – 1 farmer, 3 dealers (Bogura, Joypurhat, Dhaka), 3 transport providers (with different types of vehicles) and 3 admins with different permissions (including the Super Admin).
-- **Data:** All listings and deals created by each script will be destroyed at the end of the scripts to keep the demo data intact, so the scripts can be run again.
-- **Command:** `npm test` will run the four scripts in sequence. A failed check aborts the current run and sets the test case's result to failure.
+- **Data:** All listings and deals created by each test file will be destroyed at the end to keep the demo data intact, so the tests can be run again.
+- **Command:** `npm test` runs the unit tests and the four API files in order, one file at a time. `npm run test:coverage` does the same and writes the coverage report. A failed check stops that test case and marks it as failed.
 
 **Timed rules:**
 
@@ -59,6 +63,20 @@ Deals in fresh produce are made on FreshNest between four types of users, so a m
 **Security testing:**
 
 - Requests are made as the wrong user: a farmer on admin routes, an admin without permission, a transport provider on another provider's trip/offer, and a pending/suspended or banned user. Private documents and photos are accessed by other users, and without logging in.
+
+**API testing with Postman:**
+
+- **Tools:** a Postman collection of 42 requests in 7 folders, with an environment file that holds the API address and the demo phone numbers. Newman, the command-line runner of Postman, runs the collection and writes an HTML report. The same files can be opened in the Postman app.
+- **Method:** the folders follow a deal from start to end as each role sees it: login and logout, the farmer's listing, the dealer's bids, a dealer far away, the farmer again, the transport provider and the admins. Every request has a test script that checks the status code and the response, and that the answer came in under 2 seconds.
+- **Data:** listings made by the collection are marked "[postman-test]" and deleted after the run.
+- **Command:** `npm run test:postman`.
+
+**End-to-end testing with Selenium:**
+
+- **Tools:** Selenium WebDriver controls Google Chrome (without a window by default; `SHOW=1` shows it), and Vitest runs the 8 flows in `backend/test/e2e`.
+- **Method:** each flow does what a user does: it opens pages, types into the fields, chooses from the lists and clicks the buttons. It then waits for the expected message on the page and checks the result in the database with Prisma. Flows 2 to 5 follow one lot from the farmer to the transport offer. The phone flow sets Chrome to a 375-pixel-wide phone screen. A screenshot of every step is saved.
+- **Data:** the test listing, its deal and offer, and a test dealer made for the admin flow are deleted after the run. The demo accounts use English during the run and get their own language back afterwards.
+- **Command:** `npm run test:e2e`.
 
 **Static testing:**
 
@@ -77,17 +95,20 @@ Table 3.1: Test environment
 | Computer | The development computer, an Apple silicon Mac running macOS |
 | Runtime | Node.js 26.13 |
 | Database | PostgreSQL 18.6 on the same computer, with the demo data |
-| API | The FreshNest Express 5 API on localhost, with the background job running every five seconds |
-| Test tools | tsx 4.23, the Node.js assert module and fetch, Prisma Client 7.10 |
+| API | The FreshNest Express 5 API on localhost, with the background job running every five seconds (started by the Vitest tests themselves; port 4000 for Postman and Selenium) |
+| Website | The Next.js development server on localhost, port 3000 (for Selenium) |
+| Unit and API tests | Vitest 5.1 with V8 coverage, Node.js fetch, Prisma Client 7.10 |
+| Postman tests | Postman collection (format 2.1), run by Newman 6.2 with the htmlextra report |
+| End-to-end tests | Selenium WebDriver 4.54 with Google Chrome 158 |
 | Type check | TypeScript 7.0 compiler |
-| Browser | Google Chrome, for the manual checks |
+| Browser | Google Chrome 158, for Selenium and the manual checks |
 
 ### 3.3.2 Pass/Fail Criteria
 
 **Pass criteria:**
 
 - Each test step should return the expected status code, while the response and the database should show the expected result.
-- 100% of the 61 test cases pass in one run.
+- 100% of the 81 Vitest test cases, the 119 Postman assertions and the 8 Selenium flows pass in one run.
 - TypeScript check succeeds with no errors.
 
 **Fail criteria:**
@@ -95,10 +116,11 @@ Table 3.1: Test environment
 - Any status code that is incorrect, crash or unhandled error.
 - If a user observes or alters something he/she has no right to observe or alter.
 - A timed rule that does not act after its deadline.
+- A page that does not show the expected result, or an element a Selenium step waits for that does not appear within 10 seconds.
 
 ## 3.4 System Testing (Test Cases with Report)
 
-The system test cases are given in Table 3.2. They are supported by the automated tests in the `backend/test` folder that contain 61 test cases in total (Table 3.3). Numbers of the requirements refer to Table 2.1. The status codes are: done – 200, created – 201, invalid input – 400, not allowed – 403, not found/not visible to this user – 404, not possible in the current state – 409, locked by another admin – 423. The final run on 27th November 2026 passed all cases.
+The system test cases are given in Table 3.2. They are supported by the 61 Vitest API test cases in the `backend/test` folder (Table 3.4). Numbers of the requirements refer to Table 2.1. The status codes are: done – 200, created – 201, invalid input – 400, not allowed – 403, not found/not visible to this user – 404, not possible in the current state – 409, locked by another admin – 423. The final run on 29th November 2026 passed all cases.
 
 Table 3.2: System test cases
 
@@ -145,23 +167,68 @@ Table 3.2: System test cases
 | TC-39 | Admin office (FR21) | Duplicate product; calendar without February; pickup limit of −5 kg; admin added, changed and removed | Wrong values refused; valid changes saved and logged | 409, 400, 400; 201, 200, 200 | PASS |
 | TC-40 | Sponsored offer (FR22) | Sponsored seed offer to farmers | Only farmers who opted in receive it | Opted-in farmers only | PASS |
 
+The end-to-end test cases are given in Table 3.3. Each one is a Selenium flow in Google Chrome.
+
+Table 3.3: End-to-end test cases (Selenium)
+
+| ID | Flow | Steps in the browser | Expected output | Actual output | Result |
+|---|---|---|---|---|---|
+| E2E-01 | Login (FR02) | Wrong password; then log in as farmer, dealer, transport provider and admin | Error message; each role opens its own home page | "Wrong phone number or password"; 4 home pages | PASS |
+| E2E-02 | Create listing (FR06) | Farmer chooses Tomato, 1,000 kg at Tk 20/kg, harvest in 3 days, Buy Now Tk 30, and publishes | Safe bidding window shown; listing saved and opened in My Sales | Window shown; OPEN bidding listing in the database | PASS |
+| E2E-03 | Market and bid (FR07, FR08) | Dealer filters Tomato and Bogura, opens the lot and bids Tk 21/kg | Lot in the filtered list; bid placed | Listed; "Bid placed"; bid of Tk 21 saved | PASS |
+| E2E-04 | Buy Now (FR08) | Dealer clicks Buy Now and confirms | Deal created; listing closed | "Deal FN-… created"; AWAITING_TRANSPORT | PASS |
+| E2E-05 | Transport offer (FR13) | Transport provider opens the deal, enters Tk 3,000 and sends | Offer saved for the dealer to choose | PENDING offer of Tk 3,000 | PASS |
+| E2E-06 | Verification (FR05) | Admin opens a dealer waiting with both documents and approves | Dealer approved | "Approved"; status ACTIVE | PASS |
+| E2E-07 | Language (FR02) | Farmer switches to বাংলা, then back to English | Pages in Bangla and saved to the account; then English again | Bangla headings; language "bn"; English | PASS |
+| E2E-08 | Phone layout | Farmer's home at 375 pixels wide; tap the menu button | Side menu hidden, then slides in | Hidden; open | PASS |
+
 ### 3.4.1 Test Summary
 
-The last run was made on the development computer on 27 November 2026. The four scripts executed 61 test cases containing 310 assertions in 58 seconds with all test cases passing (Table 3.3). Eight waits of 6.5 seconds each are for the background job, which takes up most of this time. The TypeScript compiler found no errors in the backend or the frontend.
+The last run was made on the development computer on 29 November 2026. Vitest executed 81 test cases containing 352 assertions, the Postman collection made 42 requests with 119 assertions, and Selenium completed 8 flows, all of them passing (Table 3.4). The Vitest run took 63 seconds; eight waits of 6.5 seconds each are for the background job, which takes up most of this time. The TypeScript compiler found no errors in the backend or the frontend. Figure 3.1 shows the Vitest run.
 
-Table 3.3: Automated test results
+Table 3.4: Automated test results
 
-| Suite | Area | Test cases | Assertions | Passed | Failed | Time |
-|---|---|---|---|---|---|---|
-| Phase 2 | Listings, bidding, offers and deals | 20 | 72 | 20 | 0 | 21 s |
-| Phase 3 | Transport, handover codes and reviews | 18 | 120 | 18 | 0 | 15 s |
-| Phase 4 | Delivery failure and emergency sale | 11 | 55 | 11 | 0 | 21 s |
-| Phase 5 | Verification, cases and the admin office | 12 | 63 | 12 | 0 | 1 s |
-| **Total** | | **61** | **310** | **61** | **0** | **58 s** |
+| Tool | Suite | Area | Test cases | Assertions | Passed | Failed | Time |
+|---|---|---|---|---|---|---|---|
+| Vitest | Unit: rules | Visibility, vehicles, seasons, codes | 16 | 32 | 16 | 0 | 0.01 s |
+| Vitest | Unit: units | kg, mon and ton | 4 | 10 | 4 | 0 | 0.02 s |
+| Vitest | API: Phase 2 | Listings, bidding, offers and deals | 20 | 72 | 20 | 0 | 20 s |
+| Vitest | API: Phase 3 | Transport, handover codes and reviews | 18 | 120 | 18 | 0 | 14 s |
+| Vitest | API: Phase 4 | Delivery failure and emergency sale | 11 | 55 | 11 | 0 | 20 s |
+| Vitest | API: Phase 5 | Verification, cases and the admin office | 12 | 63 | 12 | 0 | 1 s |
+| Postman | 7 folders | Requests of all four roles (Table 3.5) | 42 requests | 119 | 119 | 0 | 2 s |
+| Selenium | 8 flows | The website in Chrome (Table 3.3) | 8 | 16 | 8 | 0 | 19 s |
 
-A defect was also uncovered in the testing which was resolved. Table 3.4 describes it.
+![Figure 3.1: Vitest run with code coverage](screenshots/test-vitest.jpg)
 
-Table 3.4: Defect found and fixed
+Vitest also measured which parts of the backend code the tests ran (Figure 3.2): 80.2% of the lines, 69.5% of the statements, 61.2% of the branches and 57.4% of the functions. The business rules in `src/services` reached 99.2% of their lines. The lowest parts are the admin analytics and the vehicle form, which are listed in Section 3.2.2 as not tested automatically.
+
+![Figure 3.2: Code coverage report of the backend](screenshots/test-coverage.jpg)
+
+Table 3.5 lists the Postman results for each folder, and Figure 3.3 shows the report written by Newman. The average response time was 30 ms and the slowest was 118 ms.
+
+Table 3.5: Postman results by folder
+
+| Folder | What it checks | Requests | Assertions | Result |
+|---|---|---|---|---|
+| 1 Auth | Health check, wrong and empty login, who am I, logout | 8 | 22 | PASS |
+| 2 Farmer | Products, preview, short bidding refused, new listing, farmer cannot bid | 7 | 23 | PASS |
+| 3 Dealer | Market, bids under the base refused, valid bid, leader cannot bid again, anonymous bids, no farmer pages | 7 | 18 | PASS |
+| 4 Dealer (far away) | A Dhaka dealer cannot open a Bogura district listing | 2 | 6 | PASS |
+| 5 Farmer again | Farmer sees the bidder's name; a listing with bids cannot be withdrawn | 3 | 9 | PASS |
+| 6 Transport Provider | Vehicles, request board and trips; no listings or admin pages | 6 | 17 | PASS |
+| 7 Admin | Permission checks, overview, team page for the Super Admin only, logout | 9 | 24 | PASS |
+| **Total** | | **42** | **119** | **PASS** |
+
+![Figure 3.3: Newman report of the Postman collection](screenshots/test-newman.jpg)
+
+Selenium saved a screenshot of each step. Figure 3.4 shows four of them.
+
+![Figure 3.4: Selenium end-to-end tests in Chrome](screenshots/test-selenium.jpg)
+
+A defect was also uncovered in the testing which was resolved. Table 3.6 describes it. The Postman and Selenium tests found no further defects in FreshNest. When they first ran, a few checks failed because of mistakes in the tests themselves (for example, a logged-out request to an admin page returns 401, not 403 as first written); these were corrected in the tests.
+
+Table 3.6: Defect found and fixed
 
 | Date | Defect | Cause | Fix |
 |---|---|---|---|
@@ -169,4 +236,4 @@ Table 3.4: Defect found and fixed
 
 ## 3.5 Summary
 
-The testing primarily employed 61 automated test cases which test the real API and real database. All of them passed in the last run, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved and the pages were verified manually using the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.
+The testing used three tools. Vitest ran 20 unit tests and 61 API test cases against the real API and database, Postman (through Newman) sent 42 requests with 119 checks, and Selenium completed 8 flows in Chrome. All of them passed in the last run, the tests reached 80% of the backend's lines, and there were no TypeScript errors. The test cases include each role together with the rules that are most pertinent for a marketplace of perishable produce: fair bidding, where a single dealer wins; offers and counter offers; transport matching, where no vehicle is double booked; as well as handover codes and the delivery failure process. All the rules are tested with good and bad data. The timed rules were successfully tested with the real background job, and access control for each of the roles was tested. One problem was identified and resolved, and the live updates were verified manually in the browser. How the tested system was released is described in the following chapter, as well as a description of how it is maintained.

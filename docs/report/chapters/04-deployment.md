@@ -26,7 +26,7 @@ The marketplace is just useful when it's online and dependable. This chapter cov
 
 **Purpose:** final tests of the completed system prior to the production release.
 
-- There were no issues found by the TypeScript check and all automated API tests passed (Table 3.3).
+- There were no issues found by the TypeScript check and all automated tests passed (Table 3.4).
 - The security settings were reviewed. Secrets are defined only in Render/Vercel's environment variables, not in the code, and not in Git. A long random signing key was created by Render. SameSite=Lax, Secure and httpOnly are all set in the session cookie. Only the website's address can make API requests or open a live connection (CORS). Private files are handed out only after a permission check, as Cloudinary links that expire after five minutes.
 - The Android app was built and signed with GitHub Actions using a fixed signing key, which means that the next releases install over the existing app.
 
