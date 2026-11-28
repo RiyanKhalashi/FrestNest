@@ -1,0 +1,8 @@
+
+> typecheck
+> npm run typecheck -w backend && npx -w frontend tsc --noEmit
+
+
+> backend@1.0.0 typecheck
+> tsc --noEmit
+

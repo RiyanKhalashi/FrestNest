@@ -1,0 +1,275 @@
+newman
+
+FreshNest API
+
+❏ 1 Auth
+↳ Health check
+  GET http://localhost:4000/api/health [200 OK, 299B, 26ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  ok is true
+
+↳ Login with wrong password is refused
+  POST http://localhost:4000/api/auth/login [401 Unauthorized, 342B, 119ms]
+  ✓  response time under 2 s
+  ✓  status 401
+  ✓  error message
+
+↳ Login with empty fields is refused
+  POST http://localhost:4000/api/auth/login [400 Bad Request, 347B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 400
+
+↳ Not logged in: /auth/me is refused
+  GET http://localhost:4000/api/auth/me [401 Unauthorized, 326B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 401
+
+↳ Log in as farmer
+  POST http://localhost:4000/api/auth/login [200 OK, 1.1kB, 117ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is FARMER
+  ✓  session cookie is set
+
+↳ Who am I
+  GET http://localhost:4000/api/auth/me [200 OK, 823B, 5ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  it is the demo farmer
+  ✓  password hash is never sent
+
+↳ Log out
+  POST http://localhost:4000/api/auth/logout [200 OK, 371B, 3ms]
+  ✓  response time under 2 s
+  ✓  status 200
+
+↳ After logout /auth/me is refused
+  GET http://localhost:4000/api/auth/me [401 Unauthorized, 326B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 401
+
+❏ 2 Farmer
+↳ Log in as farmer
+  POST http://localhost:4000/api/auth/login [200 OK, 1.1kB, 116ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is FARMER
+  ✓  session cookie is set
+
+↳ Product list
+  GET http://localhost:4000/api/meta/products [200 OK, 15.43kB, 4ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  has products
+
+↳ Preview: potato is suggested nationwide
+  POST http://localhost:4000/api/listings/preview [200 OK, 796B, 6ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  suggested scope is NATION
+  ✓  deadline window is valid
+
+↳ Bidding shorter than 12 h is refused
+  POST http://localhost:4000/api/listings [400 Bad Request, 395B, 4ms]
+  ✓  response time under 2 s
+  ✓  status 400
+  ✓  bidEndsAt field has an error
+
+↳ Create a bidding listing (tomato, district)
+  POST http://localhost:4000/api/listings [201 Created, 1.41kB, 15ms]
+  ✓  response time under 2 s
+  ✓  status 201
+  ✓  listing code looks like FN-1234
+  ✓  status is OPEN
+
+↳ My listings include the new one
+  GET http://localhost:4000/api/listings/mine [200 OK, 14.4kB, 15ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  new listing is in the list
+
+↳ Farmer cannot bid
+  POST http://localhost:4000/api/market/cmx0xnrk000rgdl356mvmh1l7/bid [403 Forbidden, 334B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+❏ 3 Dealer
+↳ Log in as dealer (Bogura)
+  POST http://localhost:4000/api/auth/login [200 OK, 1.1kB, 117ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is DEALER
+  ✓  session cookie is set
+
+↳ Market shows the farmer's listing
+  GET http://localhost:4000/api/market [200 OK, 37.22kB, 20ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  listing is visible in the same district
+
+↳ Bid below the base price is refused
+  POST http://localhost:4000/api/market/cmx0xnrk000rgdl356mvmh1l7/bid [400 Bad Request, 360B, 7ms]
+  ✓  response time under 2 s
+  ✓  status 400
+
+↳ Valid bid is accepted
+  POST http://localhost:4000/api/market/cmx0xnrk000rgdl356mvmh1l7/bid [200 OK, 299B, 7ms]
+  ✓  response time under 2 s
+  ✓  status 200
+
+↳ Leader cannot outbid themself
+  POST http://localhost:4000/api/market/cmx0xnrk000rgdl356mvmh1l7/bid [409 Conflict, 340B, 5ms]
+  ✓  response time under 2 s
+  ✓  status 409
+
+↳ Bids are anonymous to dealers
+  GET http://localhost:4000/api/listings/cmx0xnrk000rgdl356mvmh1l7 [200 OK, 1.57kB, 7ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  bidder shown as Dealer #
+
+↳ Dealer cannot open farmer pages
+  GET http://localhost:4000/api/listings/mine [403 Forbidden, 334B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+❏ 4 Dealer (far away)
+↳ Log in as dealer (Dhaka)
+  POST http://localhost:4000/api/auth/login [200 OK, 1.1kB, 116ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is DEALER
+  ✓  session cookie is set
+
+↳ District listing is hidden from a Dhaka dealer
+  GET http://localhost:4000/api/listings/cmx0xnrk000rgdl356mvmh1l7 [404 Not Found, 349B, 7ms]
+  ✓  response time under 2 s
+  ✓  status 404
+
+❏ 5 Farmer again
+↳ Log in as farmer
+  POST http://localhost:4000/api/auth/login [200 OK, 1.1kB, 116ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is FARMER
+  ✓  session cookie is set
+
+↳ Farmer sees the bidder's name
+  GET http://localhost:4000/api/listings/cmx0xnrk000rgdl356mvmh1l7 [200 OK, 1.55kB, 5ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  real name, not Dealer #
+
+↳ Listing with bids cannot be withdrawn
+  POST http://localhost:4000/api/listings/cmx0xnrk000rgdl356mvmh1l7/withdraw [409 Conflict, 381B, 4ms]
+  ✓  response time under 2 s
+  ✓  status 409
+
+❏ 6 Transport Provider
+↳ Log in as transport provider
+  POST http://localhost:4000/api/auth/login [200 OK, 1.11kB, 116ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is TRANSPORTER
+  ✓  session cookie is set
+
+↳ My vehicles
+  GET http://localhost:4000/api/vehicles [200 OK, 1.26kB, 12ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  has approved vehicles
+
+↳ Transport requests board
+  GET http://localhost:4000/api/transport/deals [200 OK, 17.86kB, 7ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  deals is a list
+
+↳ My trips
+  GET http://localhost:4000/api/transport/trips [200 OK, 14.69kB, 17ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  trips is a list
+
+↳ Transport provider cannot create listings
+  POST http://localhost:4000/api/listings [403 Forbidden, 334B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+↳ Transport provider cannot open admin pages
+  GET http://localhost:4000/api/admin/overview [403 Forbidden, 320B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+❏ 7 Admin
+↳ Log in as admin with VERIFY + DEALS
+  POST http://localhost:4000/api/auth/login [200 OK, 1.11kB, 116ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is ADMIN
+  ✓  session cookie is set
+
+↳ Delivery failure queue (DEALS permission)
+  GET http://localhost:4000/api/admin/failures [200 OK, 66.54kB, 35ms]
+  ✓  response time under 2 s
+  ✓  status 200
+
+↳ Products page needs PRODUCTS permission
+  GET http://localhost:4000/api/admin/products [403 Forbidden, 325B, 3ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+↳ Team page is Super Admin only
+  GET http://localhost:4000/api/admin/team [403 Forbidden, 325B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 403
+
+↳ Log in as Super Admin
+  POST http://localhost:4000/api/auth/login [200 OK, 1.09kB, 117ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  role is ADMIN
+  ✓  session cookie is set
+
+↳ Overview
+  GET http://localhost:4000/api/admin/overview [200 OK, 2.07kB, 7ms]
+  ✓  response time under 2 s
+  ✓  status 200
+  ✓  has counts and alerts
+  ✓  at least 3 admins
+
+↳ Team (Super Admin)
+  GET http://localhost:4000/api/admin/team [200 OK, 1.19kB, 3ms]
+  ✓  response time under 2 s
+  ✓  status 200
+
+↳ Log out
+  POST http://localhost:4000/api/auth/logout [200 OK, 371B, 2ms]
+  ✓  response time under 2 s
+  ✓  status 200
+
+↳ Logged out: admin pages are refused
+  GET http://localhost:4000/api/admin/overview [401 Unauthorized, 326B, 1ms]
+  ✓  response time under 2 s
+  ✓  status 401
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                42 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                84 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 3 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               119 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1880ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 177.64kB (approx)                         │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 30ms [min: 1ms, max: 119ms, s.d.: 45ms] │
+└────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,19 @@
+
+ RUN  v5.1.2 /Users/Apple/freshnest/backend
+
+ ✓ |e2e| test/e2e/flows.test.ts (8 tests) 20111ms
+   ✓ Selenium: main user flows in Chrome (8)
+     ✓ 1. login: wrong password shows an error; each role lands on its own dashboard 5181ms
+     ✓ 2. farmer creates a bidding listing 2461ms
+     ✓ 3. dealer filters the Market and places a bid 3104ms
+     ✓ 5. transport provider sees the request and sends an offer 1641ms
+     ✓ 6. admin verifies a pending dealer 1471ms
+     ✓ 7. English ↔ বাংলা switch 1587ms
+     ✓ 8. phone width (375 px): the side menu slides in from the menu button 1535ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  03:39:27
+   Duration  20.38s (tests 99%, import 1%)
+
+JSON report written to /Users/Apple/freshnest/docs/report/test-results/e2e.json

@@ -1,0 +1,59 @@
+
+ RUN  v5.1.2 /Users/Apple/freshnest/backend
+      Coverage enabled with v8
+
+stdout | test/phase2.test.ts
+FreshNest API on http://localhost:4100
+
+(node:25114) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |api| test/phase2.test.ts (20 tests) 20280ms
+   ✓ Phase 2 rules (20)
+     ✓ bidding end → highest bid wins automatically 6541ms
+     ✓ no bids → NO_SALE, relist once as own price 6579ms
+     ✓ offer expiry 6523ms
+stdout | test/phase3.test.ts
+FreshNest API on http://localhost:4100
+
+(node:25140) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |api| test/phase3.test.ts (18 tests) 14527ms
+   ✓ Phase 3 rules (18)
+     ✓ no offers in the window → dealer is told and can extend once 6602ms
+     ✓ counter: dealer can still choose the original price; unanswered counters expire 6675ms
+stdout | test/phase4.test.ts
+FreshNest API on http://localhost:4100
+
+(node:25157) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |api| test/phase4.test.ts (11 tests) 20367ms
+   ✓ Phase 4 rules (11)
+     ✓ highest bid wins → EMERGENCY deal; vehicle can move → same truck delivers 6546ms
+     ✓ vehicle cannot move + farmer chose auto → sale starts by itself; Buy Now → local transport + handover code 6663ms
+     ✓ a failure waiting 30 min alerts admins as urgent 6587ms
+stdout | test/phase5.test.ts
+FreshNest API on http://localhost:4100
+
+(node:25206) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ |api| test/phase5.test.ts (12 tests) 1279ms
+   ✓ Phase 5 rules (12)
+     ✓ verification: new dealer uploads NID + trade licence → appears in A2; re-upload → pending again → approve 367ms
+     ✓ ID documents are private (owner + admins) 379ms
+ ✓ |unit| test/unit/rules.test.ts (16 tests) 13ms
+ ✓ |unit| test/unit/units.test.ts (4 tests) 21ms
+
+ Test Files  6 passed (6)
+      Tests  81 passed (81)
+   Start at  03:38:17
+   Duration  63.05s (tests 91%, import 5%, setup 4%)
+
+JSON report written to /Users/Apple/freshnest/docs/report/test-results/vitest.json
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 68.29% ( 1680/2460 )
+Branches     : 60.31% ( 1126/1867 )
+Functions    : 57.01% ( 317/556 )
+Lines        : 78.99% ( 1350/1709 )
+================================================================================
