@@ -86,45 +86,38 @@ diagrams["gantt-chart"] = () => {
 // ================================================================ Chapter 2: use case diagram
 
 diagrams["use-case"] = () => {
+  // Actors stand on the left and right sides only, and no line has an arrow head.
   const d = new Diagram("Use case diagram");
-  const actor = (name, cx, y) => d.vertex(name, cx - 15, y, 30, 60, S.actor);
-  const uc = (text, cx, cy, w = 190, h = 46) => d.vertex(text, cx - w / 2, cy - h / 2, w, h, S.usecase + (h > 50 ? "fontSize=11;" : ""));
-  const link = (a, b) => d.edge(a, b, "", S.assoc);
-  const include = (a, b) => d.edge(a, b, "«include»", S.include);
-  d.vertex("FreshNest", 170, 110, 800, 1210, "rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=14;");
-
-  // use cases every user has: one row under the User actor, so no line crosses another use case
-  const user = actor("User", 570, 0);
-  ["Register", "Log in", "Reset password by SMS", "Manage profile", "View notifications", "Rate and review", "Report a user"]
-    .forEach((t, i) => link(user, uc(t, 229 + i * 113, 190, 110, 60)));
-
+  const actor = (name, cx, cy) => d.vertex(name, cx - 15, cy - 30, 30, 60, S.actor);
+  const uc = (text, cx, cy, w = 190, h = 46) => d.vertex(text, cx - w / 2, cy - h / 2, w, h, S.usecase);
+  // each line meets its use case on the side facing the actor, so it never cuts through another use case
+  const link = (a, b, side = 0) => d.edge(a, b, "", S.assoc + `entryX=${side};entryY=0.5;exitX=${1 - side};exitY=0.5;`);
+  const include = (a, b) => d.edge(a, b, "«include»", "endArrow=none;dashed=1;html=1;fontSize=11;");
+  d.vertex("FreshNest", 170, 60, 800, 1140, "rounded=0;whiteSpace=wrap;html=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=14;");
   const L = 320, M = 570, R = 820;
-  const farmer = actor("Farmer", 60, 410), dealer = actor("Dealer", 60, 880);
-  const tp = actor("Transport Provider", 1080, 420), admin = actor("Admin", 1080, 860), timer = actor("System Timer", 1080, 1180);
+  const rows = (texts, x, y0) => texts.map((t, i) => uc(t, x, y0 + i * 60));
 
-  const createL = uc("Create listing", L, 330), answer = uc("Answer dealer offers", L, 390), pick = uc("Give pickup code", L, 450), emerg = uc("Start emergency sale", L, 510);
-  const cancel = uc("Cancel deal", 265, 650, 160);
-  const browse = uc("Browse market", L, 760), bid = uc("Place bid or Buy Now", L, 820), offer = uc("Send offer", L, 880), choose = uc("Choose or counter transport", L, 940), deliverCode = uc("Give delivery code", L, 1000);
-  [createL, answer, pick, emerg, cancel].forEach((u) => link(farmer, u));
-  [cancel, browse, bid, offer, choose, deliverCode].forEach((u) => link(dealer, u));
+  // left side: User (use cases every role has), Farmer, Dealer
+  const user = actor("User", 60, 290), farmer = actor("Farmer", 60, 660), dealer = actor("Dealer", 60, 1010);
+  rows(["Register", "Log in", "Reset password by SMS", "Manage profile", "View notifications", "Rate and review", "Report a user"], L, 110).forEach((u) => link(user, u));
+  const [createL, ...farmerRest] = rows(["Create listing", "Answer dealer offers", "Give pickup code", "Start emergency sale"], L, 570);
+  const cancel = uc("Cancel deal", L, 820);
+  [createL, ...farmerRest, cancel].forEach((u) => link(farmer, u));
+  const dealerUc = rows(["Browse market", "Place bid or Buy Now", "Send offer", "Choose or counter transport", "Give delivery code"], L, 890);
+  [cancel, ...dealerUc].forEach((u) => link(dealer, u));
 
-  const vehicles = uc("Manage vehicles", R, 330), find = uc("Find deals", R, 390), send = uc("Send transport offer", R, 450), counter = uc("Answer counter-offer", R, 510), handover = uc("Confirm pickup and delivery", R, 570), failure = uc("Report delivery failure", R, 630);
-  [vehicles, find, send, counter, handover, failure].forEach((u) => link(tp, u));
-  const verify = uc("Verify users and vehicles", R, 740), cancels = uc("Decide cancellation requests", R, 800), reports = uc("Handle reports", R, 860), approve = uc("Approve delivery failure", R, 920), products = uc("Manage products and settings", R, 980), announce = uc("Send announcements", R, 1040), analytics = uc("View analytics", R, 1100);
-  [verify, cancels, reports, approve, products, announce, analytics].forEach((u) => link(admin, u));
-  const close = uc("Close bidding", R, 1170), expire = uc("Expire offers and counters", R, 1230), widen = uc("Widen emergency sale", R, 1290);
-  [close, expire, widen].forEach((u) => link(timer, u));
+  // right side: Transport Provider, Admin, System Timer
+  const tp = actor("Transport Provider", 1080, 260), admin = actor("Admin", 1080, 690), timer = actor("System Timer", 1080, 1080);
+  const tpUc = rows(["Manage vehicles", "Find deals", "Send transport offer", "Answer counter-offer", "Confirm pickup and delivery", "Report delivery failure"], R, 110);
+  tpUc.forEach((u) => link(tp, u, 1));
+  rows(["Verify users and vehicles", "Decide cancellation requests", "Handle reports", "Approve delivery failure", "Manage products and settings", "Send announcements", "View analytics"], R, 510).forEach((u) => link(admin, u, 1));
+  rows(["Close bidding", "Expire offers and counters", "Widen emergency sale"], R, 1020).forEach((u) => link(timer, u, 1));
 
-  include(createL, uc("Suggest scope and deadline", M, 330));
-  include(send, uc("Check vehicle fits the load", M, 450, 180));
-  include(choose, uc("Make handover codes", M, 940, 170));
+  include(createL, uc("Suggest scope and deadline", M, 570, 180));
+  include(tpUc[2], uc("Check vehicle fits the load", M, 230, 180));
+  include(dealerUc[3], uc("Make handover codes", M, 1070, 180));
 
-  // generalisation: every human role is a User
-  const gen = (from, pts) => d.edge(from, user, "", S.general + "edgeStyle=none;", { points: pts });
-  gen(farmer, [[60, 40]]);
-  gen(dealer, [[22, 910], [22, 25]]);
-  gen(tp, [[1080, 40]]);
-  gen(admin, [[1118, 890], [1118, 25]]);
+  d.vertex("Farmer, Dealer, Transport Provider and Admin are all Users, so each of them also has the User use cases.", 170, 1210, 800, 20, S.text + "align=center;fontSize=11;fontStyle=2;");
   return d;
 };
 

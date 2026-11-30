@@ -6,7 +6,7 @@ In this chapter, the process and design of building FreshNest will be explained.
 
 ## 2.2 Functional Requirements
 
-The purpose of giving functional requirements is to state what the system is required to do. Table 2.1 is a list of the 22 functional requirements of FreshNest and to whom they are relevant.
+The purpose of giving functional requirements is to state what the system is required to do. Table 2.1 is a list of the 40 functional requirements of FreshNest and to whom they are relevant.
 
 Table 2.1: Functional requirements
 
@@ -15,25 +15,43 @@ Table 2.1: Functional requirements
 | FR01 | Registration | Farmers, dealers and transport providers register with name, Bangladeshi mobile number, password, district and upazila. Dealers and transport providers also give a business name. | Farmer, Dealer, Transport Provider |
 | FR02 | Login and logout | Users log in with phone number and password. The session lasts seven days and can be ended with logout. | All users |
 | FR03 | Password reset | A user who forgot the password receives a one-time code by SMS through BulkSMSBD and sets a new password. | All users |
-| FR04 | Profile and standing | Users edit their profile and photo, change the password, and see their reviews and their private account standing. | All users |
-| FR05 | Verification | Dealers and transport providers upload an NID and a trade or driving licence. An admin approves, rejects or asks for a clearer document, with a reason. | Admin, Dealer, Transport Provider |
-| FR06 | Create listing | A farmer lists a product with quantity, unit (kg, mon or ton), price, harvest date and photos. The system suggests the visibility scope and a safe deadline from the shelf life. | Farmer |
-| FR07 | Visibility | A listing is shown only to dealers in its scope: the farmer's upazila, the farmer's district with chosen districts, or the whole country. Nearest listings come first. | Dealer, System |
-| FR08 | Open bidding | Dealers bid for the whole lot. A bid must beat the highest bid by the minimum increment. Bidders appear to each other as "Dealer #1", "Dealer #2". An optional Buy Now price ends the bidding at once. | Dealer |
-| FR09 | Close bidding | When the deadline passes, the highest bid wins automatically and a deal is created. Without bids, the farmer may relist once. | System |
-| FR10 | Own-price offers | Dealers offer a quantity, a price and a reply time. The farmer accepts, rejects or counters once. Each accepted offer becomes a deal and the remaining quantity goes down. | Farmer, Dealer |
-| FR11 | Cancel a deal | The farmer or the dealer cancels with a reason. Before transport is booked the deal is cancelled at once; after that only with admin approval. | Farmer, Dealer, Admin |
-| FR12 | Vehicles | Transport providers add vehicles with type, capacity, facility and registration paper. An admin approves each vehicle. | Transport Provider, Admin |
-| FR13 | Transport offers | Transport providers find deals by pickup district and upazila and offer one vehicle with a price, pickup time and delivery time. Only a vehicle with enough capacity and the right facility, and free at that time, can be offered. | Transport Provider |
-| FR14 | Choose or counter | The dealer chooses an offer or sends one lower counter-price, which the transport provider can accept within two hours. Booking makes the pickup and delivery codes. | Dealer, Transport Provider |
-| FR15 | Handover codes | The driver enters the farmer's four-digit pickup code at loading and the dealer's delivery code on arrival. Five wrong tries lock the code until an admin resets it. | Transport Provider, Farmer, Dealer |
-| FR16 | Delivery failure | A driver reports a stuck vehicle with reason, photo, produce condition and usable quantity. An admin approves or rejects the report. | Transport Provider, Admin |
-| FR17 | Emergency sale | After approval, an emergency bidding offers the produce to dealers near the vehicle and widens from the upazila to the district and then to neighbouring districts. | Farmer, Dealer, System |
-| FR18 | Ratings and reviews | After a completed deal, the farmer rates the dealer and the transport provider, and the dealer rates the farmer, with stars and a comment. | Farmer, Dealer |
-| FR19 | Reports | Users report another user with a reason from a list, linked to the deal. An admin warns, suspends, dismisses or hides a review. | All users, Admin |
-| FR20 | Notifications and live updates | Users get in-app notifications in a bell menu, and open pages update without refreshing. | All users |
-| FR21 | Admin team and settings | The Super Admin adds admins with permissions. Admins manage the product list, season months and other settings; every admin action is logged. | Admin |
-| FR22 | Analytics and business | Admins see market analytics by upazila (with CSV export) and platform charts, manage company subscriptions and send announcements, including sponsored offers to farmers who agreed to receive them. | Admin |
+| FR04 | Profile management | Users edit their profile and photo and change the password. | All users |
+| FR05 | Account standing | Each user sees their reviews and a private account standing that shows warnings and suspensions. Other users cannot see the standing. | All users |
+| FR06 | Document upload | Dealers upload an NID and a trade licence; transport providers upload an NID and a driving licence. Farmers need no documents and their account opens at once. | Dealer, Transport Provider |
+| FR07 | Verification | An admin approves, rejects or asks for a clearer document, with a reason. An account waiting for verification cannot trade. | Admin, Dealer, Transport Provider |
+| FR08 | Product selection | A farmer picks the product from a list kept by the admins. Each product has a shelf life that is used for the suggestions. | Farmer |
+| FR09 | Create listing | A farmer lists a product with quantity, price, harvest date and photos. | Farmer |
+| FR10 | Units | The farmer picks kg, mon or ton for each listing. Quantities are stored in kg and shown to everyone in the farmer's unit. | Farmer, Dealer |
+| FR11 | Scope and deadline suggestion | The system suggests the visibility scope and a safe deadline from the shelf life and the harvest date. A bidding shorter than 12 hours is refused. | Farmer, System |
+| FR12 | Visibility | A listing is shown only to dealers in its scope: the farmer's upazila, the farmer's district with chosen districts, or the whole country. Nearest listings come first. | Dealer, System |
+| FR13 | Market filters | Dealers filter the market by product, district and upazila. Each option shows how many listings it has. | Dealer |
+| FR14 | Selling mode | For each listing the farmer chooses open bidding or an own price with dealer offers. | Farmer |
+| FR15 | Open bidding | Dealers bid for the whole lot. A bid must beat the highest bid by the minimum increment, and the leading dealer cannot bid again. Bidders appear to each other as "Dealer #1", "Dealer #2". | Dealer |
+| FR16 | Buy Now | An optional Buy Now price ends the bidding at once. When two dealers press it at the same moment, only one deal is made. | Dealer |
+| FR17 | Close bidding and relist | When the deadline passes, the highest bid wins automatically and a deal is created. Without bids, the farmer may relist once with a new price or mode. | System, Farmer |
+| FR18 | Own-price offers | Dealers offer a quantity, a price and a reply time, one offer per dealer. Each accepted offer becomes a deal and the remaining quantity goes down. | Farmer, Dealer |
+| FR19 | Counter-offer to a dealer | The farmer accepts, rejects or counters a dealer's offer once. The dealer answers the counter. | Farmer, Dealer |
+| FR20 | Offer expiry | An offer that is not answered within its reply time expires by itself. | System |
+| FR21 | Cancel a deal | The farmer or the dealer cancels with a reason. Before transport is booked the deal is cancelled at once and the quantity goes back on sale. | Farmer, Dealer |
+| FR22 | Cancellation requests | After transport is booked, a cancellation becomes a request that an admin approves or rejects. Only one request can be open at a time. | Farmer, Dealer, Admin |
+| FR23 | Vehicles | Transport providers add vehicles with type, capacity, facility and registration paper. An admin approves each vehicle. | Transport Provider, Admin |
+| FR24 | Find deals | Transport providers find deals by pickup district and upazila. Only deals that their vehicles can carry, by capacity and facility, are shown. | Transport Provider |
+| FR25 | Transport offers | A transport provider offers one vehicle with a price, pickup time and delivery time. The vehicle must be free at that time, and each provider sends one offer per deal. | Transport Provider |
+| FR26 | Transport offer window | The dealer sets how long transport offers are taken (12 hours by default, never longer than the produce stays safe) and can extend it once. If a provider cancels a booked trip, the deal opens for offers again. | Dealer, System |
+| FR27 | Season tag | Using the season calendar, an offer with a normal vehicle is tagged as cost-saving in the cool months. The system only warns and never blocks an offer. | Dealer, System |
+| FR28 | Choose or counter | The dealer chooses an offer or sends one lower counter-price, which the transport provider can accept within two hours. Booking makes the pickup and delivery codes. | Dealer, Transport Provider |
+| FR29 | Handover codes | The driver enters the farmer's four-digit pickup code at loading and the dealer's delivery code on arrival. Five wrong tries lock the code until an admin resets it. | Transport Provider, Farmer, Dealer |
+| FR30 | Delivery failure report | A driver reports a stuck vehicle with reason, photo, produce condition and usable quantity. Only one report can be open for a deal. | Transport Provider |
+| FR31 | Failure decision | An admin approves or rejects the report with a reason. A report left for 30 minutes sends an urgent alert to the admins. | Admin, System |
+| FR32 | Emergency sale | After approval, the farmer sets the duration and price drop. The emergency bidding offers the produce to dealers near the vehicle and widens from the upazila to the district and then to neighbouring districts. | Farmer, Dealer, System |
+| FR33 | Emergency deal | The highest emergency bid becomes a new deal, delivered by the same vehicle if it can move, or by local transport with a handover code. If the farmer does nothing for 30 minutes, the sale starts by itself. | Dealer, System |
+| FR34 | Ratings and reviews | After a completed deal, the farmer rates the dealer and the transport provider, and the dealer rates the farmer, with stars and a comment. One review per person per deal. | Farmer, Dealer |
+| FR35 | Reports | Users report a trading partner with a reason from a list, linked to the deal, with an optional comment and photo. | All users |
+| FR36 | Warnings, suspensions and bans | An admin warns or suspends a reported user, dismisses the report or hides a fake review. A suspended user cannot trade, and only the Super Admin can lift a ban. | Admin |
+| FR37 | Notifications and live updates | Users get in-app notifications in a bell menu, for example when outbid, and open pages update without refreshing. | All users |
+| FR38 | Admin team | The Super Admin adds admins with permissions. A case being handled by one admin is locked for others, and every admin action is logged. | Admin |
+| FR39 | Products and settings | Admins manage the product list, the season calendar and other settings such as the pickup limits. | Admin |
+| FR40 | Analytics and business | Admins see market analytics by upazila (with CSV export) and platform charts, manage company subscriptions and send announcements, including sponsored offers to farmers who agreed to receive them. | Admin |
 
 ## 2.3 Non-Functional Requirements
 

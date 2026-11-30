@@ -32,7 +32,7 @@ Deals in fresh produce are made on FreshNest between four types of users, so a m
 
 - Live updating via Socket.IO and the look of each page. These were verified by hand in the browser. The main flow of each role and the menu at phone width are tested by Selenium (Section 3.3.1).
 - Profile editing and adding vehicles using the form have no automated tests of their own.
-- Market analytics, the CSV export and company subscriptions (FR22).
+- Market analytics, the CSV export and company subscriptions (FR40).
 - Uploads to Cloudinary, which are only used by the online version. The tests run with the local file storage of the development server.
 - Load and stress testing with multiple users at the same time.
 
@@ -126,46 +126,46 @@ Table 3.2: System test cases
 
 | ID | Scenario | Input | Expected output | Actual output | Result |
 |---|---|---|---|---|---|
-| TC-01 | Registration (FR01, FR05) | New dealer registers; uploads a driving licence, then an NID and a trade licence | Account created; driving licence refused for a dealer; documents complete | 201; 400; complete | PASS |
-| TC-02 | Verification (FR05) | Admin asks for a clearer document with no reason, then with one; dealer uploads again; admin approves | Reason required; status REUPLOAD, then PENDING, then ACTIVE | 400; 200; each status reached | PASS |
-| TC-03 | Pending account (FR05) | A dealer waiting for verification bids | Bid refused | 403 | PASS |
-| TC-04 | Listing rules (FR06) | Potato preview with the harvest in 3 days; bidding that ends in 2 hours | Nationwide scope and a safe deadline suggested; bidding under 12 hours refused | NATION, window given; 400 | PASS |
-| TC-05 | Visibility (FR07) | Bogura listing that adds Joypurhat; dealers in Bogura, Joypurhat and Dhaka | Seen in Bogura and Joypurhat; the Dhaka dealer can neither see nor open it | Shown to both; 404 for Dhaka | PASS |
-| TC-06 | Bid rules (FR08, FR20) | Base Tk 20/kg, step Tk 1: bids of 19 and 21; 21.5 and 22 from a second dealer; the leader bids again | Bids under the base or the step refused; the leading dealer cannot bid again; the outbid dealer is notified | 400, 200, 400, 200, 409; notice | PASS |
-| TC-07 | Anonymous bids (FR08) | A dealer and the farmer open the same listing | Dealers see "Dealer #1", "Dealer #2"; the farmer sees names | As expected | PASS |
-| TC-08 | Buy Now (FR08) | Two dealers use Buy Now one after the other; on a new lot, two at the same moment | One instant deal; the other request refused, also at the same moment | 200 and 409 both times; one deal | PASS |
-| TC-09 | Bidding close (FR09) | Deadline passes with bids of Tk 20 and 20.5; another with no bids, relisted twice | Highest bid wins at the deadline; no bids gives NO_SALE and one relist | Tk 20.5 wins; NO_SALE; 200, 409 | PASS |
-| TC-10 | Offer rules (FR10) | 800 kg, minimum 100 kg, 6 h reply: offers with a 2 h reply, for 50, 900 and 500 kg; a second offer; an edit | Wrong offers refused; one offer per dealer; no edits after the first offer | 400, 400, 400, 201, 409; edit 409 | PASS |
-| TC-11 | Accept and counter (FR10) | Farmer accepts 500 kg while 400 kg is also offered; then counters a 300 kg offer twice | 300 kg left and the 400 kg offer cancelled; one counter only; deal at the counter price | 300 kg left; 200, 409; SOLD | PASS |
-| TC-12 | Offer expiry (FR10) | The reply time of an offer passes | Offer EXPIRED | EXPIRED | PASS |
-| TC-13 | Cancel a deal (FR11) | Dealer cancels with an empty reason, then with one | Reason required; quantity back on sale; farmer notified | 400; 200; 300 kg back | PASS |
-| TC-14 | Units (FR06) | 2,000 kg listed in mon; offers of 2,400 and 400 kg at Tk 21/kg | Stored in kg, shown in mon | Error: 50 mon; notice: Tk 840/mon | PASS |
-| TC-15 | Vehicle matching (FR13) | A 1.5-ton deal; a 150 kg deal in Bogura Sadar | Not offered to a 1-ton pickup; small loads only within or next to the upazila | As expected | PASS |
-| TC-16 | Refrigerated (FR13) | Local strawberries, without and with the farmer asking for a refrigerated vehicle | A pickup is enough without it; with it, refrigerated only and a pickup's offer refused | Shown, then hidden; 400 | PASS |
-| TC-17 | Offer window (FR13) | New deal; brinjal with 3 days left and windows of 24, 5 and 3 h; the farmer tries; a change after an offer | Default 12 h; unsafe or unknown lengths refused; dealer only; then locked | 12 h; 400, 400, 403, 200; 409 | PASS |
-| TC-18 | Transport offers (FR13) | 1-ton vehicle for 1.5 tons; another owner's vehicle; delivery before pickup; a valid offer; a second offer | Wrong offers refused; one offer per provider | 400, 400, 400, 201, 409 | PASS |
-| TC-19 | Season tag (FR13) | A normal truck offer and a refrigerated offer in November | Normal truck tagged cost-saving in winter; refrigerated one untagged | As expected | PASS |
-| TC-20 | Booking (FR14) | Dealer chooses the truck offer | Booked; pickup code to the farmer only, delivery code to the dealer only | As expected | PASS |
-| TC-21 | Double booking (FR13) | The booked truck offered at an overlapping time | Refused | 400 "already booked" | PASS |
-| TC-22 | Late cancel (FR11) | Farmer cancels a booked deal twice; admin approves another such request | Becomes an admin request, one at a time; cancelled after approval | 200, 409; CANCELLED | PASS |
-| TC-23 | Pickup code (FR15) | Wrong code; right code from another provider, then from the driver; a locked code | Tries counted; driver only; IN_TRANSIT; an admin resets the lock | 400; 404; 200; reset to 0 | PASS |
-| TC-24 | Delivery (FR15, FR18) | Driver enters the delivery code; the dealer reviews the provider twice | COMPLETED; one review per person per deal | 200; 200, 409 | PASS |
-| TC-25 | Reopening transport (FR13) | Provider cancels a booked trip; another window ends with no offers and is extended twice | Deal reopens for offers; dealer notified; one extension | Reopened; notice; 200, 409 | PASS |
-| TC-26 | Transport counter (FR14) | On a Tk 3,200 offer: counters of Tk 3,300, from the farmer, of Tk 2,700, then again; provider edits | Lower, by the dealer, once, with 2 hours to answer; no edits meanwhile | 400, 403, 200, 409; 409 | PASS |
-| TC-27 | Counter answered (FR14) | Provider accepts a Tk 2,700 counter; another accepts later; a counter gets no answer | Booked at Tk 2,700; the first acceptance wins; an unanswered counter expires | ACCEPTED; 409; EXPIRED | PASS |
-| TC-28 | Failure report (FR16) | No photo; 1,200 kg usable of 1,000 kg; a valid report; a second report | Wrong reports refused; the deal waits for an admin; one open report | 400, 400, 201, 409 | PASS |
-| TC-29 | Failure decision (FR16) | Admin rejects without and with a reason; driver reports again; admin approves twice | Reason required; trip continues; FAILED after approval, with suggested values for the farmer | 400; 200; 201; 200, 409 | PASS |
-| TC-30 | Emergency sale (FR17) | Sale before approval; after it, 25% off for 950 kg, widened three times | Not before approval; upazila, then district, then neighbouring districts | 404; Tk 27/kg; 3 tiers; 409 | PASS |
-| TC-31 | Emergency deal (FR17) | Highest bid wins; the vehicle can still move | EMERGENCY deal; the same truck delivers | COMPLETED | PASS |
-| TC-32 | Automatic start (FR17) | Vehicle cannot move; no farmer action for 30 minutes; a dealer uses Buy Now | Sale starts by itself; local transport with a handover code | Started; handover trip | PASS |
-| TC-33 | Urgent alert (FR16) | A failure report waits 30 minutes | Urgent alert to the deals admins | URGENT notice; escalated | PASS |
-| TC-34 | Admin permissions (FR21) | Failures, reports, products, team and announcements opened without the permission; a farmer opens failures | Refused | 403; no reports shown | PASS |
+| TC-01 | Registration (FR01, FR06) | New dealer registers; uploads a driving licence, then an NID and a trade licence | Account created; driving licence refused for a dealer; documents complete | 201; 400; complete | PASS |
+| TC-02 | Verification (FR07) | Admin asks for a clearer document with no reason, then with one; dealer uploads again; admin approves | Reason required; status REUPLOAD, then PENDING, then ACTIVE | 400; 200; each status reached | PASS |
+| TC-03 | Pending account (FR07) | A dealer waiting for verification bids | Bid refused | 403 | PASS |
+| TC-04 | Listing rules (FR11) | Potato preview with the harvest in 3 days; bidding that ends in 2 hours | Nationwide scope and a safe deadline suggested; bidding under 12 hours refused | NATION, window given; 400 | PASS |
+| TC-05 | Visibility (FR12) | Bogura listing that adds Joypurhat; dealers in Bogura, Joypurhat and Dhaka | Seen in Bogura and Joypurhat; the Dhaka dealer can neither see nor open it | Shown to both; 404 for Dhaka | PASS |
+| TC-06 | Bid rules (FR15, FR37) | Base Tk 20/kg, step Tk 1: bids of 19 and 21; 21.5 and 22 from a second dealer; the leader bids again | Bids under the base or the step refused; the leading dealer cannot bid again; the outbid dealer is notified | 400, 200, 400, 200, 409; notice | PASS |
+| TC-07 | Anonymous bids (FR15) | A dealer and the farmer open the same listing | Dealers see "Dealer #1", "Dealer #2"; the farmer sees names | As expected | PASS |
+| TC-08 | Buy Now (FR16) | Two dealers use Buy Now one after the other; on a new lot, two at the same moment | One instant deal; the other request refused, also at the same moment | 200 and 409 both times; one deal | PASS |
+| TC-09 | Bidding close (FR17) | Deadline passes with bids of Tk 20 and 20.5; another with no bids, relisted twice | Highest bid wins at the deadline; no bids gives NO_SALE and one relist | Tk 20.5 wins; NO_SALE; 200, 409 | PASS |
+| TC-10 | Offer rules (FR18) | 800 kg, minimum 100 kg, 6 h reply: offers with a 2 h reply, for 50, 900 and 500 kg; a second offer; an edit | Wrong offers refused; one offer per dealer; no edits after the first offer | 400, 400, 400, 201, 409; edit 409 | PASS |
+| TC-11 | Accept and counter (FR18, FR19) | Farmer accepts 500 kg while 400 kg is also offered; then counters a 300 kg offer twice | 300 kg left and the 400 kg offer cancelled; one counter only; deal at the counter price | 300 kg left; 200, 409; SOLD | PASS |
+| TC-12 | Offer expiry (FR20) | The reply time of an offer passes | Offer EXPIRED | EXPIRED | PASS |
+| TC-13 | Cancel a deal (FR21) | Dealer cancels with an empty reason, then with one | Reason required; quantity back on sale; farmer notified | 400; 200; 300 kg back | PASS |
+| TC-14 | Units (FR10) | 2,000 kg listed in mon; offers of 2,400 and 400 kg at Tk 21/kg | Stored in kg, shown in mon | Error: 50 mon; notice: Tk 840/mon | PASS |
+| TC-15 | Vehicle matching (FR24) | A 1.5-ton deal; a 150 kg deal in Bogura Sadar | Not offered to a 1-ton pickup; small loads only within or next to the upazila | As expected | PASS |
+| TC-16 | Refrigerated (FR24) | Local strawberries, without and with the farmer asking for a refrigerated vehicle | A pickup is enough without it; with it, refrigerated only and a pickup's offer refused | Shown, then hidden; 400 | PASS |
+| TC-17 | Offer window (FR26) | New deal; brinjal with 3 days left and windows of 24, 5 and 3 h; the farmer tries; a change after an offer | Default 12 h; unsafe or unknown lengths refused; dealer only; then locked | 12 h; 400, 400, 403, 200; 409 | PASS |
+| TC-18 | Transport offers (FR25) | 1-ton vehicle for 1.5 tons; another owner's vehicle; delivery before pickup; a valid offer; a second offer | Wrong offers refused; one offer per provider | 400, 400, 400, 201, 409 | PASS |
+| TC-19 | Season tag (FR27) | A normal truck offer and a refrigerated offer in November | Normal truck tagged cost-saving in winter; refrigerated one untagged | As expected | PASS |
+| TC-20 | Booking (FR28) | Dealer chooses the truck offer | Booked; pickup code to the farmer only, delivery code to the dealer only | As expected | PASS |
+| TC-21 | Double booking (FR25) | The booked truck offered at an overlapping time | Refused | 400 "already booked" | PASS |
+| TC-22 | Late cancel (FR22) | Farmer cancels a booked deal twice; admin approves another such request | Becomes an admin request, one at a time; cancelled after approval | 200, 409; CANCELLED | PASS |
+| TC-23 | Pickup code (FR29) | Wrong code; right code from another provider, then from the driver; a locked code | Tries counted; driver only; IN_TRANSIT; an admin resets the lock | 400; 404; 200; reset to 0 | PASS |
+| TC-24 | Delivery (FR29, FR34) | Driver enters the delivery code; the dealer reviews the provider twice | COMPLETED; one review per person per deal | 200; 200, 409 | PASS |
+| TC-25 | Reopening transport (FR26) | Provider cancels a booked trip; another window ends with no offers and is extended twice | Deal reopens for offers; dealer notified; one extension | Reopened; notice; 200, 409 | PASS |
+| TC-26 | Transport counter (FR28) | On a Tk 3,200 offer: counters of Tk 3,300, from the farmer, of Tk 2,700, then again; provider edits | Lower, by the dealer, once, with 2 hours to answer; no edits meanwhile | 400, 403, 200, 409; 409 | PASS |
+| TC-27 | Counter answered (FR28) | Provider accepts a Tk 2,700 counter; another accepts later; a counter gets no answer | Booked at Tk 2,700; the first acceptance wins; an unanswered counter expires | ACCEPTED; 409; EXPIRED | PASS |
+| TC-28 | Failure report (FR30) | No photo; 1,200 kg usable of 1,000 kg; a valid report; a second report | Wrong reports refused; the deal waits for an admin; one open report | 400, 400, 201, 409 | PASS |
+| TC-29 | Failure decision (FR31) | Admin rejects without and with a reason; driver reports again; admin approves twice | Reason required; trip continues; FAILED after approval, with suggested values for the farmer | 400; 200; 201; 200, 409 | PASS |
+| TC-30 | Emergency sale (FR32) | Sale before approval; after it, 25% off for 950 kg, widened three times | Not before approval; upazila, then district, then neighbouring districts | 404; Tk 27/kg; 3 tiers; 409 | PASS |
+| TC-31 | Emergency deal (FR33) | Highest bid wins; the vehicle can still move | EMERGENCY deal; the same truck delivers | COMPLETED | PASS |
+| TC-32 | Automatic start (FR33) | Vehicle cannot move; no farmer action for 30 minutes; a dealer uses Buy Now | Sale starts by itself; local transport with a handover code | Started; handover trip | PASS |
+| TC-33 | Urgent alert (FR31) | A failure report waits 30 minutes | Urgent alert to the deals admins | URGENT notice; escalated | PASS |
+| TC-34 | Admin permissions (FR38) | Failures, reports, products, team and announcements opened without the permission; a farmer opens failures | Refused | 403; no reports shown | PASS |
 | TC-35 | Private files (security) | ID document, failure photo and vehicle document opened by other users or without login | Only the owner, the people in the deal and admins | 200 allowed; 404 others | PASS |
-| TC-36 | Case lock (FR12, FR21) | Super Admin approves a vehicle another admin holds; the lock released by a normal admin, then the Super Admin | Blocked, with the holder's name; only the Super Admin releases a lock | 423; 403; 200; 200 | PASS |
-| TC-37 | Reports (FR19) | Report on someone outside the deal; a valid report; a repeat; warnings without and with a reason; a fake review | Trading partners only; one per deal; reason required; review hidden | 404, 201, 409; 400, 200 | PASS |
-| TC-38 | Suspension and ban (FR19) | Suspended dealer bids; banned dealer opens the site; ban lifted by a normal admin, then the Super Admin | Bid refused; account blocked; only the Super Admin lifts a ban | 403; 403; 403, 200 | PASS |
-| TC-39 | Admin office (FR21) | Duplicate product; calendar without February; pickup limit of −5 kg; admin added, changed and removed | Wrong values refused; valid changes saved and logged | 409, 400, 400; 201, 200, 200 | PASS |
-| TC-40 | Sponsored offer (FR22) | Sponsored seed offer to farmers | Only farmers who opted in receive it | Opted-in farmers only | PASS |
+| TC-36 | Case lock (FR23, FR38) | Super Admin approves a vehicle another admin holds; the lock released by a normal admin, then the Super Admin | Blocked, with the holder's name; only the Super Admin releases a lock | 423; 403; 200; 200 | PASS |
+| TC-37 | Reports (FR35) | Report on someone outside the deal; a valid report; a repeat; warnings without and with a reason; a fake review | Trading partners only; one per deal; reason required; review hidden | 404, 201, 409; 400, 200 | PASS |
+| TC-38 | Suspension and ban (FR36) | Suspended dealer bids; banned dealer opens the site; ban lifted by a normal admin, then the Super Admin | Bid refused; account blocked; only the Super Admin lifts a ban | 403; 403; 403, 200 | PASS |
+| TC-39 | Admin office (FR38, FR39) | Duplicate product; calendar without February; pickup limit of −5 kg; admin added, changed and removed | Wrong values refused; valid changes saved and logged | 409, 400, 400; 201, 200, 200 | PASS |
+| TC-40 | Sponsored offer (FR40) | Sponsored seed offer to farmers | Only farmers who opted in receive it | Opted-in farmers only | PASS |
 
 The end-to-end test cases are given in Table 3.3. Each one is a Selenium flow in Google Chrome.
 
@@ -174,11 +174,11 @@ Table 3.3: End-to-end test cases (Selenium)
 | ID | Flow | Steps in the browser | Expected output | Actual output | Result |
 |---|---|---|---|---|---|
 | E2E-01 | Login (FR02) | Wrong password; then log in as farmer, dealer, transport provider and admin | Error message; each role opens its own home page | "Wrong phone number or password"; 4 home pages | PASS |
-| E2E-02 | Create listing (FR06) | Farmer chooses Tomato, 1,000 kg at Tk 20/kg, harvest in 3 days, Buy Now Tk 30, and publishes | Safe bidding window shown; listing saved and opened in My Sales | Window shown; OPEN bidding listing in the database | PASS |
-| E2E-03 | Market and bid (FR07, FR08) | Dealer filters Tomato and Bogura, opens the lot and bids Tk 21/kg | Lot in the filtered list; bid placed | Listed; "Bid placed"; bid of Tk 21 saved | PASS |
-| E2E-04 | Buy Now (FR08) | Dealer clicks Buy Now and confirms | Deal created; listing closed | "Deal FN-… created"; AWAITING_TRANSPORT | PASS |
-| E2E-05 | Transport offer (FR13) | Transport provider opens the deal, enters Tk 3,000 and sends | Offer saved for the dealer to choose | PENDING offer of Tk 3,000 | PASS |
-| E2E-06 | Verification (FR05) | Admin opens a dealer waiting with both documents and approves | Dealer approved | "Approved"; status ACTIVE | PASS |
+| E2E-02 | Create listing (FR09) | Farmer chooses Tomato, 1,000 kg at Tk 20/kg, harvest in 3 days, Buy Now Tk 30, and publishes | Safe bidding window shown; listing saved and opened in My Sales | Window shown; OPEN bidding listing in the database | PASS |
+| E2E-03 | Market and bid (FR13, FR15) | Dealer filters Tomato and Bogura, opens the lot and bids Tk 21/kg | Lot in the filtered list; bid placed | Listed; "Bid placed"; bid of Tk 21 saved | PASS |
+| E2E-04 | Buy Now (FR16) | Dealer clicks Buy Now and confirms | Deal created; listing closed | "Deal FN-… created"; AWAITING_TRANSPORT | PASS |
+| E2E-05 | Transport offer (FR25) | Transport provider opens the deal, enters Tk 3,000 and sends | Offer saved for the dealer to choose | PENDING offer of Tk 3,000 | PASS |
+| E2E-06 | Verification (FR07) | Admin opens a dealer waiting with both documents and approves | Dealer approved | "Approved"; status ACTIVE | PASS |
 | E2E-07 | Phone layout | Farmer's home at 375 pixels wide; tap the menu button | Side menu hidden, then slides in | Hidden; open | PASS |
 
 ### 3.4.1 Test Summary
