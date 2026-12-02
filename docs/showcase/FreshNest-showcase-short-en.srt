@@ -1,0 +1,95 @@
+1
+00:00:00,478 --> 00:00:06,668
+This is FreshNest, a marketplace that connects farmers, dealers and transporters across Bangladesh.
+
+2
+00:00:07,733 --> 00:00:16,613
+Farmers sell straight to verified dealers, by bidding or at their own price. Transporters compete for each trip, and everything updates live.
+
+3
+00:00:17,561 --> 00:00:22,161
+Chapter one. Karim, a farmer in Bogura, wants to sell his tomatoes.
+
+4
+00:00:23,328 --> 00:00:25,938
+He opens Create listing and picks tomato.
+
+5
+00:00:26,547 --> 00:00:32,447
+Tomatoes spoil fast, so the system suggests his own district. He adds neighbouring Joypurhat too.
+
+6
+00:00:33,051 --> 00:00:36,291
+One click publishes it, and matching dealers are notified.
+
+7
+00:00:37,227 --> 00:00:41,997
+Chapter two. Hasan runs Hasan Traders, a verified dealer in Bogura.
+
+8
+00:00:43,177 --> 00:00:48,067
+He bids twenty-six taka. Bids are anonymous, so others see a number, not his name.
+
+9
+00:00:48,668 --> 00:00:52,218
+When time runs out, the highest bid wins automatically.
+
+10
+00:00:55,472 --> 00:00:59,042
+The deal is created, and both sides are notified at once.
+
+11
+00:01:00,195 --> 00:01:05,875
+Chapter four. Transporters compete for the trip, and the dealer, who pays, chooses.
+
+12
+00:01:07,058 --> 00:01:11,468
+He offers a truck for four thousand five hundred taka, picking up on harvest morning.
+
+13
+00:01:12,065 --> 00:01:17,725
+Hasan compares offers: rating, vehicle, price per kilo and season tags.
+
+14
+00:01:18,336 --> 00:01:22,656
+Karim gets a four-digit pickup code, shared only after loading and weighing.
+
+15
+00:01:23,266 --> 00:01:27,866
+At the shop, Hasan checks the load and gives his delivery code. Deal complete.
+
+16
+00:01:29,680 --> 00:01:35,050
+Chapter five. If a vehicle breaks down, FreshNest saves the load with an emergency sale.
+
+17
+00:01:36,224 --> 00:01:41,234
+Place, reason, usable quantity, whether the van can move, and a photo.
+
+18
+00:01:44,568 --> 00:01:49,968
+Nusrat approves. The Dhaka dealer is told, and Karim is asked to start an emergency sale.
+
+19
+00:01:51,462 --> 00:01:56,692
+In Bogura, Hasan sees the red Emergency tag. A local transporter collects from the van.
+
+20
+00:01:57,303 --> 00:02:01,743
+The overview shows urgent work, platform numbers and automatic alerts.
+
+21
+00:02:02,351 --> 00:02:08,951
+The Business page shows how FreshNest earns: upazila market reports and sponsored offers for agri companies.
+
+22
+00:02:09,587 --> 00:02:12,177
+One click switches the whole interface to Bangla.
+
+23
+00:02:14,046 --> 00:02:17,356
+It is fully responsive, with a slide-in menu on phones.
+
+24
+00:02:01,491 --> 00:02:13,341
+Built with Next.js, Express, PostgreSQL and Socket.io, tested with Vitest, Postman and Selenium. Live at freshnest-bd dot vercel dot app. Thank you for watching.

@@ -25,4 +25,4 @@ scripts/showcase/.venv/
 scripts/showcase/out/
 scripts/showcase/voice-cache/
 scripts/showcase/assets/
-docs/showcase/*.mp4
+docs/showcase/**/*.mp4

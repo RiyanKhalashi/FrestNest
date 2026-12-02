@@ -33,8 +33,8 @@ export const pg = require("pg");
 // ------------------------------------------------------------------ voice (Microsoft Edge neural voices, cached)
 const durFile = path.join(CACHE, "durations.json");
 const durs = fs.existsSync(durFile) ? JSON.parse(fs.readFileSync(durFile, "utf8")) : {};
-export function clipFor(text) {
-  const key = crypto.createHash("sha1").update(`${VOICE}|${RATE}|${text}`).digest("hex").slice(0, 16);
+export function clipFor(text, voice = VOICE, rate = RATE) {
+  const key = crypto.createHash("sha1").update(`${voice}|${rate}|${text}`).digest("hex").slice(0, 16);
   return { key, file: path.join(CACHE, key + ".mp3") };
 }
 export function run(cmd, args, opts = {}) {
@@ -57,15 +57,15 @@ let active = 0;
 const queue = [];
 const slot = () => new Promise((r) => { if (active < 2) { active++; r(); } else queue.push(r); });
 const release = () => { const n = queue.shift(); if (n) n(); else active--; };
-export function tts(text) {
-  const { key, file } = clipFor(text);
+export function tts(text, voice = VOICE, rate = RATE) {
+  const { key, file } = clipFor(text, voice, rate);
   if (fs.existsSync(file) && durs[key]) return Promise.resolve({ file, dur: durs[key] });
   if (!inflight.has(key)) inflight.set(key, (async () => {
     await slot();
     try {
       for (let i = 0; i < 6 && !fs.existsSync(file); i++) {
         const tmp = file.replace(/\.mp3$/, ".part.mp3");
-        const r = await run(EDGE, ["--voice", VOICE, "--rate", RATE, "--text", text, "--write-media", tmp]);
+        const r = await run(EDGE, ["--voice", voice, "--rate=" + rate, "--text", text, "--write-media", tmp]);
         if (r.code === 0 && fs.existsSync(tmp) && fs.statSync(tmp).size > 2000) {
           // Windows may still hold the new file for a moment (e.g. a virus scan): retry the rename
           for (let k = 0; k < 25; k++) { try { fs.renameSync(tmp, file); break; } catch { await sleep(200); } }
@@ -97,8 +97,12 @@ export async function dbConnect() { const c = new pg.Client({ connectionString: 
 
 // ------------------------------------------------------------------ the director
 export class Director {
-  constructor({ fast = false } = {}) {
+  /** lang: caption language (en | bn); voice/rate: the speaking voice; pace: share of the normal pauses and pointer/typing time (0.7 = 30% quicker) */
+  constructor({ fast = false, lang = "en", voice = VOICE, rate = RATE, pace = 1 } = {}) {
     this.fast = fast;
+    this.lang = lang; this.voice = voice; this.rate = rate; this.pace = pace;
+    this.out = path.join(OUT, lang);
+    fs.mkdirSync(this.out, { recursive: true });
     this.kicker = "FreshNest";
     this.cursorOn = false;
     this.cx = 1300; this.cy = 700;
@@ -122,12 +126,13 @@ export class Director {
     await this.page.route(WEB + "/__stage", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: html }));
     await this.page.goto(WEB + "/__stage");
     await this.page.waitForFunction(() => !!window.stage);
+    await this.st((l) => window.stage.lang(l), this.lang);
     await this.page.evaluate(() => document.fonts.ready);
     this.f = this.page.frame({ name: "app" });
   }
   async close() { await this.browser?.close(); }
   st(fn, arg) { return this.page.evaluate(fn, arg); }
-  wait(ms) { return sleep(this.fast ? Math.min(ms, 60) : ms); }
+  wait(ms) { return sleep(this.fast ? Math.min(ms, 60) : ms * this.pace); }
 
   // ---------------------------------------------------------------- recording
   async scene(id, title, fn) {
@@ -138,7 +143,7 @@ export class Director {
   async startScene(id, title) {
     this.sc = { id, title, events: [] };
     if (this.fast) return;
-    const file = path.join(OUT, `scene-${id}.mp4`);
+    const file = path.join(this.out, `scene-${id}.mp4`);
     this.ff = spawn(FFMPEG, ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "pipe:0",
       "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-r", String(FPS), file], { stdio: ["pipe", "ignore", "inherit"] });
     this.ff.stdin.on("error", () => {});
@@ -176,7 +181,7 @@ export class Director {
     this.ff.stdin.end(); await this.ffDone; this.ff = null;
     sc.duration = this.ticks / FPS;
     sc.frameSize = this.frameSize;
-    fs.writeFileSync(path.join(OUT, `scene-${sc.id}.json`), JSON.stringify(sc, null, 1));
+    fs.writeFileSync(path.join(this.out, `scene-${sc.id}.json`), JSON.stringify(sc, null, 1));
     console.log(`  recorded ${sc.id}: ${sc.duration.toFixed(1)} s, ${sc.events.length} lines`);
   }
 
@@ -185,17 +190,17 @@ export class Director {
   async say(text, actions, o = {}) {
     const spoken = o.voice ?? text;
     let clip = null;
-    if (this.fast) this.voiceJobs.push(tts(spoken).catch((e) => console.warn("  " + e.message)));
+    if (this.fast) this.voiceJobs.push(tts(spoken, this.voice, this.rate).catch((e) => console.warn("  " + e.message)));
     else {
-      const c = clipFor(spoken);
+      const c = clipFor(spoken, this.voice, this.rate);
       if (!fs.existsSync(c.file)) this.pause();
-      clip = await tts(spoken);
+      clip = await tts(spoken, this.voice, this.rate);
       this.resume();
     }
     await this.st(([k, t]) => window.stage.caption(k, t), [this.kicker, text]);
     const start = this.elapsed();
     if (clip) this.sc.events.push({ t: start + 0.12, dur: clip.dur, file: path.basename(clip.file), text, kicker: this.kicker, short: !!o.short });
-    const until = start + 0.12 + (clip ? clip.dur : 0) + (o.hold ?? 0.45);
+    const until = start + 0.12 + (clip ? clip.dur : 0) + (o.hold ?? 0.2 + 0.25 * this.pace);
     if (actions) await actions();
     if (!this.fast) while (this.elapsed() < until) await sleep(12);
   }
@@ -226,7 +231,7 @@ export class Director {
       await this.wait(180);
     }
     const dist = Math.hypot(x - this.cx, y - this.cy);
-    const ms = this.fast ? 0 : Math.round(Math.min(950, Math.max(300, 200 + dist * 0.55)));
+    const ms = this.fast ? 0 : Math.round(Math.min(950, Math.max(300, 200 + dist * 0.55)) * this.pace);
     await this.st(([a, b, m]) => window.stage.cursorTo(a, b, m), [x, y, ms]);
     if (ms) await sleep(ms);
     await this.page.mouse.move(x * K, y * K);
@@ -282,7 +287,7 @@ export class Director {
   async type(loc, text, o = {}) {
     await this.click(loc, { after: 120 });
     if (o.clear !== false) await loc.fill("");
-    await loc.pressSequentially(String(text), { delay: this.fast ? 0 : o.delay ?? 55 });
+    await loc.pressSequentially(String(text), { delay: this.fast ? 0 : Math.round((o.delay ?? 55) * this.pace) });
     await this.wait(o.after ?? 300);
   }
   /** Pick an <select> option whose text starts with `text` (native pop-ups do not show in recordings, so the value just changes). */
@@ -359,4 +364,5 @@ export class Director {
 }
 
 /** Title-card markup helpers */
-export const chapter = (n, title, sub) => `<div class="ch"><b>${n}</b>Chapter</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}`;
+export const chapter = (n, title, sub, word = "Chapter", wordFirst = false) =>
+  `<div class="ch">${wordFirst ? `${word}<b>${n}</b>` : `<b>${n}</b>${word}`}</div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}`;

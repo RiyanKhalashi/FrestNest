@@ -1,11 +1,16 @@
 # Showcase video
 
-Records the FreshNest showcase video from the real website: Chrome is driven by a script, each step gets an
-English caption and an AI voice line (Microsoft Edge neural voice), and ffmpeg joins it all into two videos:
+Records the FreshNest showcase video from the real website: Chrome is driven by a script, each step gets a
+caption and an AI voice line (Microsoft Edge neural voices), and ffmpeg joins it all. Two languages:
 
-- `docs/showcase/FreshNest-showcase-full.mp4`: the full tour, one chapter per part of the system
-- `docs/showcase/FreshNest-showcase-short.mp4`: a highlights cut made from the same recording
-- `.srt` subtitles for both, and `docs/showcase/chapters.txt` (chapter start times)
+| | English | Bangla |
+|---|---|---|
+| Full tour | `docs/showcase/FreshNest-showcase-full-en.mp4` | `docs/showcase/FreshNest-showcase-full-bn.mp4` |
+| Short cut | `docs/showcase/FreshNest-showcase-short-en.mp4` | `docs/showcase/FreshNest-showcase-short-bn.mp4` |
+
+Each video has `.srt` subtitles next to it, and `chapters-en.txt` / `chapters-bn.txt` list the chapter start times.
+The website itself is shown in English (chapter 8 shows its Bangla switch); in the Bangla videos the captions,
+title cards and voice are Bangla. `docs/showcase/v1-slower/` holds the first, slower English version.
 
 Your normal database is never touched: the recording uses its own database `freshnest_video`
 (API on port 4100, website on port 3100), rebuilt from the demo data at the start of every run.
@@ -23,20 +28,26 @@ cd ../../frontend && API_URL=http://localhost:4100 NEXT_PUBLIC_SOCKET_URL=http:/
 
 PostgreSQL must be running (service `postgresql-x64-18`). Ports 3100 and 4100 must be free.
 
-## Make the video
+## Make the videos
 
 ```bash
 cd scripts/showcase
-node record.mjs --dry      # optional: runs the whole story fast without recording, makes the voice clips
-node record.mjs            # records every chapter into out/scene-XX.mp4 (about 15 minutes)
-node build.mjs             # joins the chapters, adds voice, chapters and subtitles, writes docs/showcase/
+node voices.mjs bn             # make all voice clips first (the voice service sometimes slows down; it retries)
+node record.mjs --lang bn      # records every chapter into out/bn/scene-XX.mp4 (about 10 minutes)
+node build.mjs --lang bn       # joins the chapters, adds voice, chapters and subtitles, writes docs/showcase/
 ```
 
-- Re-record from one chapter on: `node record.mjs --from 05` (earlier chapters replay quickly to rebuild the data), then `node build.mjs`.
-- Another voice: `VOICE=en-US-AvaMultilingualNeural node record.mjs` (list: `.venv/Scripts/edge-tts --list-voices`).
-- Change what is said or shown: edit the scenes in `record.mjs` (captions are the `d.say(...)` lines;
-  `{ short: true }` puts a line in the short cut).
+Same with `en`. Options:
+- `node record.mjs --lang bn --from 05` re-records from chapter 5 on (earlier chapters replay quickly to rebuild the data).
+- `--pace 0.7` (default) = pauses, pointer moves and typing at 70% of normal time; `--pace 1` is the slower first version.
+- Voices and voice speed are at the top of `lines.mjs` (`VOICES`, `RATE = "+15%"`). Other voices: `.venv/Scripts/edge-tts --list-voices`
+  (Bangla: `bn-BD-NabanitaNeural`, `bn-BD-PradeepNeural`).
 
-Files: `stage.html` (the frame around the website: browser window, captions, title cards, pointer),
-`director.mjs` (recording, voice, pointer and click helpers), `prepare.mjs` + `video-data.ts` (video database and servers),
-`record.mjs` (the storyboard), `build.mjs` (the final videos).
+## What is where
+
+- `lines.mjs`: every caption, label and title card in English and Bangla (`short: true` puts a line in the short cut).
+- `record.mjs`: the storyboard (what happens on screen, in order).
+- `stage.html`: the frame around the website: browser window, captions, chapter cards, pointer, phone view.
+- `director.mjs`: recording, voice, pointer, click and typing helpers.
+- `prepare.mjs` + `video-data.ts`: the video database (demo data + a few extras) and the two servers.
+- `build.mjs`: the finished videos.

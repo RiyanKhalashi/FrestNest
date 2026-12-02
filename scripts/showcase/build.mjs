@@ -1,21 +1,28 @@
 // Joins the recorded scenes, lays the voice-over under them, adds chapter marks and subtitles,
 // and makes two videos in docs/showcase: the full tour and a short highlights cut.
-//   node build.mjs
+//   node build.mjs --lang en | bn
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { FFMPEG, OUT, HERE, ROOT, run } from "./director.mjs";
 
+const argv = process.argv.slice(2);
+const LANG = argv.includes("--lang") ? argv[argv.indexOf("--lang") + 1] : "en";
+const SRC = path.join(OUT, LANG); // the recorded scenes of this language
 const CACHE = path.join(HERE, "voice-cache");
 const DEST = path.join(ROOT, "docs", "showcase");
 const RATE = 48000;
-const SHORT_ONLY = process.argv.includes("--short-only"); // re-cut the short video from the existing full one
+const SHORT_ONLY = argv.includes("--short-only"); // re-cut the short video from the existing full one
+const WORDS = {
+  en: { head: "FreshNest showcase: chapters (English)", full: "Full tour", short: "Short cut" },
+  bn: { head: "FreshNest শোকেস: অধ্যায়সমূহ (বাংলা)", full: "পূর্ণ ভিডিও", short: "ছোট ভিডিও" },
+}[LANG];
 // Lines marked short in record.mjs that are left out of the short cut anyway (to keep it near 4 minutes). Matched by their start.
 const SHORT_DROP = [];
 const HD = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]; // standard HD video colour tags
 fs.mkdirSync(DEST, { recursive: true });
 
-async function ff(args, cwd = OUT) {
+async function ff(args, cwd = SRC) {
   const r = await run(FFMPEG, ["-y", "-hide_banner", "-loglevel", "error", ...args], { cwd });
   if (r.code) throw new Error("ffmpeg " + args.join(" ").slice(0, 300) + "\n" + r.err);
 }
@@ -39,16 +46,16 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 const srt = (cues) => cues.map((c, i) => `${i + 1}\n${stamp(c.a)} --> ${stamp(c.b)}\n${c.text}\n`).join("\n");
 
 // ---------------------------------------------------------------- the timeline
-const scenes = fs.readdirSync(OUT).filter((f) => /^scene-\d\d\.json$/.test(f)).sort().map((f) => JSON.parse(fs.readFileSync(path.join(OUT, f), "utf8")));
-if (!scenes.length) throw new Error("no recorded scenes in " + OUT);
+const scenes = fs.readdirSync(SRC).filter((f) => /^scene-\d\d\.json$/.test(f)).sort().map((f) => JSON.parse(fs.readFileSync(path.join(SRC, f), "utf8")));
+if (!scenes.length) throw new Error("no recorded scenes in " + SRC);
 let total = 0;
 for (const s of scenes) { s.offset = total; total += s.duration; }
 console.log(`${scenes.length} scenes, ${mmss(total)} in total`);
 
-const full = path.join(DEST, "FreshNest-showcase-full.mp4");
+const full = path.join(DEST, `FreshNest-showcase-full-${LANG}.mp4`);
 if (!SHORT_ONLY) {
   // ---------------------------------------------------------------- 1. picture: scenes back to back
-  fs.writeFileSync(path.join(OUT, "concat.txt"), scenes.map((s) => `file 'scene-${s.id}.mp4'`).join("\n"));
+  fs.writeFileSync(path.join(SRC, "concat.txt"), scenes.map((s) => `file 'scene-${s.id}.mp4'`).join("\n"));
   await ff(["-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "full-video.mp4"]);
 
   // ---------------------------------------------------------------- 2. voice: every line at its moment
@@ -61,11 +68,11 @@ if (!SHORT_ONLY) {
     for (let i = 0; i < clip.length && at + i < pcm.length; i++) pcm[at + i] = Math.max(-32768, Math.min(32767, pcm[at + i] + clip[i]));
     cues.push({ a: s.offset + e.t, b: s.offset + e.t + e.dur, text: e.text });
   }
-  writeWav(path.join(OUT, "narration.wav"), pcm);
+  writeWav(path.join(SRC, "narration.wav"), pcm);
 
   // ---------------------------------------------------------------- 3. chapters
-  const meta = [";FFMETADATA1", "title=FreshNest showcase", ...scenes.flatMap((s) => ["[CHAPTER]", "TIMEBASE=1/1000", `START=${Math.round(s.offset * 1000)}`, `END=${Math.round((s.offset + s.duration) * 1000)}`, `title=${s.title}`])];
-  fs.writeFileSync(path.join(OUT, "chapters.txt"), meta.join("\n") + "\n");
+  const meta = [";FFMETADATA1", `title=FreshNest showcase (${LANG === "bn" ? "বাংলা" : "English"})`, ...scenes.flatMap((s) => ["[CHAPTER]", "TIMEBASE=1/1000", `START=${Math.round(s.offset * 1000)}`, `END=${Math.round((s.offset + s.duration) * 1000)}`, `title=${s.title}`])];
+  fs.writeFileSync(path.join(SRC, "chapters.txt"), meta.join("\n") + "\n");
 
   // ---------------------------------------------------------------- 4. the full video
   console.log("encoding the full video…");
@@ -74,7 +81,7 @@ if (!SHORT_ONLY) {
     "-vf", "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=full:out_range=limited,format=yuv420p", ...HD,
     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
     "-movflags", "+faststart", "-shortest", full]);
-  fs.writeFileSync(path.join(DEST, "FreshNest-showcase-full.srt"), srt(cues));
+  fs.writeFileSync(path.join(DEST, `FreshNest-showcase-full-${LANG}.srt`), srt(cues));
 }
 
 // ---------------------------------------------------------------- 5. the short cut: the lines marked short, each with its on-screen action
@@ -98,13 +105,13 @@ for (const [i, g] of joined.entries()) {
   for (const e of g.lines) shortCues.push({ a: st + (g.scene.offset + e.t - g.a), b: st + (g.scene.offset + e.t - g.a) + e.dur, text: e.text });
   st += len;
 }
-fs.writeFileSync(path.join(OUT, "short-concat.txt"), parts.map((p) => `file '${p}'`).join("\n"));
-const short = path.join(DEST, "FreshNest-showcase-short.mp4");
+fs.writeFileSync(path.join(SRC, "short-concat.txt"), parts.map((p) => `file '${p}'`).join("\n"));
+const short = path.join(DEST, `FreshNest-showcase-short-${LANG}.mp4`);
 await ff(["-f", "concat", "-safe", "0", "-i", "short-concat.txt", "-c", "copy", "-movflags", "+faststart", short]);
-fs.writeFileSync(path.join(DEST, "FreshNest-showcase-short.srt"), srt(shortCues));
+fs.writeFileSync(path.join(DEST, `FreshNest-showcase-short-${LANG}.srt`), srt(shortCues));
 
 // ---------------------------------------------------------------- 6. chapter list for the presenter
-const list = ["FreshNest showcase: chapters", "", `Full tour (${mmss(total)})`, ...scenes.map((s) => `  ${mmss(s.offset).padStart(5)}  ${s.title}`), "", `Short cut: ${mmss(st)}`];
-fs.writeFileSync(path.join(DEST, "chapters.txt"), list.join("\n") + "\n");
+const list = [WORDS.head, "", `${WORDS.full} (${mmss(total)})`, ...scenes.map((s) => `  ${mmss(s.offset).padStart(5)}  ${s.title}`), "", `${WORDS.short}: ${mmss(st)}`];
+fs.writeFileSync(path.join(DEST, `chapters-${LANG}.txt`), list.join("\n") + "\n");
 console.log(list.join("\n"));
 console.log(`\nvideos in ${DEST}`);

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>FreshNest showcase stage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* Designed at 1600 x 900 and scaled by 1.2 into a 1920 x 1080 page, so every video frame is native 1080p */
-  :root { --ink: #0E2218; --green: #157347; --lime: #D7EF7F; --mint: #8FE6B4; --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; }
+  :root { --ink: #0E2218; --green: #157347; --lime: #D7EF7F; --mint: #8FE6B4; --font: "Plus Jakarta Sans", "Hind Siliguri", "Segoe UI", system-ui, sans-serif; }
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #07190f; }
   #root { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden; transform: scale(1.2); transform-origin: 0 0;
@@ -24,7 +24,7 @@
   .win { position: absolute; left: 160px; top: 22px; width: 1280px; height: 756px; border-radius: 14px; overflow: hidden; background: #fff;
     box-shadow: 0 44px 90px -34px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.10);
     transition: opacity .55s ease, left .9s cubic-bezier(.65,0,.35,1), top .9s cubic-bezier(.65,0,.35,1), width .9s cubic-bezier(.65,0,.35,1), height .9s cubic-bezier(.65,0,.35,1), border-radius .9s, padding .9s, background .9s; }
-  .win.hide { opacity: 0; }
+  .win.hide { opacity: 0; transition: opacity .4s ease; }
   .bar { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #EEF3EF; border-bottom: 1px solid #DCE5DE; transition: height .6s, opacity .4s; }
   .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
   .url { margin: 0 auto; width: 620px; height: 24px; border-radius: 8px; background: #fff; border: 1px solid #DAE2DC; display: flex; align-items: center; gap: 7px; padding: 0 12px;
@@ -63,7 +63,7 @@
   .brand em, .card em { font-style: normal; background: linear-gradient(92deg, #8FE6B4, #D7EF7F); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   /* ---------- title card ---------- */
-  .card { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .7s ease;
+  .card { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .55s ease;
     background:
       radial-gradient(900px 560px at 50% 38%, rgba(46, 160, 96, .42) 0%, transparent 70%),
       linear-gradient(160deg, #0d3524 0%, #06170f 100%); }
@@ -103,6 +103,15 @@
     box-shadow: 0 0 0 9999px rgba(4, 18, 11, .38), 0 0 26px rgba(242, 201, 76, .55); transition: opacity .35s ease, left .35s, top .35s, width .35s, height .35s; }
   .spot.on { opacity: 1; }
   .spotclip { position: absolute; left: 160px; top: 22px; width: 1280px; height: 756px; overflow: hidden; border-radius: 14px; pointer-events: none; z-index: 25; }
+
+  /* Bangla version: Bangla letters need no letter-spacing or capitals, and a little more line height */
+  #root.bn .cap .k, #root.bn .card .ch, #root.bn .card .box h3 { letter-spacing: 0; text-transform: none; }
+  #root.bn .cap .k { font-size: 14.5px; }
+  #root.bn .cap .t { line-height: 1.5; font-weight: 600; }
+  #root.bn .card h1 { line-height: 1.2; letter-spacing: -.01em; }
+  #root.bn .card p { line-height: 1.6; }
+  #root.bn .card .ch { font-size: 17px; }
+  #root.bn .card .box h3 { font-size: 17px; }
 </style>
 </head>
 <body>
@@ -144,14 +153,21 @@
     try { const l = app.contentWindow.location; if (l.href !== "about:blank") $("path").textContent = l.pathname + (l.search.length < 60 ? l.search : ""); } catch (e) { /* not loaded yet */ }
   }, 150);
 
+  /** keep a caption on two lines: shrink the text a little when it is long */
+  function fit(el) {
+    let size = 23;
+    el.style.fontSize = size + "px";
+    while (size > 17 && el.scrollHeight > 2 * parseFloat(getComputedStyle(el).lineHeight) + 4) { size -= 1; el.style.fontSize = size + "px"; }
+  }
   let cx = 800, cy = 450;
   window.stage = {
     caption(kicker, text) {
       const t = $("txt");
       if ($("line").textContent === text && $("kicker").textContent === kicker) return;
       t.classList.add("out");
-      setTimeout(() => { $("kicker").textContent = kicker; $("line").textContent = text; t.classList.remove("out"); }, 280);
+      setTimeout(() => { $("kicker").textContent = kicker; $("line").textContent = text; fit($("line")); t.classList.remove("out"); }, 280);
     },
+    lang(l) { $("root").classList.toggle("bn", l === "bn"); document.documentElement.lang = l; },
     who(name, color, letter) {
       if (!name) { $("who").style.opacity = 0; return; }
       $("whoName").textContent = name; $("whoDot").textContent = letter; $("whoDot").style.background = color; $("who").style.opacity = 1;
