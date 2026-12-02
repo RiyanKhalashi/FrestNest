@@ -1,0 +1,271 @@
+1
+00:00:00,727 --> 00:00:10,827
+This is FreshNest: a web marketplace that connects farmers, dealers and transport providers across Bangladesh, with an admin team that keeps it safe and fair.
+
+2
+00:00:12,218 --> 00:00:24,098
+Farmers sell fresh produce straight to verified dealers, by open bidding or at their own price. Transporters compete to carry each deal, and every step updates live.
+
+3
+00:00:24,673 --> 00:00:32,833
+In this video we follow one harvest from listing to delivery, see what happens when a truck breaks down, and finish in the admin office.
+
+4
+00:00:33,411 --> 00:00:41,971
+New users choose their role when they sign up. Dealers and transporters also upload documents, which an admin checks before they can trade.
+
+5
+00:00:42,547 --> 00:00:45,707
+Everyone logs in with a phone number and a password.
+
+6
+00:00:47,885 --> 00:00:54,865
+Chapter one. Karim Uddin grows vegetables in Bogura, and today he wants to sell his tomato harvest.
+
+7
+00:00:56,254 --> 00:01:03,524
+His home screen shows his open listings, offers waiting for an answer, active deals, and what he sold this month.
+
+8
+00:01:04,110 --> 00:01:08,040
+He opens Create listing and picks tomato from the product list.
+
+9
+00:01:08,627 --> 00:01:16,037
+FreshNest already knows that tomatoes keep about seven days, and which vehicle they need for short and long trips.
+
+10
+00:01:16,626 --> 00:01:22,596
+He sells by the kilogram. He could also pick mon or ton, and dealers would bid in that unit.
+
+11
+00:01:23,182 --> 00:01:30,662
+He enters twelve hundred kilos at a base price of twenty-five taka per kilo, his harvest date, and a short description.
+
+12
+00:01:31,242 --> 00:01:40,962
+Next: who can see it. Tomatoes spoil quickly, so the system suggests dealers in his own district. Karim also ticks neighbouring Joypurhat.
+
+13
+00:01:41,547 --> 00:01:49,227
+He chooses open bidding. The safe window keeps the deadline early enough for the tomatoes to reach the dealer fresh.
+
+14
+00:01:49,810 --> 00:01:53,790
+An optional Buy Now price lets a dealer take the whole lot at once.
+
+15
+00:01:54,364 --> 00:02:00,934
+The summary shows everything at a glance. One click publishes the listing, and dealers who can see it are notified.
+
+16
+00:02:01,521 --> 00:02:08,761
+It now waits in My Sales, with a bidding countdown. Karim can still edit or withdraw it until the first bid arrives.
+
+17
+00:02:10,183 --> 00:02:16,203
+Chapter two. Hasan Ali runs Hasan Traders, a verified dealer in Bogura.
+
+18
+00:02:17,595 --> 00:02:24,045
+His home screen shows the nearest listings, his bids and his deals. He opens the marketplace.
+
+19
+00:02:24,620 --> 00:02:33,900
+He only sees listings that are open to his area, nearest first. Every filter shows how many listings it has, down to the upazila.
+
+20
+00:02:34,486 --> 00:02:43,646
+Here is Karim's tomato: pickup in Bogura Sadar, harvest in three days, a normal vehicle, and the buyer pays for transport.
+
+21
+00:02:44,218 --> 00:02:51,508
+He bids twenty-six taka per kilo. Bids are anonymous, so other dealers only see a number, not his name.
+
+22
+00:02:52,097 --> 00:02:57,997
+Moments later, another dealer bids higher. Hasan's screen updates live: he has been outbid.
+
+23
+00:02:58,582 --> 00:03:02,272
+He raises his bid to twenty-eight taka and takes the lead again.
+
+24
+00:03:02,846 --> 00:03:08,886
+Let's jump to the end of the bidding. When the time runs out, the highest bid wins automatically.
+
+25
+00:03:14,221 --> 00:03:19,301
+The deal is created, and both Hasan and Karim are notified at once.
+
+26
+00:03:21,048 --> 00:03:27,258
+Chapter three. Farmers can also set their own price, and dealers make offers for the quantity they need.
+
+27
+00:03:28,633 --> 00:03:38,443
+Karim sells potatoes at his own price, by the mon. Hasan offers ten mon at eight hundred and sixty taka per mon, and gives Karim twelve hours to reply.
+
+28
+00:03:40,281 --> 00:03:45,721
+Karim sees the offer on his home screen, with the dealer's real name and a reply timer.
+
+29
+00:03:46,298 --> 00:03:53,758
+He can accept, reject, or send one counter-offer. He counters at his asking price, eight hundred and eighty taka.
+
+30
+00:03:55,607 --> 00:04:03,087
+Hasan accepts the counter. A second deal is created, and the rest of the potatoes stay on sale for other dealers.
+
+31
+00:04:04,519 --> 00:04:13,179
+Chapter four. Every deal needs a vehicle. Transporters compete for the trip, and the dealer, who pays, chooses.
+
+32
+00:04:14,586 --> 00:04:23,796
+Hasan's tomato deal is waiting for transport. He can choose how long transporters have to send offers; the suggestion depends on the shelf life.
+
+33
+00:04:25,645 --> 00:04:35,215
+Rafiq Islam runs Bogura Logistics. He only sees deals that one of his approved vehicles can carry, matched by facility and capacity.
+
+34
+00:04:35,788 --> 00:04:42,548
+He opens the tomato deal and offers a truck for four thousand five hundred taka, with pickup on harvest morning.
+
+35
+00:04:43,121 --> 00:04:50,461
+It is winter, so a normal vehicle is safe and cheaper, and his offer is tagged Cost-saving. He sends it.
+
+36
+00:04:52,420 --> 00:04:59,950
+Back with Hasan, the offers sit side by side: rating, vehicle, price per kilo, and season tags.
+
+37
+00:05:00,528 --> 00:05:06,528
+He sends Rafiq one counter-offer of four thousand taka. Only the price can change.
+
+38
+00:05:08,364 --> 00:05:14,524
+Rafiq sees the counter in My trips. He accepts, and the trip is booked straight away.
+
+39
+00:05:16,379 --> 00:05:23,069
+Karim now has a four-digit pickup code. He gives it to the driver only after the tomatoes are loaded and weighed.
+
+40
+00:05:23,656 --> 00:05:32,246
+He also decides now what happens if delivery fails while he cannot answer: start an emergency sale automatically, or wait for him.
+
+41
+00:05:34,100 --> 00:05:39,110
+At the farm, Rafiq types Karim's pickup code. The tomatoes are now on the road.
+
+42
+00:05:39,695 --> 00:05:46,095
+At the shop, Hasan checks the tomatoes and gives his delivery code. Entering it completes the deal.
+
+43
+00:05:47,942 --> 00:05:54,152
+Finally, everyone rates each other with stars and a short comment. The reviews appear on their profiles.
+
+44
+00:05:55,589 --> 00:06:04,349
+Chapter five. Fresh produce cannot wait. If a vehicle breaks down on the way, FreshNest saves the load with an emergency sale.
+
+45
+00:06:05,740 --> 00:06:14,040
+Rafiq's van, carrying Karim's green chillies to Dhaka, has broken down near Hatikumrul. He reports it from My trips.
+
+46
+00:06:14,619 --> 00:06:22,249
+He gives the place, the reason, how much is still usable, whether the van can move, and a photo as proof.
+
+47
+00:06:26,089 --> 00:06:34,849
+The report reaches the admin office at once, most urgent first, with the photo, the shelf life left, and the transporter's history.
+
+48
+00:06:35,426 --> 00:06:43,106
+Nusrat approves it. The deal is marked failed, the Dhaka dealer is told, and Karim is asked to start an emergency sale.
+
+49
+00:06:44,949 --> 00:06:47,509
+Karim sees it straight away on his home screen.
+
+50
+00:06:48,667 --> 00:06:56,367
+The system suggests a price drop and a short bidding time for the shelf life left. Karim starts the emergency sale.
+
+51
+00:06:56,955 --> 00:07:07,295
+Dealers near the stuck van are told first. Without bids it widens to the whole district, then to neighbouring districts such as Bogura. Karim can also widen it himself.
+
+52
+00:07:09,244 --> 00:07:17,304
+In Bogura, Hasan sees the chillies with a red Emergency tag. If he wins, a local transporter collects them from the van.
+
+53
+00:07:17,894 --> 00:07:22,544
+He places a bid, and produce that would have rotted by the roadside is sold instead.
+
+54
+00:07:23,989 --> 00:07:27,319
+Chapter six. Clear rules keep everyone honest.
+
+55
+00:07:28,717 --> 00:07:38,557
+Hasan wants to cancel Karim's brinjal deal, but transport is already booked. So he can only send a request with a reason, and an admin decides.
+
+56
+00:07:40,409 --> 00:07:51,949
+Joypurhat Fresh cancelled one of Karim's deals because the market price dropped. Karim reports it, picking a reason from a fixed list; the deal is attached automatically.
+
+57
+00:07:53,381 --> 00:07:59,351
+Chapter seven. Admins keep the marketplace safe. Nusrat Jahan is the Super Admin.
+
+58
+00:08:00,728 --> 00:08:10,688
+The overview shows what needs action now, the platform at a glance, and automatic alerts, such as a dealer with three cancellations in thirty days.
+
+59
+00:08:11,279 --> 00:08:23,279
+A new dealer from Sirajganj has uploaded a national ID and a trade licence. Nusrat checks them next to the account history, and approves. The dealer now gets a Verified badge.
+
+60
+00:08:23,868 --> 00:08:34,638
+In Cases she finds Hasan's cancellation request. Every decision needs a written reason. The damage is not confirmed, so she rejects it and the deal continues.
+
+61
+00:08:35,223 --> 00:08:43,213
+Karim's report is under Reports. Nusrat warns Joypurhat Fresh, and the warning is kept in their private account standing.
+
+62
+00:08:43,790 --> 00:08:54,990
+The Business page shows how FreshNest earns money: agricultural companies pay for upazila market reports, and can send sponsored offers to farmers who agree to receive them.
+
+63
+00:08:55,568 --> 00:09:05,498
+Outside simple mode, every tool appears: products and seasons, announcements, analytics, and the admin team with permissions and an activity log.
+
+64
+00:09:06,915 --> 00:09:14,015
+Chapter eight. FreshNest is made for real farmers, in their own language and on their own phones.
+
+65
+00:09:15,410 --> 00:09:21,090
+With one click, farmers, dealers and transporters can switch the whole interface to Bangla.
+
+66
+00:09:21,861 --> 00:09:24,161
+And back to English with the same switch.
+
+67
+00:09:25,118 --> 00:09:30,468
+The website is fully responsive, so it works on any phone, with a slide-in menu.
+
+68
+00:09:34,545 --> 00:09:50,385
+FreshNest is built with Next.js, an Express API, PostgreSQL and Socket.io. It is tested with Vitest, Postman and Selenium, and it is live at freshnest-bd dot vercel dot app. Thank you for watching.

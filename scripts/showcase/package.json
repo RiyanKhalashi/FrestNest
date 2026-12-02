@@ -1,0 +1,9 @@
+{
+  "name": "freshnest-showcase",
+  "private": true,
+  "type": "module",
+  "description": "Records the FreshNest showcase video (Playwright + system Chrome, Edge voice, ffmpeg).",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

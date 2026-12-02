@@ -1,0 +1,95 @@
+1
+00:00:00,727 --> 00:00:10,827
+This is FreshNest: a web marketplace that connects farmers, dealers and transport providers across Bangladesh, with an admin team that keeps it safe and fair.
+
+2
+00:00:12,218 --> 00:00:24,098
+Farmers sell fresh produce straight to verified dealers, by open bidding or at their own price. Transporters compete to carry each deal, and every step updates live.
+
+3
+00:00:25,358 --> 00:00:32,338
+Chapter one. Karim Uddin grows vegetables in Bogura, and today he wants to sell his tomato harvest.
+
+4
+00:00:33,827 --> 00:00:37,757
+He opens Create listing and picks tomato from the product list.
+
+5
+00:00:38,444 --> 00:00:48,164
+Next: who can see it. Tomatoes spoil quickly, so the system suggests dealers in his own district. Karim also ticks neighbouring Joypurhat.
+
+6
+00:00:48,849 --> 00:00:55,419
+The summary shows everything at a glance. One click publishes the listing, and dealers who can see it are notified.
+
+7
+00:00:56,689 --> 00:01:02,709
+Chapter two. Hasan Ali runs Hasan Traders, a verified dealer in Bogura.
+
+8
+00:01:04,201 --> 00:01:11,491
+He bids twenty-six taka per kilo. Bids are anonymous, so other dealers only see a number, not his name.
+
+9
+00:01:12,180 --> 00:01:18,220
+Let's jump to the end of the bidding. When the time runs out, the highest bid wins automatically.
+
+10
+00:01:23,555 --> 00:01:28,635
+The deal is created, and both Hasan and Karim are notified at once.
+
+11
+00:01:30,386 --> 00:01:39,046
+Chapter four. Every deal needs a vehicle. Transporters compete for the trip, and the dealer, who pays, chooses.
+
+12
+00:01:40,553 --> 00:01:47,313
+He opens the tomato deal and offers a truck for four thousand five hundred taka, with pickup on harvest morning.
+
+13
+00:01:47,986 --> 00:01:55,516
+Back with Hasan, the offers sit side by side: rating, vehicle, price per kilo, and season tags.
+
+14
+00:01:56,194 --> 00:02:02,884
+Karim now has a four-digit pickup code. He gives it to the driver only after the tomatoes are loaded and weighed.
+
+15
+00:02:03,571 --> 00:02:09,971
+At the shop, Hasan checks the tomatoes and gives his delivery code. Entering it completes the deal.
+
+16
+00:02:12,507 --> 00:02:21,267
+Chapter five. Fresh produce cannot wait. If a vehicle breaks down on the way, FreshNest saves the load with an emergency sale.
+
+17
+00:02:22,758 --> 00:02:30,388
+He gives the place, the reason, how much is still usable, whether the van can move, and a photo as proof.
+
+18
+00:02:34,328 --> 00:02:42,008
+Nusrat approves it. The deal is marked failed, the Dhaka dealer is told, and Karim is asked to start an emergency sale.
+
+19
+00:02:43,951 --> 00:02:52,011
+In Bogura, Hasan sees the chillies with a red Emergency tag. If he wins, a local transporter collects them from the van.
+
+20
+00:02:52,701 --> 00:03:02,661
+The overview shows what needs action now, the platform at a glance, and automatic alerts, such as a dealer with three cancellations in thirty days.
+
+21
+00:03:03,352 --> 00:03:14,552
+The Business page shows how FreshNest earns money: agricultural companies pay for upazila market reports, and can send sponsored offers to farmers who agree to receive them.
+
+22
+00:03:15,230 --> 00:03:20,910
+With one click, farmers, dealers and transporters can switch the whole interface to Bangla.
+
+23
+00:03:21,781 --> 00:03:27,131
+The website is fully responsive, so it works on any phone, with a slide-in menu.
+
+24
+00:03:03,574 --> 00:03:19,414
+FreshNest is built with Next.js, an Express API, PostgreSQL and Socket.io. It is tested with Vitest, Postman and Selenium, and it is live at freshnest-bd dot vercel dot app. Thank you for watching.

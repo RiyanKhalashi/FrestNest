@@ -20,3 +20,9 @@ backend/skills-lock.json
 coverage/
 backend/test/postman/report.html
 backend/test/e2e/screenshots/
+# showcase video: tools, recordings and the finished videos (scripts/showcase)
+scripts/showcase/.venv/
+scripts/showcase/out/
+scripts/showcase/voice-cache/
+scripts/showcase/assets/
+docs/showcase/*.mp4
