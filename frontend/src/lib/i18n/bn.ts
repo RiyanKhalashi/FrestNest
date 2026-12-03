@@ -214,7 +214,7 @@ export const EXACT: Record<string, string> = {
   "About": "পরিচিতি",
   "Promise": "প্রতিশ্রুতি",
   "Made in Bangladesh": "বাংলাদেশে তৈরি",
-  "© 2026 FreshNest · Final year project": "© ২০২৬ ফ্রেশনেস্ট · ফাইনাল ইয়ার প্রজেক্ট",
+  "© 2026 FreshNest": "© ২০২৬ ফ্রেশনেস্ট",
   "Fresh produce from the field to the dealer: fair prices, verified transport, less waste.": "মাঠ থেকে ডিলার পর্যন্ত তাজা পণ্য: ন্যায্য দাম, যাচাই করা পরিবহন, কম অপচয়।",
   "Everything a harvest needs. Nothing that slows it down.": "ফসলের যা দরকার সব আছে। দেরি করানোর মতো কিছু নেই।",
   "Built around one rule: fresh produce can't wait.": "একটা নিয়মের উপর তৈরি: তাজা পণ্য অপেক্ষা করতে পারে না।",

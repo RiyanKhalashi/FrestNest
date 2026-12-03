@@ -201,7 +201,7 @@ export function Landing() {
     <div><h4>For</h4><ul><li><a href="#roles">Farmers</a></li><li><a href="#roles">Dealers</a></li><li><a href="#roles">Transporters</a></li></ul></div>
     <div><h4>Account</h4><ul><li><Link href="/login">Log in</Link></li><li><Link href="/register">Join free</Link></li></ul></div>
   </div>
-  <div className="hv-bot"><span>© 2026 FreshNest · Final year project</span><span>Made in Bangladesh</span></div>
+  <div className="hv-bot"><span>© 2026 FreshNest</span><span>Made in Bangladesh</span></div>
 </div></footer>
     </div>
   );

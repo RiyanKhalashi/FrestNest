@@ -144,10 +144,10 @@ export const BADGES = {
 const LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.5 8.6 5.5 3.5 5.5 3.5 10.5 7 13 12 13zM12 10.5c0-4 3-7 8.5-7 0 4.8-3.3 7-8.5 7z"/></svg>';
 const chip = (c, t) => `<span class="chip"><i style="background:${c}"></i>${t}</span>`;
 export const INTRO = {
-  en: `<div class="logo"><span class="mk">${LEAF}</span></div><div class="ch">Final year project</div><h1 class="xl">Fresh<em>Nest</em></h1>
+  en: `<div class="logo"><span class="mk">${LEAF}</span></div><h1 class="xl">Fresh<em>Nest</em></h1>
     <p>A fresh-produce marketplace for Bangladesh: from the farm to the dealer, with transport in between.</p>
     <div class="chips">${chip("#1E9E57", "Farmers")}${chip("#E2711D", "Dealers")}${chip("#2B7BE4", "Transporters")}${chip("#12A594", "Admins")}</div>`,
-  bn: `<div class="logo"><span class="mk">${LEAF}</span></div><div class="ch">ফাইনাল ইয়ার প্রজেক্ট</div><h1 class="xl">Fresh<em>Nest</em></h1>
+  bn: `<div class="logo"><span class="mk">${LEAF}</span></div><h1 class="xl">Fresh<em>Nest</em></h1>
     <p>বাংলাদেশের তাজা ফসলের অনলাইন বাজার: খামার থেকে ডিলার পর্যন্ত, মাঝখানে পরিবহন।</p>
     <div class="chips">${chip("#1E9E57", "কৃষক")}${chip("#E2711D", "ডিলার")}${chip("#2B7BE4", "পরিবহন")}${chip("#12A594", "অ্যাডমিন")}</div>`,
 };

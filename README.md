@@ -1,6 +1,6 @@
 # FreshNest
 
-Farm-gate marketplace for Bangladesh: farmers, dealers, transport providers and admins. University final year project.
+Farm-gate marketplace for Bangladesh: farmers, dealers, transport providers and admins.
 
 ## Live
 

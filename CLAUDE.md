@@ -1,4 +1,4 @@
-# FreshNest — university final year project
+# FreshNest
 
 Agricultural marketplace website connecting Farmer, Dealer, Transport Provider and Admin (Bangladesh).
 

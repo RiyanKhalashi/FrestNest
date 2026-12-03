@@ -1,21 +1,21 @@
 1
-00:00:00,478 --> 00:00:06,668
+00:00:00,482 --> 00:00:06,672
 This is FreshNest, a marketplace that connects farmers, dealers and transporters across Bangladesh.
 
 2
-00:00:07,733 --> 00:00:16,613
+00:00:07,747 --> 00:00:16,627
 Farmers sell straight to verified dealers, by bidding or at their own price. Transporters compete for each trip, and everything updates live.
 
 3
-00:00:17,125 --> 00:00:22,595
+00:00:17,132 --> 00:00:22,602
 We follow one harvest from listing to delivery, a breakdown on the road, and the admin office.
 
 4
-00:00:23,109 --> 00:00:28,959
+00:00:23,104 --> 00:00:28,954
 At sign-up, users pick a role. Dealers and transporters upload documents for an admin to check.
 
 5
-00:00:29,470 --> 00:00:32,180
+00:00:29,463 --> 00:00:32,173
 Everyone logs in with a phone number and a password.
 
 6

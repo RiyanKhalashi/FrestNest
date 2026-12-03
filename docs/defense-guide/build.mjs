@@ -295,7 +295,7 @@ function cover() {
       <div class="facts">
         <div><b>What it is</b>Agricultural marketplace for Bangladesh: farmers, dealers, transport providers and admins</div>
         <div><b>Built with</b>Next.js + React (website), Express + Node.js (server), PostgreSQL + Prisma (database), Socket.IO (live updates)</div>
-        <div><b>Made for</b>Preparing for the final year project defense</div>
+        <div><b>Made for</b>Preparing for the project defense</div>
       </div>
       <p class="date">Built from the project code on ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
     </div></section>`;

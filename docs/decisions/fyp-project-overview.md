@@ -1,6 +1,6 @@
 ---
 name: fyp-project-overview
-description: "Final year project website — agri marketplace connecting farmer, dealer, transport provider, admin; agreed core flow"
+description: "FreshNest website — agri marketplace connecting farmer, dealer, transport provider, admin; agreed core flow"
 metadata:
   node_type: memory
   type: project
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-12T19:56:46.130Z
 ---
 
-University final year project (agreed with user, 2026-11-07). Website connecting 4 roles: Farmer, Dealer, Transport Provider, Admin. Context: Bangladesh (64 districts).
+FreshNest (agreed with user, 2026-11-07). Website connecting 4 roles: Farmer, Dealer, Transport Provider, Admin. Context: Bangladesh (64 districts).
 
 Agreed core flow:
 1. Farmer creates profile, then lists products.

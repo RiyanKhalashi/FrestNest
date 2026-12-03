@@ -1,6 +1,6 @@
 ---
 name: fyp-collaboration-workflow
-description: "How the user wants to build their university final year project website — step-by-step, agree each part, then memorize"
+description: "How the user wants to build the FreshNest website — step-by-step, agree each part, then memorize"
 metadata:
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-07T15:21:40.120Z
 ---
 
-The user (university student, DIU) is building a website for their final year project. They share the idea in small steps. For each step: listen to their thought, suggest improvements as their developer, discuss until both agree, then save the finalized decision to memory (one memory per finalized part, linked to [[fyp-project-overview]]).
+The user (university student, DIU) is building the FreshNest website. They share the idea in small steps. For each step: listen to their thought, suggest improvements as their developer, discuss until both agree, then save the finalized decision to memory (one memory per finalized part, linked to [[fyp-project-overview]]).
 
 **Why:** They want to stay in control of the design and make sure every portion is mutually agreed before moving on.
 

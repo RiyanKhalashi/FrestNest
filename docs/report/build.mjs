@@ -327,7 +327,7 @@ while (bodySections.length && !bodySections.at(-1).children.length) bodySections
 const doc = new Document({
   creator: meta.studentName,
   title: meta.title,
-  description: "Final year project report",
+  description: "FreshNest project report",
   features: { updateFields: true },
   pageNumbers: estimatePageNumbers,
   styles: {
