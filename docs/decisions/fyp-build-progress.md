@@ -42,3 +42,5 @@ Since 2026-11-29 tests run in Vitest (see fyp-testing-tools.md): `npm test` = 81
 **Bangla language switch (2026-11-27):** English | বাংলা for farmers, dealers and transporters; admin stays English. Details in `docs/decisions/fyp-bangla-language.md`. Not committed or deployed yet.
 
 **Responsiveness check (2026-11-27):** all pages at 360/768/1024/1280 px in English and Bangla; fixes at the end of `frontend/src/styles/base.css`.
+
+**Find deals district picker (2026-12-03):** on T2 the 64 pickup-district checkboxes were replaced by one dropdown (`frontend/src/components/transport/DistrictPicker.tsx`, styles `.dpick*` in `transporter.css`): the field shows "All districts", one to three names or "N districts"; the panel has a search box, All / None / Only my district and the districts in 3 columns (2 on phones). Same filter behaviour as before. Bangla labels in `bn.ts`. The code guide screenshot was updated; the report figure 5.15 still shows the old list.

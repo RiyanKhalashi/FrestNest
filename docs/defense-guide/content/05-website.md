@@ -260,7 +260,7 @@ My Purchases lists the dealer's offers, bids and deals. Each deal uses the `Deal
 
 The board (screenshot in chapter 13) lists deals that fit the transporter's vehicles, with filters for district, upazila and vehicle need. The offer form:
 
-@code frontend/src/app/transporter/deals/page.tsx 42-52 | async function send()
+@code frontend/src/app/transporter/deals/page.tsx 43-53 | async function send()
 
 The same `send()` either creates a new offer (`POST /api/transport/deals/:id/offers`) or edits the existing one (`PUT /api/transport/offers/:id`). Times typed in the form are converted to ISO text (`toISOString()`), the standard way to send dates. If the server refuses (for example "Truck 31 is already booked for FN-1003 at this time"), the message appears under the right field.
 

@@ -9,6 +9,7 @@ import { useLiveEvent } from "@/lib/live";
 import { useSession } from "@/components/layout/Session";
 import { Empty, FieldErr, ProductIcon, useToast } from "@/components/common/UI";
 import { Route, Fac, CounterAnswer, CounterStatus } from "@/components/transport/TransportParts";
+import { DistrictPicker } from "@/components/transport/DistrictPicker";
 
 interface Board { deals: Trip[]; hidden: { facility: number; local: number }; vehicles: number; districts: { id: number; name: string; upazilas: { id: number; name: string }[] }[]; myDistrictId: number | null }
 
@@ -129,15 +130,14 @@ function Deals() {
   if (!board) return <p className="muted">Loading…</p>;
   const current = board.deals.find((d) => d.id === sel) ?? board.deals[0];
   const blocked = user?.status === "ACTIVE" ? null : user?.status === "PENDING" ? "Your account is waiting for admin verification. You can look, but not send offers yet." : "Your account cannot send new offers right now.";
-  const toggle = (id: number) => setDists((ds) => (ds ?? []).includes(id) ? (ds ?? []).filter((x) => x !== id) : [...(ds ?? []), id]);
 
   return (
     <>
       <div className="head"><div><h1>Find deals</h1><p>Primary deals that one of your vehicles can carry. Pick the pickup districts you want to work in.</p></div><span className="code">Screen T2</span></div>
       <div className="panel" style={{ marginBottom: 16 }}>
-        <div className="pb" style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 12, alignItems: "end" }}>
-          <div className="field" style={{ margin: 0 }}><label>Pickup districts (farmer&apos;s district)</label>
-            <div className="checks" style={{ marginTop: 4, marginBottom: 0 }}>{board.districts.map((d) => <label key={d.id}><input type="checkbox" checked={!dists || dists.includes(d.id)} onChange={() => toggle(d.id)} />{d.name}</label>)}</div></div>
+        <div className="pb" style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr 1fr 1fr", gap: 12, alignItems: "end" }}>
+          <div className="field" style={{ margin: 0 }}><label htmlFor="fd">Pickup districts (farmer&apos;s district)</label>
+            <DistrictPicker id="fd" districts={board.districts} value={dists} mine={board.myDistrictId} onChange={setDists} /></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fu">Pickup upazila</label><select id="fu" value={f.upazilaId} onChange={(e) => setF({ ...f, upazilaId: e.target.value })}><option value="">All upazilas</option>{ups.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fn">Vehicle needed</label><select id="fn" value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })}><option value="">Any I can carry</option><option value="NORMAL">Normal</option><option value="VENTILATED">Ventilated</option><option value="REFRIGERATED">Refrigerated</option></select></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fs">Status</label><select id="fs" value={f.state} onChange={(e) => setF({ ...f, state: e.target.value })}><option value="">All</option><option value="new">Not offered yet</option><option value="mine">My offer sent</option></select></div>
