@@ -95,9 +95,9 @@ The listing statuses are:
 
 ### The marketplace list
 
-@code backend/src/routes/market.ts 14-38 | export const marketRouter
+@code backend/src/routes/market.ts 14-40 | export const marketRouter
 
-Line 15 protects **every** market route at once: signed in, and role `DEALER`. The list query (line 26) combines `visibleTo(me)` with `status: "OPEN"` and the dealer's filters (product, district, upazila, mode, harvested or not). Listings past their shelf life are hidden (line 35). Then it sorts: **nearest first** (default), **newest**, or **ending soon**.
+Line 15 protects **every** market route at once: signed in, and role `DEALER`. The list query (line 28) combines `visibleTo(me)` with `status: "OPEN"` and the dealer's filters (product, farmer's districts, upazila, mode, harvested or not). The dealer may tick **several** districts, so they arrive as one comma list, for example `districtIds=6,26` (line 21). Line 26 turns it into numbers, and line 30 asks for `districtId: { in: [6, 26] }`, so a listing from **any** of them matches; an empty list (the dealer pressed **None**) matches nothing. Listings past their shelf life are hidden (line 37). Then it sorts: **nearest first** (default), **newest**, or **ending soon**.
 
 @shot dealer-market-bid The dealer **Marketplace**. Left: listings the dealer may see, nearest first, with filters on top. Right: a bidding lot of Tomato, 1,000 kg. The highest bid is ৳26.50 per kg and this dealer leads. The next bid must be at least the highest bid plus the minimum raise. **Buy Now** at ৳32.00 per kg ends the bidding at once.
 
@@ -107,7 +107,7 @@ Imagine two dealers press **Buy Now** on the same lot in the same second. Both r
 
 FreshNest prevents it with a **database transaction** and a **row lock**:
 
-@code backend/src/routes/market.ts 60-61 | /** Lock the listing row
+@code backend/src/routes/market.ts 62-63 | /** Lock the listing row
 
 - A **transaction** (`prisma.$transaction(async (tx) => {…})`) groups several database steps so they happen **all or nothing**. If anything fails halfway, every step is undone (*rolled back*).
 - `SELECT … FOR UPDATE` **locks the listing row** until the transaction ends. A second transaction that wants to lock the same row must **wait**. When it continues, it reads the listing again and sees that it is already `SOLD`, so it answers "This listing is already closed" (409).
@@ -117,25 +117,25 @@ FreshNest prevents it with a **database transaction** and a **row lock**:
 
 ### Placing a bid
 
-@code backend/src/routes/market.ts 63-85 | marketRouter.post("/:id/bid"
+@code backend/src/routes/market.ts 65-87 | marketRouter.post("/:id/bid"
 
-1. **Line 64:** the price must be a positive number. Line 66 rounds it to paisa (2 decimals).
-2. **Line 67–68:** start the transaction and lock the listing.
-3. **Line 69:** read the listing **only if this dealer can see it**, together with the current highest bid (`orderBy: { pricePerKg: "desc" }, take: 1`).
-4. **Line 71:** it must be a bidding lot, still open, and the end time not passed.
-5. **Line 73–74:** the minimum is the **highest bid + the minimum raise** (default ৳0.50), or the **base price** for the first bid. A lower bid is refused with the exact minimum in the message. `1e-9` is a tiny tolerance for rounding.
-6. **Line 75:** the leader cannot outbid themselves.
-7. **Line 76:** save the bid. The transaction ends and the lock is released.
-8. **Line 81–82:** notify the farmer ("New bid") and the dealer who was just **outbid**.
-9. **Line 83:** `pingListing(id)` tells every page that shows this listing to reload it, so all dealers see the new highest bid immediately.
+1. **Line 66:** the price must be a positive number. Line 68 rounds it to paisa (2 decimals).
+2. **Line 69–70:** start the transaction and lock the listing.
+3. **Line 71:** read the listing **only if this dealer can see it**, together with the current highest bid (`orderBy: { pricePerKg: "desc" }, take: 1`).
+4. **Line 73:** it must be a bidding lot, still open, and the end time not passed.
+5. **Line 75–76:** the minimum is the **highest bid + the minimum raise** (default ৳0.50), or the **base price** for the first bid. A lower bid is refused with the exact minimum in the message. `1e-9` is a tiny tolerance for rounding.
+6. **Line 77:** the leader cannot outbid themselves.
+7. **Line 78:** save the bid. The transaction ends and the lock is released.
+8. **Line 83–84:** notify the farmer ("New bid") and the dealer who was just **outbid**.
+9. **Line 85:** `pingListing(id)` tells every page that shows this listing to reload it, so all dealers see the new highest bid immediately.
 
 The amounts in the messages are shown in the farmer's unit by `priceText` (for example "৳1,080/mon").
 
 ### Buy Now
 
-@code backend/src/routes/market.ts 87-100 | marketRouter.post("/:id/buy-now"
+@code backend/src/routes/market.ts 89-102 | marketRouter.post("/:id/buy-now"
 
-Buy Now uses the same lock. It is refused when the bidding has already reached the Buy Now price (line 95). Otherwise, inside the **same transaction**, the listing becomes `SOLD` and the deal is created (lines 96–97), so it is impossible to have one without the other. `transportWindowEnd()` sets when the transport offers close (12 hours by default). If the lot was an emergency sale, the delivery is set up specially (chapter 14).
+Buy Now uses the same lock. It is refused when the bidding has already reached the Buy Now price (line 97). Otherwise, inside the **same transaction**, the listing becomes `SOLD` and the deal is created (lines 98–99), so it is impossible to have one without the other. `transportWindowEnd()` sets when the transport offers close (12 hours by default). If the lot was an emergency sale, the delivery is set up specially (chapter 14).
 
 ### Bidders stay anonymous
 

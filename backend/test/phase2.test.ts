@@ -59,6 +59,14 @@ describe("Phase 2 rules", () => {
     expect((await kawran("/listings/" + bidL)).status).toBe(404);
   });
 
+  test("market filter: several farmer districts at once; none chosen shows nothing", async () => {
+    const bogura = (await prisma.district.findUniqueOrThrow({ where: { name: "Bogura" } })).id;
+    const ids = async (q: string) => (await hasan("/market?" + q)).data.listings.map((l: any) => l.id);
+    expect((await ids(`districtIds=${bogura},${joypurhatId}`)).includes(bidL)).toBeTruthy();
+    expect((await ids(`districtIds=${joypurhatId}`)).includes(bidL)).toBeFalsy(); // Karim farms in Bogura
+    expect(await ids("districtIds=")).toEqual([]);
+  });
+
   test("bid below base price is refused; valid bid accepted", async () => {
     expect((await hasan(`/market/${bidL}/bid`, { pricePerKg: 19 })).status).toBe(400);
     expect((await hasan(`/market/${bidL}/bid`, { pricePerKg: 21 })).status).toBe(200);

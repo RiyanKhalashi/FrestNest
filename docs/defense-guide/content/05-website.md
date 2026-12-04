@@ -92,7 +92,7 @@ Line 43: the **demo buttons** are shown only when `NODE_ENV` is not `production`
 
 ### Effects: doing something when the page opens
 
-@code frontend/src/components/marketplace/ListingForm.tsx 52-55 | useEffect(() => {
+@code frontend/src/components/marketplace/ListingForm.tsx 53-56 | useEffect(() => {
 
 `useEffect(fn, [])` runs `fn` **after** the component appears. The empty list `[]` means "only once". Here the Create listing form loads the product list and the farmer's neighbouring upazilas from the API when it opens. With values in the list (for example `[productBody, harvest]`), the effect runs again whenever one of them changes (chapter 26).
 
@@ -174,9 +174,9 @@ The `useRef` trick (lines 22–23, 39–40) always keeps the newest version of `
 
 How the dealer's Marketplace uses them:
 
-@code frontend/src/app/dealer/market/page.tsx 184-197 | const load = useCallback
+@code frontend/src/app/dealer/market/page.tsx 186-200 | const load = useCallback
 
-`load` fetches the list with the chosen filters; `loadDetail` fetches the open listing. Line 196: any `"market"` ping (a listing opened or closed anywhere) reloads the list. Line 197: a ping for the open listing (a new bid) reloads it and the list. This is why a dealer sees another dealer's bid appear **without pressing refresh**.
+`load` fetches the list with the chosen filters (the ticked farmer's districts go as one list, `districtIds=6,26`, line 188); `loadDetail` fetches the open listing. Line 199: any `"market"` ping (a listing opened or closed anywhere) reloads the list. Line 200: a ping for the open listing (a new bid) reloads it and the list. This is why a dealer sees another dealer's bid appear **without pressing refresh**.
 
 > [!TRY]
 > Open the dealer Marketplace in two browser windows signed in as two different dealers (for example a normal window and a private window). Place a bid in one: the other window shows the new highest bid within a second.
@@ -187,26 +187,34 @@ How the dealer's Marketplace uses them:
 
 ### F2 Create listing: the live form
 
-@code frontend/src/components/marketplace/ListingForm.tsx 61-73 | // live suggestion + deadline window
+@code frontend/src/components/marketplace/ListingForm.tsx 62-74 | // live suggestion + deadline window
 
-This effect runs whenever the product, harvest date, visibility or category changes. It waits **250 milliseconds** (`setTimeout`) so that it does not call the server on every key press; if the farmer changes something again in that time, the old timer is cancelled (line 72, the clean-up) and a new one starts. This technique is called **debouncing**. The server's answer then fills in the suggested visibility (unless the farmer already chose one, line 68) and the recommended bidding end time (line 69).
+This effect runs whenever the product, harvest date, visibility or category changes. It waits **250 milliseconds** (`setTimeout`) so that it does not call the server on every key press; if the farmer changes something again in that time, the old timer is cancelled (line 73, the clean-up) and a new one starts. This technique is called **debouncing**. The server's answer then fills in the suggested visibility (unless the farmer already chose one, line 69) and the recommended bidding end time (line 70).
 
-@code frontend/src/components/marketplace/ListingForm.tsx 76-83 | /** switch unit and convert
+@code frontend/src/components/marketplace/ListingForm.tsx 77-84 | /** switch unit and convert
 
 When the farmer switches between kg, mon and ton, the numbers already typed are **converted**, so the real amount stays the same (30 mon becomes 1,200 kg, ৳880 per mon becomes ৳22 per kg). Some products suggest a unit: potato starts in mon.
 
-@code frontend/src/components/marketplace/ListingForm.tsx 100-127 | async function submit()
+@code frontend/src/components/marketplace/ListingForm.tsx 101-128 | async function submit()
 
-- **Line 104–106:** everything is converted to **kg and price per kg** before sending (`toKg`, `toPerKg`).
-- **Line 112–115:** a new listing is sent as `FormData` (because of the photos): the form as JSON text in `data`, and each photo, **made smaller first** with `shrink()` (chapter 31).
-- **Line 120–121:** on success, a toast "Listing FN-1023 is live." (plus any warning) and the browser goes to My Sales with the new listing open.
-- **Line 123:** on failure, the error and the field errors are shown, and the page scrolls to the top.
+- **Line 105–107:** everything is converted to **kg and price per kg** before sending (`toKg`, `toPerKg`).
+- **Line 113–116:** a new listing is sent as `FormData` (because of the photos): the form as JSON text in `data`, and each photo, **made smaller first** with `shrink()` (chapter 31).
+- **Line 121–122:** on success, a toast "Listing FN-1023 is live." (plus any warning) and the browser goes to My Sales with the new listing open.
+- **Line 124:** on failure, the error and the field errors are shown, and the page scrolls to the top.
+
+**Who can see it, "Within district":** the nearby districts are ticks, and **Other targeted districts** is one dropdown with a search box (the same `DistrictPicker` as the dealer's Marketplace, below). The farmer can pick several far districts at once; both lists are sent together as `targetDistrictIds`.
 
 ### F3 My Sales: answering offers and following deals
 
-@code frontend/src/app/farmer/sales/page.tsx 14-39 | function OfferRow
+@code frontend/src/app/farmer/sales/page.tsx 15-40 | function OfferRow
 
-One `OfferRow` component draws one offer. The `act` helper (lines 19–22) is shared by the three buttons: it calls `/api/offers/<id>/accept`, `/reject` or `/counter`, shows a toast, and calls `onDone()` so the page reloads its data. Buttons are only drawn while the offer is waiting (line 33), and disabled while a request is running (`busy`).
+One `OfferRow` component draws one offer. The `act` helper (lines 20–23) is shared by the three buttons: it calls `/api/offers/<id>/accept`, `/reject` or `/counter`, shows a toast, and calls `onDone()` so the page reloads its data. Buttons are only drawn while the offer is waiting (line 34), and disabled while a request is running (`busy`).
+
+**Sort:** the top of the list has a **Sort** dropdown: Newest first, Oldest first, Ending soon, Most bids and offers, Highest value. The listings are already in the browser, so sorting needs no server call:
+
+@code frontend/src/lib/sort.ts 10-23 | /** Returns a sorted copy.
+
+`sortBy` is one function for every list. The page tells it how to read a row: `at` (when it was made), `ends` (when it closes, or `null` once it is closed), `value` (taka) and `most` (number of bids and offers). **Ending soon** puts the open ones first, the one that closes soonest on top (line 18). Every rule falls back to newest first when two rows are equal (`|| newest(a, b)`). `[...xs]` makes a copy, so the original list is not changed. My Sales sorts inside each group (Needs your decision, Open, Sold, Closed).
 
 The same page shows the farmer's **deals** with a `DealCard` (below), the bids of a bidding lot (chapter 10), the pickup code when transport is booked (chapter 13), and the emergency-sale form after a delivery failure (chapter 14).
 
@@ -238,19 +246,23 @@ The profile page shows the account standing, lets the user change their details,
 
 The Marketplace (screenshot in chapter 10) is a list with filters on the left and the selected listing on the right. Two small pieces of its code:
 
-@code frontend/src/app/dealer/market/page.tsx 15-25 | function tagFor
+@code frontend/src/app/dealer/market/page.tsx 16-26 | function tagFor
 
 `tagFor` chooses the little coloured tag on each card, in order of importance: Emergency, You lead, Outbid, Countered, Your offer, days left, New, or simply Bidding / Own price.
 
-@code frontend/src/app/dealer/market/page.tsx 27-47 | function BidBox
+@code frontend/src/app/dealer/market/page.tsx 28-48 | function BidBox
 
 `BidBox` is the bidding panel. It starts the price box at the **minimum allowed bid** in the farmer's unit (`nextMin` from the server, rounded **up** so it still meets the minimum after converting back to per kg). `bid()` and `buyNow()` call the API; on an error (for example someone else bid first) the server's message is shown and the data is reloaded, so the dealer always sees the true state.
 
 If the dealer is not yet verified, the bid and offer forms are replaced by a note ("Your account is waiting for admin verification…"); the server would refuse anyway.
 
+**Farmer's districts** is one dropdown instead of a long select: a search box, **All**, **None**, **Only my district**, and a tick box for each district with the number of open listings there (districts with listings come first). It is the shared component `components/common/DistrictPicker.tsx`, also used by the transporter's Find deals and the farmer's Create listing. Its value is `null` for "all districts" or the list of ticked ids. The upazila filter then offers the upazilas of the ticked districts only.
+
 ### D3 My Purchases
 
 My Purchases lists the dealer's offers, bids and deals. Each deal uses the `DealCard`: the dealer sees the transport offers, chooses one or counters (screenshots in chapter 13), and, once transport is confirmed, sees the **delivery code**.
+
+Under the tabs, one **Sort** dropdown (Newest first, Oldest first, Ending soon, Highest value) orders all three tabs with the same `sortBy` as My Sales. **Ending soon** means: deals by the end of the transport window, bids by the bidding end, offers by when they expire. Each bid row carries the time of the dealer's latest bid (`at`) for Newest first.
 
 ## The transporter's screens
 
@@ -258,7 +270,7 @@ My Purchases lists the dealer's offers, bids and deals. Each deal uses the `Deal
 
 ### T2 Find deals
 
-The board (screenshot in chapter 13) lists deals that fit the transporter's vehicles, with filters for district, upazila and vehicle need. The offer form:
+The board (screenshot in chapter 13) lists deals that fit the transporter's vehicles, with filters for district (the same district dropdown as the dealer's Marketplace), upazila and vehicle need. The offer form:
 
 @code frontend/src/app/transporter/deals/page.tsx 43-53 | async function send()
 

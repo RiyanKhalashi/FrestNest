@@ -12,4 +12,6 @@
 
 - Farmer's upazila dropdown stays **disabled** ("Choose a district first") until a district is picked, so it never lists all ~495 upazilas (agreed 2026-11-29).
 
-**Status:** built 2026-11-29 (backend `routes/market.ts` options, dealer `market/page.tsx`, Bangla pattern "name (count)" in `bn.ts`). Not deployed yet.
+**Status:** built 2026-11-29 (backend `routes/market.ts` options, dealer `market/page.tsx`, Bangla pattern "name (count)" in `bn.ts`). Deployed since.
+
+**Update 2026-12-03/04:** Farmer's district became **Farmer's districts**, a multi-choice dropdown (several districts at once, counts beside each name). See `fyp-sort-and-district-dropdowns.md`.

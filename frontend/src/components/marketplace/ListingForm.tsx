@@ -9,6 +9,7 @@ import type { Listing, Product, Scope, Storage } from "@/lib/types";
 const STORAGES: Storage[] = ["NORMAL", "VENTILATED", "REFRIGERATED"];
 const RANK: Record<Storage, number> = { NORMAL: 0, VENTILATED: 1, REFRIGERATED: 2 };
 import { FieldErr, useToast } from "../common/UI";
+import { DistrictPicker } from "../common/DistrictPicker";
 import { shrink } from "@/lib/image";
 
 interface Preview { info: { name: string; shelf: number; storage: Storage; suggested: Storage; longTrip: Storage }; season: { name: string; months: string; risk: boolean }; suggestion: { scope: Scope; why: string }; window: { min: string; latestSafe: string; recommended: string; expiresAt: string; tooShort: boolean } }
@@ -127,6 +128,9 @@ export function ListingForm({ edit }: { edit?: Listing }) {
   }
 
   const toggle = (arr: number[], set: (x: number[]) => void, id: number) => set(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
+  // targeted districts = ticked nearby districts + other districts picked in the dropdown
+  const isNeighbour = (id: number) => !!nearby?.neighbourDistricts.some((n) => n.id === id);
+  const others = (nearby?.otherDistricts ?? []).filter((d) => !isNeighbour(d.id));
 
   return (
     <div className="grid g-main">
@@ -200,11 +204,8 @@ export function ListingForm({ edit }: { edit?: Listing }) {
               <div className="field"><label>Nearby districts <span className="muted" style={{ fontWeight: 400 }}>(count as within district)</span></label>
                 <div className="checks">{nearby.neighbourDistricts.map((d) => <label key={d.id}><input type="checkbox" checked={tDist.includes(d.id)} onChange={() => toggle(tDist, setTDist, d.id)} />{d.name}</label>)}</div></div>
               <div className="field"><label htmlFor="od">Other targeted districts <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label>
-                <select id="od" value="" onChange={(e) => { const id = +e.target.value; if (id && !tDist.includes(id)) setTDist([...tDist, id]); }}>
-                  <option value="">Add a district…</option>
-                  {nearby.otherDistricts.filter((d) => !nearby.neighbourDistricts.some((n) => n.id === d.id)).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
-                </select>
-                <div className="checks" style={{ marginTop: 6 }}>{tDist.filter((id) => !nearby.neighbourDistricts.some((n) => n.id === id)).map((id) => <label key={id}><input type="checkbox" checked onChange={() => toggle(tDist, setTDist, id)} />{nearby.otherDistricts.find((d) => d.id === id)?.name}</label>)}</div></div>
+                <DistrictPicker id="od" label="Other targeted districts" districts={others} value={tDist.filter((id) => !isNeighbour(id))} allButton={false} full
+                  onChange={(ids) => setTDist([...tDist.filter(isNeighbour), ...ids])} /></div>
             </>
           )}
           {preview && vSug && vEff && (

@@ -95,7 +95,7 @@ The API tests log in as the demo users, exactly as the website does, and keep th
 
 Then they use the real API. This is the test for the race condition from chapter 10:
 
-@code backend/test/phase2.test.ts 94-100 | two dealers press Buy Now at the same moment
+@code backend/test/phase2.test.ts 102-108 | two dealers press Buy Now at the same moment
 
 `Promise.all` sends both Buy Now requests **at the same moment**. The test checks that one got 200 (success) and the other 409 (conflict), and that the database has exactly **one** deal. Without the row lock, this test would fail sometimes.
 
@@ -109,7 +109,7 @@ The Postman collection is made by a small script, so the checks are easy to read
 
 ### A Selenium flow
 
-@code backend/test/e2e/flows.test.ts 121-144 | farmer creates a bidding listing
+@code backend/test/e2e/flows.test.ts 129-152 | farmer creates a bidding listing
 
 The robot fills in the Create listing form like a person (`choose`, `type`, `click`), waits until the "Safe window" help text has loaded, publishes, and then checks the **database** to see that the listing really was saved as an open bidding listing of 1,000 kg of tomato.
 
@@ -117,7 +117,7 @@ The robot fills in the Create listing form like a person (`choose`, `type`, `cli
 
 | Measure | Result |
 |---|---|
-| Vitest | 81 tests (20 unit + 61 API), 352 checks, all pass, about 1 minute |
+| Vitest | 82 tests (20 unit + 62 API), 355 checks, all pass, about 1 minute |
 | Code coverage (lines of backend code run by the tests) | 79.0% of lines, 68.3% of statements, 60.3% of branches, 57.0% of functions; the rules in `src/services`: 97.3% of lines |
 | Postman / Newman | 42 requests, 119 checks, all pass, about 2 seconds |
 | Selenium | 8 flows pass (the report shows 7; the language flow is left out, as chapter 30 explains) |
@@ -147,7 +147,7 @@ The full test report with every test and screenshot is `docs/report/FreshNest-Te
 > Not tested automatically (also listed in the report, section 3.2.2): live updates and the look of each page (checked by hand), profile editing and the vehicle form, market analytics, the CSV export and company subscriptions, uploads to Cloudinary, and load testing with many users at once.
 
 > [!VIVA]
-> "I tested at three levels. Unit tests check the business rules alone. API tests run the real server and database and check every rule, including a race test where two dealers press Buy Now at the same moment. Postman checks the API from outside, and Selenium drives the real website in Chrome for the main flow of each role. 81 Vitest tests, 119 Postman checks and 8 Selenium flows all pass, with 79% line coverage and 97% on the business rules."
+> "I tested at three levels. Unit tests check the business rules alone. API tests run the real server and database and check every rule, including a race test where two dealers press Buy Now at the same moment. Postman checks the API from outside, and Selenium drives the real website in Chrome for the main flow of each role. 82 Vitest tests, 119 Postman checks and 8 Selenium flows all pass, with 79% line coverage and 97% on the business rules."
 
 ## Hosting: how FreshNest runs on the internet
 

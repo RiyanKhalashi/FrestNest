@@ -7,6 +7,7 @@ import type { Listing, Offer } from "@/lib/types";
 import { OFFER_TAG } from "@/lib/types";
 import { useListingLive, useLiveEvent } from "@/lib/live";
 import { Empty, FieldErr, Modal, ProductIcon, useToast } from "@/components/common/UI";
+import { DistrictPicker } from "@/components/common/DistrictPicker";
 import { useSession } from "@/components/layout/Session";
 import { qty, price as pr, per, UNIT_LABEL, UNIT_KG, toKg, toPerKg, fromKg, fromPerKg, fromPerKgUp } from "@/lib/units";
 
@@ -177,15 +178,17 @@ function Market() {
   const [listings, setListings] = useState<Listing[] | null>(null);
   const [opts, setOpts] = useState<Options>({ products: [], districts: [], upazilas: [] });
   const [detail, setDetail] = useState<Listing | null>(null);
-  const [f, setF] = useState({ productId: "", districtId: "", upazilaId: "", mode: "", harvest: "", sort: "near" });
+  const [f, setF] = useState({ productId: "", upazilaId: "", mode: "", harvest: "", sort: "near" });
+  const [dists, setDists] = useState<number[] | null>(null); // farmer's districts to show; null = all
   const sel = params.get("l");
   const now = useNow(60_000);
 
   const load = useCallback(async () => {
-    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
-    const r = await api<{ listings: Listing[]; options: Options }>("/market?" + q);
+    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v));
+    if (dists) q.set("districtIds", dists.join(",")); // e.g. "8,12"; empty = none chosen
+    const r = await api<{ listings: Listing[]; options: Options }>("/market?" + q.toString());
     setListings(r.listings); setOpts(r.options);
-  }, [f]);
+  }, [f, dists]);
   const loadDetail = useCallback(async () => {
     const id = sel ?? listings?.[0]?.id;
     if (!id) { setDetail(null); return; }
@@ -197,17 +200,19 @@ function Market() {
   useListingLive(detail ? [detail.id] : [], () => { loadDetail(); load(); });
 
   const blocked = user?.status === "ACTIVE" ? null : user?.status === "PENDING" ? "Your account is waiting for admin verification. You can look, but not bid or make offers yet." : "Your account cannot start new deals right now.";
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLSelectElement>) => setF({ ...f, [k]: e.target.value, ...(k === "districtId" ? { upazilaId: "" } : {}) });
-  const ups = f.districtId ? opts.upazilas.filter((u) => u.districtId === +f.districtId) : [];
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
+  const pickDists = (ids: number[]) => { setDists(ids.length === opts.districts.length ? null : ids); setF({ ...f, upazilaId: "" }); };
+  const ups = dists?.length ? opts.upazilas.filter((u) => dists.includes(u.districtId)) : [];
 
   return (
     <>
       <div className="head"><div><h1>Marketplace</h1><p>Produce you can buy: listings in your area, listings that target your area, and nationwide listings.</p></div><span className="code">Screen D2</span></div>
       <div className="panel" style={{ marginBottom: 16 }}>
-        <div className="pb" style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 12, alignItems: "end" }}>
+        <div className="pb" style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr 1fr 1fr 1fr 1fr", gap: 12, alignItems: "end" }}>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fp">Product</label><select id="fp" value={f.productId} onChange={set("productId")}><option value="">All products</option>{opts.products.map((p) => <option key={p.id} value={p.id}>{`${p.name} (${p.count})`}</option>)}</select></div>
-          <div className="field" style={{ margin: 0 }}><label htmlFor="fd">Farmer&apos;s district</label><select id="fd" value={f.districtId} onChange={set("districtId")}><option value="">All districts</option>{opts.districts.map((d) => <option key={d.id} value={d.id}>{`${d.name} (${d.count})`}</option>)}</select></div>
-          <div className="field" style={{ margin: 0 }}><label htmlFor="fu">Farmer&apos;s upazila</label><select id="fu" value={f.upazilaId} onChange={set("upazilaId")} disabled={!f.districtId}><option value="">{f.districtId ? "All upazilas" : "Choose a district first"}</option>{ups.map((u) => <option key={u.id} value={u.id}>{`${u.name} (${u.count})`}</option>)}</select></div>
+          <div className="field" style={{ margin: 0 }}><label htmlFor="fd">Farmer&apos;s districts</label>
+            <DistrictPicker id="fd" label="Farmer's districts" districts={opts.districts} value={dists} mine={user?.district?.id ?? null} onChange={pickDists} /></div>
+          <div className="field" style={{ margin: 0 }}><label htmlFor="fu">Farmer&apos;s upazila</label><select id="fu" value={f.upazilaId} onChange={set("upazilaId")} disabled={!ups.length}><option value="">{ups.length ? "All upazilas" : "Choose a district first"}</option>{ups.map((u) => <option key={u.id} value={u.id}>{`${u.name} (${u.count})`}</option>)}</select></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fm">Selling mode</label><select id="fm" value={f.mode} onChange={set("mode")}><option value="">Any</option><option value="BID">Bidding</option><option value="OWN">Own price</option></select></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fh">Harvest</label><select id="fh" value={f.harvest} onChange={set("harvest")}><option value="">Any time</option><option value="done">Already harvested</option><option value="soon">Harvest coming</option></select></div>
           <div className="field" style={{ margin: 0 }}><label htmlFor="fs">Sort</label><select id="fs" value={f.sort} onChange={set("sort")}><option value="near">Nearest first</option><option value="new">Newest first</option><option value="ending">Ending soon</option></select></div>

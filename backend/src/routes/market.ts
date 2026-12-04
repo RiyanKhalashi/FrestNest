@@ -18,14 +18,16 @@ marketRouter.get("/", async (req, res) => {
   const me = req.user!;
   const q = z.object({
     productId: z.coerce.number().int().optional(), districtId: z.coerce.number().int().optional(), upazilaId: z.coerce.number().int().optional(),
+    districtIds: z.string().regex(/^(\d+(,\d+)*)?$/).optional(), // several farmer districts, e.g. "8,12"; empty = none chosen
     mode: z.enum(["BID", "OWN"]).optional(), harvest: z.enum(["done", "soon"]).optional(),
     sort: z.enum(["near", "new", "ending"]).default("near"),
   }).safeParse(req.query);
   const f = q.success ? q.data : { sort: "near" as const };
+  const dists = "districtIds" in f && f.districtIds !== undefined ? f.districtIds.split(",").filter(Boolean).map(Number) : null;
   const where: Prisma.ListingWhereInput = {
     AND: [visibleTo(me), { status: "OPEN" }],
     ...("productId" in f && f.productId ? { productId: f.productId } : {}),
-    ...("upazilaId" in f && f.upazilaId ? { upazilaId: f.upazilaId } : "districtId" in f && f.districtId ? { upazila: { districtId: f.districtId } } : {}),
+    ...("upazilaId" in f && f.upazilaId ? { upazilaId: f.upazilaId } : dists ? { upazila: { districtId: { in: dists } } } : "districtId" in f && f.districtId ? { upazila: { districtId: f.districtId } } : {}),
     ...("mode" in f && f.mode ? { mode: f.mode } : {}),
     ...("harvest" in f && f.harvest ? { harvestDate: f.harvest === "done" ? { lte: new Date() } : { gt: new Date() } } : {}),
   };

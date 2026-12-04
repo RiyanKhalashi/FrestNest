@@ -10,6 +10,7 @@ import { useListingLive, useLiveEvent } from "@/lib/live";
 import { Empty, FieldErr, Modal, ProductIcon, useToast } from "@/components/common/UI";
 import { DealCard } from "@/components/marketplace/DealCard";
 import { qty, price as pr, per, UNIT_LABEL, toPerKg, fromPerKg, type Unit } from "@/lib/units";
+import { SALES_SORTS, sortListings, type SortKey } from "@/lib/sort";
 
 function OfferRow({ o, u, onDone }: { o: Offer; u: Unit; onDone: () => void }) {
   const toast = useToast();
@@ -179,6 +180,7 @@ function Sales() {
   const router = useRouter();
   const [listings, setListings] = useState<Listing[] | null>(null);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [sort, setSort] = useState<SortKey>("new");
   const sel = params.get("l");
 
   const load = useCallback(async () => {
@@ -192,11 +194,12 @@ function Sales() {
   if (!listings) return <p className="muted">Loading…</p>;
   const current = listings.find((l) => l.id === sel) ?? listings[0];
   const failed = (l: Listing) => deals.some((d) => d.listing.id === l.id && d.status === "FAILED" && !d.failure?.emergency);
+  const sorted = sortListings(listings, sort); // each group keeps the chosen order
   const groups: [string, Listing[]][] = [
-    ["Needs your decision", listings.filter((l) => l.status === "NO_SALE" || failed(l))],
-    ["Open", listings.filter((l) => l.status === "OPEN")],
-    ["Sold", listings.filter((l) => l.status === "SOLD" && !failed(l))],
-    ["Closed", listings.filter((l) => l.status === "WITHDRAWN" || l.status === "EXPIRED")],
+    ["Needs your decision", sorted.filter((l) => l.status === "NO_SALE" || failed(l))],
+    ["Open", sorted.filter((l) => l.status === "OPEN")],
+    ["Sold", sorted.filter((l) => l.status === "SOLD" && !failed(l))],
+    ["Closed", sorted.filter((l) => l.status === "WITHDRAWN" || l.status === "EXPIRED")],
   ];
   const waiting = (l: Listing) => l.offers.filter((o) => o.status === "PENDING").length;
 
@@ -208,6 +211,8 @@ function Sales() {
       ) : (
         <div className="md">
           <div className="panel list">
+            <div className="sortbar"><label htmlFor="ss">Sort</label>
+              <select id="ss" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{SALES_SORTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
             {groups.filter(([, xs]) => xs.length).map(([g, xs]) => (
               <div key={g}>
                 <h5>{g} · {xs.length}</h5>

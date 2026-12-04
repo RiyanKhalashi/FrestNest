@@ -184,7 +184,8 @@ offersRouter.get("/mine", requireRole("DEALER"), async (req, res) => {
     })),
     bids: bidListings.map((l) => {
       const mine = l.bids.filter((b) => b.dealerId === me.id)[0];
-      return { listingId: l.id, code: code(l.code), product: productInfo(l).name, quantityKg: l.quantityKg, unit: l.unit, farmer: l.farmer.name, place: l.upazila.name + ", " + l.upazila.district.name, status: l.status, endsAt: l.bidEndsAt, top: Number(l.bids[0].pricePerKg), myBest: Number(mine.pricePerKg), leading: l.bids[0].dealerId === me.id };
+      const at = new Date(Math.max(...l.bids.filter((b) => b.dealerId === me.id).map((b) => +b.createdAt))); // my latest bid
+      return { listingId: l.id, code: code(l.code), product: productInfo(l).name, quantityKg: l.quantityKg, unit: l.unit, farmer: l.farmer.name, place: l.upazila.name + ", " + l.upazila.district.name, status: l.status, endsAt: l.bidEndsAt, at, top: Number(l.bids[0].pricePerKg), myBest: Number(mine.pricePerKg), leading: l.bids[0].dealerId === me.id };
     }),
   });
 });

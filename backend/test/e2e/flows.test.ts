@@ -31,6 +31,14 @@ async function choose(css: string, text: string) {
   await driver.wait(async () => (await sel.findElements(By.xpath(`./option[starts-with(normalize-space(.), ${JSON.stringify(text)})]`))).length > 0, 10_000);
   await (await sel.findElement(By.xpath(`./option[starts-with(normalize-space(.), ${JSON.stringify(text)})]`))).click();
 }
+/** Tick only these districts in a district dropdown (components/common/DistrictPicker.tsx). */
+async function pickDistricts(css: string, names: string[]) {
+  await (await visible(css)).click();
+  const inPop = (xp: string) => driver.wait(until.elementLocated(By.xpath("//div[contains(@class,'dpick-pop')]" + xp)), 10_000);
+  await (await inPop("//button[normalize-space(.)='None']")).click();
+  for (const n of names) await (await inPop(`//label[span[normalize-space(.)=${JSON.stringify(n)}]]`)).click();
+  await (await inPop("//button[normalize-space(.)='Done']")).click();
+}
 /** Set a date / datetime input the way React notices it. */
 async function setReactValue(el: WebElement, value: string) {
   await driver.executeScript(`
@@ -147,7 +155,7 @@ describe("Selenium: main user flows in Chrome", () => {
     await login(phones.dealer); await urlHas("/dealer");
     await driver.get(WEB + "/dealer/market");
     await choose("#fp", "Tomato");
-    await choose("#fd", "Bogura");
+    await pickDistricts("#fd", ["Bogura"]);
     const item = await driver.wait(until.elementLocated(By.xpath(`//button[contains(@class,'item')][contains(., 'Karim')][contains(., 'Tomato')]`)), 10_000);
     await screenshot("dealer-market-filtered");
     await driver.get(WEB + "/dealer/market?l=" + listingId);
