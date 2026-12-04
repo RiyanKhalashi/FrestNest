@@ -4,6 +4,21 @@ Part 1 said that everything on the web is requests and responses. This part show
 
 ## HTTP: requests and responses
 
+> [!SHORT]
+> The browser sends the server a request (method + path + maybe data), and the server sends back a response (a status code + data).
+
+> [!STORY]
+> Hasan types ৳27.50 and presses **Place bid**. His browser writes a short message to the FreshNest server: *"POST to /api/market/…/bid, I am Hasan (here is my cookie), my price is 27.50."* The server reads it, checks the rules, saves the bid and writes back: *"200 OK."* Hasan's screen shows "You are the highest bidder". The whole exchange takes a fraction of a second.
+>
+> হাসান ৳২৭.৫০ লিখে **Place bid** চাপলেন। তার browser FreshNest server-কে ছোট একটা বার্তা লেখে: *"POST /api/market/…/bid, আমি হাসান (এই যে আমার cookie), আমার দাম ২৭.৫০।"* Server পড়ে, নিয়ম মিলিয়ে দেখে, bid save করে, আর উত্তর লেখে: *"200 OK।"* হাসানের screen-এ দেখায় "You are the highest bidder"। পুরো আদান-প্রদান এক সেকেন্ডেরও কম সময়ে।
+
+> [!LIKE]
+> HTTP works like **sending a letter by post**. The **envelope** carries the address (the path) and notes like "registered" or "contains a cheque" (the **headers**). The **letter inside** is the **body**. The reply comes in another envelope, stamped with the result: *delivered* (200), *wrong address* (404), *refused* (403).
+>
+> HTTP হলো **ডাকে চিঠি পাঠানোর** মতো। **খামের** উপর ঠিকানা (path) আর "রেজিস্টার্ড" বা "ভেতরে চেক আছে"-র মতো নোট (**header**)। **ভেতরের চিঠি** হলো **body**। উত্তর আসে আরেকটা খামে, ফলাফলের সিল সহ: *পৌঁছেছে* (200), *ঠিকানা ভুল* (404), *ফেরত দেওয়া হয়েছে* (403)।
+
+@flow Hasan's browser -> request: POST /api/market/…/bid {pricePerKg: 27.5} -> server checks and saves -> response: 200 {ok: true} -> screen updates
+
 ### What a request and a response look like
 
 The browser and the server talk in **HTTP** (HyperText Transfer Protocol), a set of rules for writing requests and responses as text. When a dealer places a bid of ৳27 per kg, the browser sends roughly this:
@@ -33,6 +48,12 @@ A **request** has a **method** (what kind of action), a **path** (which thing), 
 
 ### Methods: what kind of action
 
+> [!LIKE]
+> At a **bank counter**: asking your balance is **GET** (nothing changes); opening a new account is **POST**; changing your address is **PATCH** (a few fields) or **PUT** (the whole form again); closing the account is **DELETE**.
+
+> [!TRICK]
+> **GET = give me. POST = post a new thing. PUT/PATCH = fix it. DELETE = remove it.**
+
 | Method | Meaning | A real FreshNest example |
 |---|---|---|
 | `GET` | read something; changes nothing | `GET /api/market`: the listings a dealer can buy |
@@ -44,6 +65,9 @@ A **request** has a **method** (what kind of action), a **path** (which thing), 
 `:id` in a path is a placeholder: the real request has the listing's id in that place. A `GET` request has no body; its settings go in the **query string**.
 
 ### The query string
+
+> [!LIKE]
+> The query string is like telling a cloth shopkeeper your filters: *"cotton, blue, size L"*. Same shop (the same path), but he shows you only what matches.
 
 The query string is the part after `?`: `name=value` pairs joined by `&`. The dealer's Marketplace page builds it from its filters. These are real lines from that page:
 
@@ -59,6 +83,12 @@ On the server, Express gives these values as `req.query` (Part 6): `{ productId:
 > **Method** বলে কী ধরনের কাজ: `GET` পড়া (কিছু বদলায় না), `POST` নতুন কিছু বানানো বা কাজ শুরু (bid দেওয়া), `PUT` পুরো জিনিস বদলানো (listing edit), `PATCH` কয়েকটা field বদলানো (profile), `DELETE` মুছে ফেলা। Path-এর `:id` হলো জায়গা ধরে রাখা চিহ্ন, আসল request-এ সেখানে listing-এর id বসে। `GET`-এর body থাকে না; তার setting যায় **query string**-এ (`?`-এর পরে `name=value`, `&` দিয়ে জোড়া)। Marketplace page `URLSearchParams` দিয়ে filter থেকে query বানায়: `districtIds=8,12`। Server-এ এগুলো আসে `req.query` হিসেবে, কিন্তু **লেখা** আকারে, তাই server-কে যাচাই করে সংখ্যায় বদলাতে হয়।
 
 ### Status codes: did it work?
+
+> [!TRICK]
+> Look at the first digit: **2 = all good**, **4 = your mistake** (the request was wrong), **5 = the server's mistake**. In Bangla: **২ = ঠিক আছে, ৪ = তোমার ভুল, ৫ = server-এর ভুল**.
+
+> [!GUESS]
+> Karim (a farmer) tries to open the dealer's Marketplace address `/api/market` by hand. Which status does he get: 401, 403 or 404? *(Answer: 403. He is logged in, so the server knows who he is, but the Marketplace is for dealers only.)*
 
 | Code | Name | When FreshNest sends it |
 |---|---|---|
@@ -77,6 +107,9 @@ Codes starting with **2** mean success, **4** mean the request was wrong (the cl
 > **Status code** বলে কাজটা হলো কিনা। **2** দিয়ে শুরু মানে সফল (`200` OK, `201` নতুন account তৈরি)। **4** দিয়ে শুরু মানে request-এ ভুল: `400` input ভুল (খালি field, কম bid), `401` login করা নেই, `403` login আছে কিন্তু অনুমতি নেই, `404` পাওয়া যায়নি, `409` বর্তমান অবস্থার সাথে সংঘর্ষ ("Bidding is closed.")। **5** দিয়ে শুরু মানে server-এর নিজের সমস্যা। 2xx না হলে `api()` একটা `ApiError` throw করে আর page server-এর message দেখায়।
 
 ### APIs, endpoints and REST
+
+> [!LIKE]
+> An API is the **menu of a restaurant**. It lists what you may order (the endpoints) and how to ask for each. You never walk into the kitchen; you order from the menu, and the kitchen decides how to cook it.
 
 The FreshNest server does not send pages; it sends **data** (JSON). A server like this is called an **API** (Application Programming Interface): a set of addresses that programs, not people, call. Each method + path pair, such as `POST /api/market/:id/bid`, is one **endpoint**. The code guide's chapter 20 lists every endpoint of FreshNest.
 
@@ -98,9 +131,24 @@ The main reason is the login cookie: when the website and the API share one addr
 
 ## Logging in: passwords, cookies and tokens
 
+> [!SHORT]
+> The password is checked once against a scrambled copy; then the server gives the browser a signed ticket (a JWT in a cookie) that is shown with every later request.
+
+> [!STORY]
+> On Monday morning Karim types his phone number and password and logs in. For the rest of the week he opens FreshNest many times, and it never asks for the password again. Yet when Hasan bids, the server is never confused about who is who. How does the server know, on every single request, that this phone is Karim's? This chapter answers that.
+>
+> সোমবার সকালে করিম phone number আর password দিয়ে login করলেন। সারা সপ্তাহ অনেকবার FreshNest খুললেন, আর কখনো password চাইল না। অথচ হাসান bid দিলে server কখনো গুলিয়ে ফেলে না কে কে। প্রতিটা request-এ server কীভাবে জানে যে এই phone করিমের? এই chapter সেই উত্তর দেয়।
+
+@flow Login with password (once) -> server checks the hash -> server gives a signed ticket (JWT) in a cookie -> browser shows it with every request -> server knows "this is Karim"
+
 HTTP has no memory: every request arrives on its own, and the server does not remember the request before it. So how does the server know that this bid comes from the dealer Hasan, who logged in ten minutes ago? Three ideas work together.
 
 ### Passwords are never stored: hashing
+
+> [!LIKE]
+> Hashing is like **making juice from a mango**. Turning a mango into juice is easy; turning the juice back into the mango is impossible. But if someone brings a mango and says "this is the same one", you can make juice again and compare the taste. The server keeps only the juice (the hash). At login it "makes juice" from the typed password and compares.
+>
+> Hash করা হলো **আম থেকে জুস বানানোর** মতো। আম থেকে জুস বানানো সহজ, কিন্তু জুস থেকে আবার আম বানানো অসম্ভব। তবে কেউ একটা আম এনে বললে "এটা সেই আমটাই", তুমি আবার জুস বানিয়ে স্বাদ মিলিয়ে দেখতে পারো। Server শুধু জুসটা (hash) রাখে; login-এর সময় লেখা password থেকে "জুস বানিয়ে" মিলিয়ে দেখে।
 
 The server never saves a password as it was typed. It saves a **hash**: the result of a one-way scramble. FreshNest uses **bcrypt** for this:
 
@@ -114,6 +162,9 @@ The server never saves a password as it was typed. It saves a **hash**: the resu
 
 ### Cookies: a note the browser carries
 
+> [!LIKE]
+> A cookie is like the **visitor pass** you get at the gate of an office. After you show your ID once, the guard gives you a pass. Inside the building, you just show the pass at every door; nobody asks for your ID again. The browser shows the pass (the cookie) with every request, by itself.
+
 A **cookie** is a small piece of text that the server asks the browser to keep. The browser then sends it back **with every request to that site**, by itself, in the `Cookie` header. FreshNest's login cookie is called `fn_session`. Its settings matter for safety:
 
 - `httpOnly`: page JavaScript cannot read it, so a malicious script injected into a page cannot steal it.
@@ -122,6 +173,11 @@ A **cookie** is a small piece of text that the server asks the browser to keep. 
 - `maxAge`: it expires after 7 days.
 
 ### JWT: a signed ticket
+
+> [!LIKE]
+> A JWT is like a **train ticket with the railway's seal**. Anyone can read the name, the date and the seat printed on it. But only the railway has the seal. If a passenger changes the date with a pen, the checker sees at once that the seal does not match. The server's secret key is the seal.
+>
+> JWT হলো **রেলের সিল দেওয়া ট্রেনের টিকিটের** মতো। যে কেউ নাম, তারিখ আর সিট পড়তে পারে, কিন্তু সিল শুধু রেলের কাছে। কোনো যাত্রী কলম দিয়ে তারিখ বদলালে টিকিট পরীক্ষক সাথে সাথে বোঝেন সিল মিলছে না। Server-এর secret key হলো সেই সিল।
 
 What is inside the cookie? A **JWT** (JSON Web Token, said "jot"): a short text in three parts, `header.payload.signature`. The payload says who you are (`{ "sub": "the user's id" }`) and when the ticket expires. The **signature** is made from the payload and a secret key that only the server knows (`JWT_SECRET` in `.env`). Anyone can read a JWT, but nobody can **change** it or make a new one without the secret, because the signature would no longer match.
 
@@ -159,6 +215,9 @@ From now on, every request from this browser carries the cookie. Before any rout
 
 ### 401 or 403?
 
+> [!LIKE]
+> At an office building: the guard at the gate asks *"Who are you?"* and you have no pass: **401**. You have a pass, but you try to walk into the managing director's room: *"I know who you are, but you may not go in here"*: **403**.
+
 - **401 Unauthorized** really means "unauthenticated": *I do not know who you are*. Log in first.
 - **403 Forbidden** means "I know who you are, and you may not do this": a farmer calling a dealer-only endpoint, or a banned account.
 
@@ -168,6 +227,21 @@ From now on, every request from this browser carries the cookie. Before any rout
 > Thinking that hiding a button is enough. A user can send any request by hand (from the console or a tool like Postman). Every rule must be checked on the **server**; hiding the button only makes the page tidier.
 
 ## Live updates: WebSockets and Socket.IO
+
+> [!SHORT]
+> A WebSocket is a line that stays open, so the server can tell a page "something changed" the moment it happens.
+
+> [!STORY]
+> Karim's *My Sales* page is open on his phone. In Joypurhat, Rubel bids ৳27. Without Karim touching anything, the new bid appears on his screen and a notification bell rings. Karim's phone never asked; the server *told* it. Normal requests cannot do this, so FreshNest keeps an open line.
+>
+> করিমের phone-এ *My Sales* page খোলা। জয়পুরহাট থেকে রুবেল ৳২৭ bid দিলেন। করিম কিছু না ছুঁয়েই নতুন bid তার screen-এ দেখা গেল, আর notification-এর ঘণ্টা বাজল। করিমের phone জিজ্ঞেস করেনি, server নিজেই *জানিয়েছে*। সাধারণ request দিয়ে এটা হয় না, তাই FreshNest একটা খোলা লাইন রাখে।
+
+> [!LIKE]
+> Normal HTTP is like **letters**: you only get a reply when you write first. A WebSocket is like a **phone call that stays connected**: either side can speak any time. A **room** is like a **WhatsApp group**: a message to the group reaches everyone in it. FreshNest's "ping" is like a **missed call**: it carries no details, it just means *"something changed, please check"*, and the page then asks for the details the normal way.
+>
+> সাধারণ HTTP হলো **চিঠির** মতো: আগে তুমি না লিখলে উত্তর আসে না। WebSocket হলো **চালু থাকা phone call**: যেকোনো দিক যেকোনো সময় কথা বলতে পারে। **Room** হলো **WhatsApp group**: group-এ পাঠালে সবার কাছে যায়। FreshNest-এর "ping" হলো **missed call**: কোনো বিস্তারিত থাকে না, শুধু মানে *"কিছু বদলেছে, দেখে নাও"*, আর page তখন সাধারণ নিয়মে বিস্তারিত চেয়ে নেয়।
+
+@flow Rubel bids -> server saves the bid -> ping to room listing:<id> -> Karim's page hears "listing changed" -> page asks the API for fresh data (GET) -> new bid on screen
 
 ### Why requests are not enough
 
@@ -199,6 +273,11 @@ FreshNest sends only short "something changed" pings, never the data itself. The
 
 > [!WORDS]
 > **HTTP**: the rules for requests and responses. **method**: GET, POST, PUT, PATCH, DELETE. **header**: extra information on a request or response. **body**: the data sent. **query string**: `?a=1&b=2`. **status code**: 200, 400, 401, 403, 404, 409, 500. **API / endpoint**: the server's data addresses / one of them. **REST**: paths name things, methods name actions. **hash (bcrypt)**: a one-way scramble of a password. **cookie**: text the browser sends back by itself. **JWT**: a signed ticket saying who you are. **authentication / authorization**: who are you / what may you do. **WebSocket**: a connection that stays open. **event / room**: a named message / a group of connections.
+
+> [!FRIEND]
+> "The browser and the server talk in HTTP: a request has a method like GET or POST, a path, headers and sometimes a JSON body, and the response has a status code like 200, 400 or 404. At login the server compares the password with its bcrypt hash and puts a signed JWT in a cookie, which the browser then sends with every request, so the server always knows who is asking. For live updates, Socket.IO keeps a line open and sends short pings, and the page fetches fresh data."
+>
+> "Browser আর server HTTP-তে কথা বলে: request-এ থাকে GET বা POST-এর মতো method, path, header আর কখনো JSON body; response-এ থাকে 200, 400 বা 404-এর মতো status code। Login-এর সময় server password-কে তার bcrypt hash-এর সাথে মেলায় আর একটা sign করা JWT cookie-তে রাখে; browser সেটা প্রতিটা request-এর সাথে পাঠায়, তাই server সবসময় জানে কে জিজ্ঞেস করছে। Live update-এর জন্য Socket.IO একটা লাইন খোলা রাখে আর ছোট ping পাঠায়, আর page নতুন data নিয়ে আসে।"
 
 ### Check yourself
 

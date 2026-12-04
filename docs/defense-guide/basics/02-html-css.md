@@ -4,7 +4,25 @@ Every web page is made of two languages working together. **HTML** says *what* i
 
 ## HTML: the structure of a page
 
+> [!SHORT]
+> HTML is a list of labelled parts (a heading, a box, a button) that tells the browser *what* is on the page.
+
+> [!STORY]
+> Karim opens FreshNest and sees the login page: a big "Welcome back", a box for his phone number, a box for his password, and a green **Log in** button. Someone had to write down, part by part, "here is a heading, here is a box, here is a button". That written list is HTML.
+>
+> করিম FreshNest খুলে login page দেখলেন: বড় করে "Welcome back", phone number-এর একটা box, password-এর একটা box, আর সবুজ **Log in** button। কাউকে না কাউকে একটা একটা করে লিখে দিতে হয়েছে "এখানে একটা শিরোনাম, এখানে একটা box, এখানে একটা button"। এই লেখা তালিকাটাই HTML।
+
+> [!LIKE]
+> A web page is like a **house**. **HTML** is the walls, rooms, doors and windows: the structure. **CSS** is the paint, the curtains and where the furniture stands: the look. **JavaScript** is the electricity: the fan turns and the light switches on when you press something. You need all three for a nice house, but the walls come first.
+>
+> একটা web page হলো একটা **বাড়ির** মতো। **HTML** হলো দেয়াল, ঘর, দরজা, জানালা: কাঠামো। **CSS** হলো রং, পর্দা, আর কোন আসবাব কোথায়: চেহারা। **JavaScript** হলো বিদ্যুৎ: সুইচ টিপলে বাতি জ্বলে, ফ্যান ঘোরে। সুন্দর বাড়ির জন্য তিনটাই লাগে, কিন্তু আগে দেয়াল।
+
+@flow HTML = walls (what is there) -> CSS = paint (how it looks) -> JavaScript = electricity (what it does)
+
 ### Tags and elements
+
+> [!LIKE]
+> Tags work like the **two ends of a parcel's string**: `<h1>` ties the start, `</h1>` ties the end, and whatever is between them is inside the parcel, labelled "big heading".
 
 HTML (HyperText Markup Language) marks up text with **tags**. A tag is a word between `<` and `>`. Most tags come in pairs: an **opening tag** `<h1>` and a **closing tag** `</h1>` with a slash. The opening tag, the content and the closing tag together are an **element**.
 
@@ -28,6 +46,9 @@ Elements can sit **inside** other elements. This is called **nesting**, and it m
 
 > [!BN]
 > HTML দিয়ে বলা হয় page-এ **কী** আছে। `<` আর `>`-এর মাঝের শব্দকে বলে **tag**। বেশিরভাগ tag জোড়ায় আসে: শুরুর tag `<h1>` আর শেষের tag `</h1>` (slash সহ)। শুরুর tag, ভেতরের লেখা আর শেষের tag মিলে একটা **element**। কিছু element-এর শেষের tag নেই, যেমন `<input>` (লেখার box) আর `<img>` (ছবি)। একটা element আরেকটার ভেতরে থাকতে পারে (**nesting**), তাই পুরো page একটা গাছের মতো সাজানো থাকে।
+
+> [!GUESS]
+> What will `<p>Bid by <b>Hasan</b>: ৳27</p>` show? *(Answer: one paragraph, "Bid by Hasan: ৳27", with "Hasan" in bold, because `<b>` means bold and it is nested inside the `<p>`.)*
 
 ### Attributes
 
@@ -69,6 +90,11 @@ An **attribute** gives extra information to an element. It is written inside the
 
 ### id and class
 
+> [!LIKE]
+> `id` is like an **NID number**: one person, one number, never shared. `class` is like **"Class 8, section B"** at school: many students share it, and a student can also be in the football team and the science club at the same time (several classes: `class="btn ghost sm"`).
+>
+> `id` হলো **NID নম্বরের** মতো: একজন মানুষ, একটা নম্বর, কারো সাথে ভাগ হয় না। `class` হলো স্কুলের **"অষ্টম শ্রেণি, খ শাখা"**-র মতো: অনেক ছাত্র একই class-এ, আর একজন একসাথে ফুটবল দল আর বিজ্ঞান ক্লাবেও থাকতে পারে (একাধিক class)।
+
 Two attributes are special because CSS and JavaScript use them to **find** elements:
 
 - `id` is a unique name: only one element on the page may have it. A `<label for="ph">` uses it to point at its input (`<input id="ph">`), so clicking the label puts the cursor in the box.
@@ -97,6 +123,14 @@ You can already recognise a `<form>`, a heading `<h1>`, a paragraph `<p>`, a `<l
 > Open the FreshNest login page in Chrome, right-click the phone box and choose **Inspect**. DevTools shows the real HTML of the page, with the `<input id="ph" …>` highlighted. You can change the text there; it only changes your own copy of the page.
 
 ## CSS: how a page looks
+
+> [!SHORT]
+> CSS is a list of rules: "these elements" + "look like this", written once and used on every page.
+
+> [!STORY]
+> FreshNest has hundreds of buttons. The designer wants every one of them green with round corners. Writing "green, round" on each button would take days, and changing the colour later would take days again. Instead, one CSS rule says *every element with class `btn` is green and round*, and all buttons follow it at once.
+>
+> FreshNest-এ শত শত button। Designer চান সবগুলো সবুজ আর কোণ গোল হোক। প্রতিটা button-এ আলাদা করে লিখলে দিনের পর দিন লাগত, পরে রং বদলাতে আবার তাই। তার বদলে একটা CSS rule বলে *`btn` class-এর সব element সবুজ আর গোল*, আর সব button একসাথে সেটা মেনে নেয়।
 
 ### A CSS rule
 
@@ -138,6 +172,11 @@ This rule says: every `<h1>` gets dark green text, 28-pixel letters and 8 pixels
 
 ### The box model
 
+> [!LIKE]
+> Think of a **framed photo on a wall**: the photo is the content, the white mount around it is the **padding**, the wooden frame is the **border**, and the empty wall between two frames is the **margin**.
+>
+> দেয়ালে টাঙানো **বাঁধানো ছবি** ভাবো: ছবিটা content, ছবির চারপাশের সাদা জায়গা **padding**, কাঠের ফ্রেম **border**, আর দুটো ফ্রেমের মাঝের খালি দেয়াল **margin**।
+
 The browser draws **every element as a rectangle**. Around the content there are three layers:
 
 ```text
@@ -157,6 +196,9 @@ The browser draws **every element as a rectangle**. Around the content there are
 
 ### Laying things out: flexbox and grid
 
+> [!LIKE]
+> **Flexbox** is people standing **in a queue**, side by side, with a gap between each. **Grid** is the **seats in a bus** or an **egg tray**: fixed columns and rows, and every item goes into a cell.
+
 By default, block elements like `<div>` stack from top to bottom. Two tools place them side by side:
 
 - **Flexbox** (`display: flex`) puts the children in a row. `gap: 8px` adds space between them; `align-items: center` lines them up vertically; `flex: 1` lets one child take all the free space.
@@ -171,6 +213,9 @@ By default, block elements like `<div>` stack from top to bottom. Two tools plac
 > সাধারণভাবে `<div>`-এর মতো element উপর থেকে নিচে সাজানো হয়। পাশাপাশি সাজানোর দুটো উপায়: **Flexbox** (`display: flex`) সন্তানদের এক সারিতে রাখে, `gap` দিয়ে মাঝে ফাঁকা দেয়, `flex: 1` একটাকে বাকি সব জায়গা নিতে দেয়। **Grid** (`display: grid`) কলাম বানায়; `1fr 1.3fr 1fr` মানে তিনটা কলাম, মাঝেরটা ১.৩ গুণ চওড়া। Dealer-এর Marketplace-এর filter bar ঠিক এভাবেই ছয়টা কলামে সাজানো।
 
 ### Position: putting a box on top of others
+
+> [!LIKE]
+> `position: absolute` is a **sticky note** stuck on a page of your notebook. It floats over the writing below it, and you say where it goes by measuring from the page's corner. The page is the anchor (`position: relative`).
 
 Normally boxes never overlap. `position` changes that:
 
@@ -200,6 +245,9 @@ FreshNest keeps its colours in variables (`--card`, `--ink`, `--line`, `--acc`),
 
 ### Phones: media queries
 
+> [!LIKE]
+> A media query is like **folding a big map** when you only have a small table: same map, different layout. "If the screen is narrower than 640 pixels, put everything in one column."
+
 A **media query** applies rules only when the screen matches a condition:
 
 ```css
@@ -214,6 +262,11 @@ FreshNest uses two widths: at 1024 pixels and below, the side menu slides in fro
 > **CSS variable** হলো নাম দেওয়া একটা মান, একবার লিখে বারবার ব্যবহার করা যায়; নাম শুরু হয় দুই dash দিয়ে (`--forest`), আর `var(--forest)` দিয়ে পড়া হয়। FreshNest-এর রংগুলো variable-এ রাখা, তাই প্রতিটা role-এর আলাদা রং একটা variable বদলেই হয়। **Media query** কিছু rule শুধু নির্দিষ্ট screen-এ চালায়: `max-width: 640px` মানে phone-এর মতো ছোট screen-এ। FreshNest-এ ১০২৪ pixel-এর নিচে menu পাশ থেকে আসে, ৬৪০-এর নিচে সব এক কলামে।
 
 ### Which rule wins
+
+> [!LIKE]
+> A school notice says *"All students wear white."* The class teacher tells Karim's son *"You wear the blue scout uniform today."* The **more specific** instruction wins. If two notices are equally specific, the **newer** one on the board wins.
+>
+> স্কুলের নোটিশ: *"সবাই সাদা পরবে।"* শ্রেণিশিক্ষক করিমের ছেলেকে বললেন: *"তুমি আজ নীল স্কাউট পোশাক পরবে।"* যে নির্দেশ **বেশি নির্দিষ্ট**, সেটাই জেতে। দুটো সমান নির্দিষ্ট হলে বোর্ডে **পরে** লাগানোটা জেতে।
 
 When two rules set the same property on the same element, the browser picks one:
 
@@ -234,6 +287,14 @@ This "falling down" of rules is the *cascade* in Cascading Style Sheets.
 
 > [!TRY]
 > In DevTools (**Inspect** on any FreshNest button), the right side shows the CSS rules for that element. Untick a declaration's checkbox to switch it off and watch the page change. Crossed-out declarations are ones that lost to a more specific rule.
+
+> [!TRICK]
+> **Dot = class, hash = id**: `.btn` (many, like a crowd of dots), `#ph` (one, like a single hash-tagged item).
+
+> [!FRIEND]
+> "HTML says what is on the page: headings, inputs, buttons, written as tags like `<button>`. CSS says how it looks, with rules like `.btn { color: green; }` that pick elements by tag, class or id. Every element is a box with padding, border and margin, and flexbox or grid puts boxes side by side. In FreshNest the HTML is written as JSX inside the React files."
+>
+> "HTML বলে page-এ কী আছে: শিরোনাম, input, button, `<button>`-এর মতো tag দিয়ে লেখা। CSS বলে সেটা কেমন দেখাবে, `.btn { color: green; }`-এর মতো rule দিয়ে, যা tag, class বা id দিয়ে element বেছে নেয়। প্রতিটা element একটা box (padding, border, margin সহ), আর flexbox বা grid box-গুলো পাশাপাশি সাজায়। FreshNest-এ HTML লেখা হয় React file-এর ভেতরে JSX হিসেবে।"
 
 ### Check yourself
 

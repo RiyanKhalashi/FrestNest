@@ -4,6 +4,14 @@ The server (`backend/`) is a JavaScript program that runs on Node.js. It waits f
 
 ## Node.js: JavaScript on the server
 
+> [!SHORT]
+> Node.js runs JavaScript on a computer without a browser; the FreshNest server is one Node.js program that starts at `index.ts` and then waits for requests day and night.
+
+> [!LIKE]
+> JavaScript is like a **cook**. In the browser, the cook works in a **home kitchen**: small, and only for the people at that table (one page). Node.js gives the same cook a **restaurant kitchen**: big stoves, a store room, a phone for orders. The language is the same; the workplace and the tools are different.
+>
+> JavaScript হলো একজন **রাঁধুনি**। Browser-এ সে কাজ করে **বাড়ির রান্নাঘরে**: ছোট, শুধু ওই টেবিলের মানুষদের জন্য (একটা page)। Node.js একই রাঁধুনিকে দেয় **রেস্টুরেন্টের রান্নাঘর**: বড় চুলা, ভাঁড়ার ঘর, order নেওয়ার phone। ভাষা একই, কাজের জায়গা আর যন্ত্রপাতি আলাদা।
+
 ### What Node.js adds
 
 In the browser, JavaScript can only touch the page. **Node.js** runs JavaScript directly on a computer, and gives it what a server needs: reading and writing files (`node:fs`), network connections (`node:http`), timers, and the settings of the computer (`process.env`). Modules whose names start with `node:` are built into Node.js; you do not install them.
@@ -23,6 +31,9 @@ A Node.js program starts at one file and runs from top to bottom. The FreshNest 
 
 ### Settings: process.env
 
+> [!LIKE]
+> `process.env` is the **sealed envelope of instructions** the owner gives the shop manager every morning: the godown key number, the bank account, today's rules. The manager reads it when he opens the shop; customers never see it.
+
 `process.env` is an object with all the settings (**environment variables**) the program was started with. `process.env.DATABASE_URL` is the address of the database, `process.env.JWT_SECRET` the key for signing login tokens. The first line of `index.ts` is `import "dotenv/config";`: the **dotenv** package reads the `.env` file and puts every `NAME=value` line into `process.env`. Online there is no `.env` file; Render puts the same names into `process.env` directly.
 
 The database connection is made once, from that setting, and shared by every file:
@@ -38,6 +49,21 @@ Every route file then writes `import { prisma } from "../lib/db.js";` and uses `
 > `.js` at the end of imports such as `"../lib/db.js"` is not a mistake even though the file is `db.ts`. The server is compiled to `.js` files before it runs online, and Node.js needs the final name.
 
 ## Express: routes, requests and responses
+
+> [!SHORT]
+> Express connects each method + path to a function (a route); the function reads the request (`req`) and sends exactly one response (`res`).
+
+> [!STORY]
+> Hasan's bid arrives at the server: `POST /api/market/cm3x9/bid`. At the same moment, Karim's phone asks `GET /api/listings/mine`, and Rafiq's asks for transport jobs. Who decides which code handles which request? Express does: it looks at the method and the path, and hands each request to the right function.
+>
+> হাসানের bid server-এ এল: `POST /api/market/cm3x9/bid`। ঠিক সেই মুহূর্তে করিমের phone চাইল `GET /api/listings/mine`, আর রফিকের phone চাইল transport-এর কাজ। কোন request কোন code সামলাবে, কে ঠিক করে? Express: method আর path দেখে প্রতিটা request ঠিক function-এর হাতে দেয়।
+
+> [!LIKE]
+> Express is the **sorting room of a post office**. Letters (requests) come in; a clerk reads each address (method + path) and drops it on the right desk (the route's function). The desks are grouped into **departments** (routers): the listings desk, the market desk, the transport desk. Each desk must send exactly one reply per letter.
+>
+> Express হলো **ডাকঘরের বাছাই ঘর**। চিঠি (request) আসে; একজন কেরানি প্রতিটার ঠিকানা (method + path) পড়ে ঠিক টেবিলে (route-এর function) রেখে দেন। টেবিলগুলো **বিভাগে** (router) ভাগ করা: listings টেবিল, market টেবিল, transport টেবিল। প্রতিটা চিঠির জন্য প্রতিটা টেবিল ঠিক একটা উত্তর পাঠায়।
+
+@flow POST /api/market/cm3x9/bid -> app.use("/api/market", marketRouter) -> marketRouter.post("/:id/bid", …) -> handler(req, res) -> res.json({ ok: true })
 
 ### A server in six lines
 
@@ -94,6 +120,16 @@ answers `GET /api/listings/mine`: the farmer's own listings, the list behind My 
 
 ## Middleware: steps before the route
 
+> [!SHORT]
+> Middleware are checkpoints every request passes before it reaches its route; any checkpoint can add information or stop the request.
+
+> [!LIKE]
+> Think of **boarding a plane**. At the **entrance**, a guard checks you are allowed into the airport (`cors`). Your **bag goes through the scanner** and is opened up for checking (`express.json` reads the body). At the **check-in counter** your ID is matched with your ticket (`loadUser` reads the JWT and finds who you are). At the **boarding gate** they check your ticket is for *this* flight (`requireRole("DEALER")`). Only then do you sit on the plane (the route handler). Any checkpoint can send you back.
+>
+> **বিমানে ওঠার** কথা ভাবো। **প্রবেশপথে** একজন guard দেখেন তুমি airport-এ ঢুকতে পারবে কিনা (`cors`)। তোমার **ব্যাগ scanner-এ** যায় আর খুলে দেখা হয় (`express.json` body পড়ে)। **Check-in counter-এ** তোমার ID টিকিটের সাথে মেলানো হয় (`loadUser` JWT পড়ে বোঝে তুমি কে)। **Boarding gate-এ** দেখা হয় টিকিটটা *এই* flight-এর কিনা (`requireRole("DEALER")`)। তারপরই তুমি বিমানে বসো (route handler)। যেকোনো চেকপোস্ট তোমাকে ফেরত পাঠাতে পারে।
+
+@flow cors (entrance) -> express.json (bag scanner) -> cookieParser + loadUser (check-in: who are you?) -> requireAuth + requireRole (boarding gate) -> handler (your seat)
+
 ### A row of checkpoints
 
 **Middleware** is a function that runs **before** the route handler. It receives `req`, `res` and a third thing, `next`. It can:
@@ -112,6 +148,9 @@ A request goes through the middleware in the order they were added, like a row o
 - **38** `loadUser`: if the session cookie holds a valid JWT, find the user and put it in `req.user`. It never blocks: without a cookie the request simply goes on with no user.
 
 ### Guards: requireAuth and requireRole
+
+> [!GUESS]
+> Rafiq (a transporter) is logged in and sends `GET /api/market`. Which line of `requireRole` stops him, and with which status? *(Answer: line 50, `!roles.includes(req.user.role)`, because the market router only allows `"DEALER"`. He gets 403 "Not allowed for your role.")*
 
 Two middleware functions guard most routes:
 
@@ -132,6 +171,9 @@ A router can put a guard in front of **all** its routes with `router.use(…)`. 
 
 ### When something crashes
 
+> [!LIKE]
+> The error handler is the **hospital's emergency room**. Whatever goes wrong anywhere ends up there. The patient's family gets a calm message ("we are taking care of it"), while the doctors write the full details in the record (the server's log).
+
 If a handler throws an error that nobody catches, Express 5 sends it to the **error handler**: a middleware with four parameters, added last in `index.ts`:
 
 @code backend/src/index.ts 78-87 | app.use((_req, res) => res.status(404)
@@ -139,6 +181,19 @@ If a handler throws an error that nobody catches, Express 5 sends it to the **er
 Line 78 answers `404 Not found` for any path that no route matched. Lines 80–87 turn known problems into friendly `400` messages (a photo over 5 MB, broken JSON), write any other error to the server's log (`console.error`), and answer `500` with a general message. The user never sees the technical details.
 
 ## Checking input: zod
+
+> [!SHORT]
+> zod describes what valid input looks like, and the server refuses anything that does not match, before using it.
+
+> [!STORY]
+> Someone who wants to cause trouble opens a tool like Postman and sends a bid of **৳-5** to a listing, or a quantity of "lots", or a role called "SUPERADMIN" at registration. The website's form would never allow this, but the tool skips the form completely. The server is the last line of defence: it checks every value before it touches the database.
+>
+> ঝামেলা করতে চাওয়া কেউ Postman-এর মতো tool খুলে কোনো listing-এ **৳-৫** bid পাঠাল, বা পরিমাণ পাঠাল "অনেক", বা registration-এ role পাঠাল "SUPERADMIN"। Website-এর form কখনো এটা হতে দিত না, কিন্তু tool form-কে পুরোপুরি এড়িয়ে যায়। Server হলো শেষ প্রতিরক্ষা: database ছোঁয়ার আগে প্রতিটা মান যাচাই করে।
+
+> [!LIKE]
+> zod is the **quality checker at a rice godown**. Before a sack is accepted, he checks it against his checklist: *weight between 49 and 51 kg, moisture below 14%, the bag sewn shut*. A sack that fails is sent back with a note saying why. The zod schema is the checklist; `safeParse` is the checking.
+>
+> zod হলো **চালের গুদামের মান-পরীক্ষক**। একটা বস্তা নেওয়ার আগে তিনি তালিকা ধরে মিলিয়ে দেখেন: *ওজন ৪৯ থেকে ৫১ kg, আর্দ্রতা ১৪%-এর কম, মুখ সেলাই করা*। না মিললে কারণ লিখে বস্তা ফেরত। zod schema হলো সেই তালিকা, আর `safeParse` হলো মিলিয়ে দেখা।
 
 ### Never trust input
 
@@ -179,6 +234,11 @@ The real Marketplace route starts like this:
 
 > [!WORDS]
 > **Node.js**: runs JavaScript on the server. **process.env / environment variable**: the program's settings. **dotenv**: copies `.env` into `process.env`. **Express**: the web-server package. **route / handler**: method + path → function. **req / res**: the request / the response. **router**: a group of routes in one file. **mount**: `app.use("/api/x", xRouter)`. **middleware**: a step before the handler; **next()**: go on. **guard**: middleware that may stop a request (`requireAuth`, `requireRole`). **error handler**: catches crashes, answers 500. **zod / schema**: a description of valid input. **safeParse**: check without throwing. **regular expression**: a text pattern like `/^\d+$/`.
+
+> [!FRIEND]
+> "The FreshNest server is a Node.js program built with Express. Express sends each request to a route by its method and path, and routes are grouped into routers like the market router. Before a route runs, middleware checks the request: it reads the JSON body and the cookie, finds the logged-in user, and guards like `requireRole` stop anyone without the right role. Every route checks its input with zod, then uses the database and answers with `res.json`."
+>
+> "FreshNest server হলো Express দিয়ে বানানো একটা Node.js program। Express প্রতিটা request-কে method আর path দেখে একটা route-এ পাঠায়, আর route-গুলো market router-এর মতো router-এ ভাগ করা। Route চলার আগে middleware request যাচাই করে: JSON body আর cookie পড়ে, login করা user খুঁজে বের করে, আর `requireRole`-এর মতো guard সঠিক role ছাড়া কাউকে ঢুকতে দেয় না। প্রতিটা route zod দিয়ে input যাচাই করে, তারপর database ব্যবহার করে `res.json` দিয়ে উত্তর দেয়।"
 
 ### Check yourself
 

@@ -4,6 +4,14 @@ You now know every building block. This last part follows one click through the 
 
 ## One click, from the button to the database and back
 
+> [!SHORT]
+> Almost every FreshNest feature follows one path: click → state → request → middleware → route → zod → Prisma → database → JSON → state → screen.
+
+> [!LIKE]
+> Following one click is like following **one parcel through a courier company**. Hasan hands over the parcel at the counter (the click and the request). It gets a label and is checked at the gate (middleware and guards), sorted to the right van (the route), checked again at the warehouse (zod), stored on and taken from the right shelf (the database), and finally the reply comes back to Hasan's door (the response and the new screen).
+>
+> একটা click-এর পেছনে যাওয়া হলো **courier company-র ভেতর দিয়ে একটা parcel-এর যাত্রা দেখার** মতো। হাসান counter-এ parcel দিলেন (click আর request); gate-এ label লাগানো আর যাচাই হলো (middleware আর guard); ঠিক গাড়িতে তোলা হলো (route); গুদামে আবার যাচাই (zod); ঠিক তাক থেকে নেওয়া হলো (database); আর শেষে উত্তর ফিরে এল হাসানের দরজায় (response আর নতুন screen)।
+
 ### The story
 
 A dealer from Bogura opens the Marketplace, opens the **Farmer's districts** dropdown and clicks **Only my district**. Less than a second later the list shows only listings from Bogura. Here is everything that happens in between, with the part of this book that explains each step.
@@ -57,6 +65,12 @@ Read it with Part 7: listings that this dealer may see (`visibleTo(me)`, the vis
 
 > [!KEY]
 > Almost every feature of FreshNest follows this same path. Only the page, the endpoint and the rules change. If you can draw this path on a board, you understand the architecture of the whole project.
+
+> [!GUESS]
+> Hasan changes the address by hand to `/api/market?districtIds=abc`. Does he get an error? *(Answer: no. zod sees that `abc` is not digits and commas, so `safeParse` fails, and line 25 of the market route falls back to no filters. He gets status 200 with all the listings in his area. A broken filter must not break the Marketplace.)*
+
+> [!TRY]
+> Trace a second click on your own, on paper: **Karim accepts Hasan's offer** on *My Sales*. Find the button text in `frontend/src/app/farmer/sales/page.tsx`, the `api(…)` call it makes, the route in `backend/src/routes/offers.ts`, and what it writes to the database. Use the method from the next chapter. Then check your answer in the code guide (chapter 11, "Offers").
 
 ## Reading code you have never seen
 
@@ -197,6 +211,13 @@ You are ready for "How the FreshNest code works". Read it in order, but if you w
 
 > [!BN]
 > এখন তুমি "How the FreshNest code works" পড়ার জন্য প্রস্তুত। ক্রমানুসারে পড়ো; উপরের table বলে এই বইয়ের কোন part-এর পরে code guide-এর কোন chapter পড়লে সবচেয়ে ভালো মিলবে। Code guide-এ কোনো শব্দ মনে না পড়লে পরের chapter-এর শব্দ-তালিকায় দেখো, তারপর এই বইয়ের যে chapter-এ সেটা বোঝানো হয়েছে সেখানে ফিরে যাও।
+
+### Your next steps, as a story
+
+> [!STORY]
+> Karim's potatoes reached Hasan's warehouse. In the same way, you have reached the end of this book: you know the words, the pictures and the path of one click. Now open "How the FreshNest code works". When a chapter feels hard, come back here: find the word in the list below, read the story and the comparison again, and try once more. Every developer you meet learned it exactly this way, one chapter at a time.
+>
+> করিমের আলু হাসানের গুদামে পৌঁছে গেছে। একইভাবে তুমিও এই বইয়ের শেষে পৌঁছেছ: শব্দগুলো, ছবিগুলো আর একটা click-এর পুরো পথ তুমি জানো। এখন "How the FreshNest code works" খোলো। কোনো chapter কঠিন লাগলে এখানে ফিরে এসো: নিচের তালিকায় শব্দটা খোঁজো, গল্প আর তুলনাটা আবার পড়ো, তারপর আবার চেষ্টা করো। যত developer দেখবে, সবাই ঠিক এভাবেই শিখেছেন, একটা একটা chapter করে।
 
 ## English–Bangla word list
 

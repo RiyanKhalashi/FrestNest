@@ -4,6 +4,12 @@ The website (`frontend/`) is built with **React**, a library for building pages 
 
 ## The page as a tree, and events
 
+> [!SHORT]
+> The browser turns HTML into a tree of objects (the DOM) and draws it; events like clicks let code react and change that tree.
+
+> [!LIKE]
+> The DOM is like a **family tree (বংশতালিকা)**: `<html>` is the grandfather, `<body>` his son, a `<form>` the grandson, and the inputs and the button are the great-grandchildren. An **event** is like a **doorbell**: when it rings (a click), whoever is listening goes to the door (your function runs).
+
 ### The DOM
 
 When the browser reads HTML, it builds a tree of objects in memory, one object per element. This tree is the **DOM** (Document Object Model). What you see on the screen is always a drawing of the DOM. JavaScript can change the DOM, and the browser redraws the page:
@@ -28,11 +34,27 @@ Changing the DOM by hand like this works for small pages, but in a big applicati
 
 ## React: components, JSX and props
 
+> [!SHORT]
+> In React you write components: functions that describe a piece of the page for the current data, and React keeps the screen matching the data.
+
+> [!STORY]
+> On the Marketplace, Hasan types "Bog" in the district search box. With every letter, the list of districts shrinks: *Bogura*. He ticks it, and the listings below change to Bogura only. Nobody wrote code that says "remove card 3, remove card 7, move card 9 up". The code only says "show the listings in this list"; React works out what to change on the screen.
+>
+> Marketplace-এ হাসান district খোঁজার box-এ লিখলেন "Bog"। প্রতিটা অক্ষরের সাথে district-এর তালিকা ছোট হতে হতে রইল শুধু *Bogura*। তিনি tick দিলেন, নিচের listing-গুলো বদলে শুধু বগুড়ার হলো। কেউ এমন code লেখেনি যে "৩ নম্বর card সরাও, ৭ নম্বর সরাও, ৯ নম্বর উপরে তোলো"। Code শুধু বলে "এই তালিকার listing-গুলো দেখাও"; screen-এ কী বদলাতে হবে React নিজে বের করে।
+
+> [!LIKE]
+> React is like the **operator of a cricket scoreboard**. You do not repaint the whole board after every ball; you just say *"the score is now 145 for 3"*, and the operator changes only the digits that differ. Your component describes the board for the current score; React changes only what is different.
+>
+> React হলো **ক্রিকেট scoreboard-এর অপারেটরের** মতো। প্রতি বলের পর পুরো board নতুন করে রং করা হয় না; তুমি শুধু বলো *"এখন স্কোর ১৪৫/৩"*, আর অপারেটর শুধু যে সংখ্যাগুলো বদলেছে সেগুলো বদলান। তোমার component বর্তমান স্কোরের জন্য board কেমন হবে তা বর্ণনা করে; React শুধু আলাদা অংশটুকু বদলায়।
+
 ### The big idea
 
 In React you do not change the page step by step. You write a function that **describes what the page should look like for the current data**. When the data changes, React calls the function again and updates only the parts of the DOM that are different. You think about *what*, React handles *how*.
 
 ### Components
+
+> [!LIKE]
+> Components are **bricks**. A builder makes one good brick shape and uses it in every wall. FreshNest makes the district dropdown once and uses it on three pages, just as the same brick goes into the kitchen wall and the bedroom wall.
 
 A **component** is a function that returns a piece of page. Its name starts with a capital letter. Components are used like HTML tags, and can contain other components:
 
@@ -70,6 +92,11 @@ The HTML-like code in a component is **JSX**. The `.tsx` file extension means "T
 
 ### Props: a component's inputs
 
+> [!LIKE]
+> Props are the **order slip you give a tailor**: *"shirt, size L, blue, full sleeves"*. The tailor (the component) is the same; different slips give different shirts. `<DistrictPicker label="Farmer's districts" … />` is one slip; `<DistrictPicker label="Pickup districts" … />` is another.
+>
+> Props হলো **দর্জিকে দেওয়া order slip**: *"শার্ট, L size, নীল, ফুল হাতা"*। দর্জি (component) একই, slip আলাদা হলে শার্টও আলাদা। `label="Farmer's districts"` একটা slip, `label="Pickup districts"` আরেকটা।
+
 **Props** (properties) are the inputs of a component, written like HTML attributes. The component receives them as **one object**, usually destructured right in the brackets. This is the real start of the district dropdown component:
 
 @code frontend/src/components/common/DistrictPicker.tsx 10-12 | export function DistrictPicker({
@@ -90,6 +117,9 @@ The same component is used on three pages with different props: Find deals (tran
 
 ### Lists and keys
 
+> [!LIKE]
+> Keys are like **roll numbers in a class photo**. If the students change seats between two photos, the teacher still knows who is who by their roll numbers. Without keys, React would have to guess which card moved where.
+
 To show a list, `map` the data to JSX elements (Part 3). Each element in a list needs a **key**: a value that is unique in that list and stays the same for the same item, usually its id. React uses keys to know which item is which when the list changes. The district checkboxes:
 
 @code frontend/src/components/common/DistrictPicker.tsx 55-62 | <div className="dpick-list">
@@ -109,6 +139,14 @@ Line 59 above uses the first form with a class chosen by a ternary: `className={
 > তালিকা দেখাতে data-কে `map` করে JSX বানানো হয়। তালিকার প্রতিটা element-এর একটা **key** লাগে: তালিকায় অনন্য আর একই জিনিসের জন্য সবসময় একই একটা মান, সাধারণত id; তালিকা বদলালে কোনটা কোন জিনিস React এটা দিয়েই চেনে। JSX-এর ভেতরে `if` লেখা যায় না, তাই দুটো ছোট রূপ ব্যবহার হয়: `{cond && <X />}` মানে cond সত্য হলে তবেই X দেখাও (login page-এর error box); `{cond ? <A /> : <B />}` মানে একটা অথবা অন্যটা (`busy` হলে "Logging in…", না হলে "Log in")।
 
 ## State and hooks
+
+> [!SHORT]
+> State is the component's memory; changing it with its setter makes React draw the component again, and hooks like `useEffect` do extra jobs after drawing.
+
+> [!LIKE]
+> State is a **whiteboard in the room**. The page is always drawn from what is written on the whiteboard. To change the page, you do not scribble on the page itself; you **rewrite the whiteboard with the setter**, and React redraws the page from it.
+>
+> State হলো **ঘরের একটা whiteboard**। Page সবসময় whiteboard-এ যা লেখা তা দেখে আঁকা হয়। Page বদলাতে চাইলে page-এর উপর হিজিবিজি নয়, **setter দিয়ে whiteboard নতুন করে লেখো**, আর React সেটা দেখে page আবার আঁকে।
 
 ### State: data that changes the page
 
@@ -136,6 +174,15 @@ The login page keeps five pieces of state:
 > [!MISTAKE]
 > Changing state in place: `dists.push(6)` or `f.mode = "BID"`. React does not notice, so the page does not update. Make a new value instead: `setDists([...dists, 6])`, `setF({ ...f, mode: "BID" })`.
 
+What happens when Hasan clicks the district button, step by step:
+
+| Step | `open` | What you see |
+|---|---|---|
+| 1. The page is drawn | `false` | only the button "All districts" |
+| 2. Hasan clicks; `onClick` runs `setOpen(!open)` | becomes `true` | (nothing yet) |
+| 3. React calls the component again (re-render) | `true` | `{open && …}` is now true: the panel with checkboxes appears |
+| 4. He clicks **Done**; `setOpen(false)` | `false` | re-render: the panel disappears |
+
 ### Hooks
 
 Functions whose names start with `use` (`useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`, and FreshNest's own `useLiveEvent`) are **hooks**: React's tools for giving a component memory and side jobs. Two rules: call hooks only at the **top level** of a component (never inside an `if` or a loop), and only in components or other hooks.
@@ -149,6 +196,11 @@ Functions whose names start with `use` (`useState`, `useEffect`, `useRef`, `useM
 | `useCallback(fn, [deps])` | remember a function until `deps` change |
 
 ### useEffect: doing things after drawing
+
+> [!LIKE]
+> `useEffect` is like telling your son: **"after you reach home, phone me"** (the side job happens *after* the main job of drawing). The dependency list is **"…and phone me again whenever your address changes"**. The clean-up function is **hanging up the phone** before the next call.
+>
+> `useEffect` হলো ছেলেকে বলা: **"বাড়ি পৌঁছে আমাকে ফোন দিও"** (মূল কাজ, মানে আঁকা, শেষ হওয়ার *পরে* পার্শ্ব-কাজ)। Dependency তালিকা হলো **"…আর ঠিকানা বদলালে আবার ফোন দিও"**। Clean-up function হলো পরের call-এর আগে **ফোন রেখে দেওয়া**।
 
 Some work does not draw anything: loading data from the server, listening for key presses, starting a timer. Such work is a **side effect**, and it goes in `useEffect`:
 
@@ -174,6 +226,8 @@ The district dropdown uses this to close itself on a click outside or the Escape
 
 ### Loading data: the Marketplace page
 
+@flow Hasan ticks Bogura -> setDists([6]) -> re-render -> load is a new function -> useEffect runs load() -> api("/market?districtIds=6") -> setListings(…) -> re-render: Bogura listings
+
 Now everything comes together in the way a FreshNest page loads its data:
 
 @code frontend/src/app/dealer/market/page.tsx 186-191,197-199 | const load = useCallback(async () => {
@@ -192,6 +246,14 @@ A ref keeps the newest version of `fn` (lines 39–40), and an effect starts lis
 > Marketplace page-এ সব একসাথে: `load` filter থেকে query বানায়, server-কে জিজ্ঞেস করে, উত্তর `setListings` দিয়ে state-এ রাখে; `useCallback(…, [f, dists])` filter বা district না বদলানো পর্যন্ত একই function রাখে। `useEffect(() => { load(); }, [load])` প্রথমবার আঁকার পরে চলে, **আর প্রতিবার `load` বদলালে**, মানে প্রতিবার filter বদলালে। তাই district বাছাই → `setDists` → re-render → নতুন `load` → effect চলে → নতুন listing → নতুন তালিকা আঁকা। "Filter বদলালে reload করো" আলাদা করে লিখতে হয়নি, dependency থেকেই হয়ে যায়। `useLiveEvent` FreshNest-এর নিজের বানানো **custom hook**: server "market" ping পাঠালে `load` আবার চালায়।
 
 ## Next.js: pages, layouts and the server side
+
+> [!SHORT]
+> In Next.js every folder with a `page.tsx` is a page whose URL is the folder's path, and `layout.tsx` files put a shared frame around the pages below them.
+
+> [!LIKE]
+> Next.js is like a **building with a floor plan**. Each folder is a **room**, and the URL is the **room number**: `/dealer/market` is the Market room on the Dealer floor. A `layout.tsx` is the **corridor and walls** shared by every room on that floor: the dealer's side menu, top bar and bell are there whichever dealer room you enter.
+>
+> Next.js হলো **নকশা অনুযায়ী বানানো একটা ভবন**। প্রতিটা folder একটা **ঘর**, আর URL হলো **ঘরের নম্বর**: `/dealer/market` মানে Dealer তলার Market ঘর। `layout.tsx` হলো সেই তলার সব ঘরের **বারান্দা আর দেয়াল**: dealer-এর যে ঘরেই ঢোকো, পাশের menu, উপরের bar আর ঘণ্টা সেখানে থাকে।
 
 ### Folders are pages
 
@@ -241,6 +303,14 @@ Next.js can run a component in two places: on the **server** (to send ready HTML
 
 > [!WORDS]
 > **DOM**: the page as a tree of objects. **event / listener**: something that happens / code that reacts. **React**: draws the page from data. **component**: a function that returns a piece of page. **JSX / .tsx**: HTML inside TypeScript. **props**: a component's inputs. **key**: an item's unique id in a list. **fragment**: `<>…</>`. **state / setter**: data that changes the page / the function that changes it. **re-render**: React calls the component again. **controlled input**: `value` + `onChange`. **hook**: `useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`. **side effect / dependencies / clean-up**. **custom hook**: your own `useSomething`. **App Router**: folders are pages. **layout / children**: the frame / the page inside it. **"use client"**: run this component in the browser. **Link / router / useSearchParams**: change page / change URL from code / read the query.
+
+> [!GUESS]
+> You want to change the text of the **Done** button in the district dropdown. Which file do you open? *(Answer: `frontend/src/components/common/DistrictPicker.tsx`, because the dropdown is a shared component in `components/common`. Search for `Done` with `Ctrl + Shift + F` to find the line.)*
+
+> [!FRIEND]
+> "The FreshNest website is built from React components: functions that return JSX, which looks like HTML. Components get inputs called props, and keep their own memory called state; calling a state setter makes React redraw the component, and `useEffect` runs jobs like loading data after drawing and again when its dependencies change. Next.js turns folders into pages: `app/dealer/market/page.tsx` is the page at `/dealer/market`, and `layout.tsx` files add the shared frame."
+>
+> "FreshNest website React component দিয়ে বানানো: এমন function যা HTML-এর মতো দেখতে JSX ফেরত দেয়। Component input পায় (props), আর নিজের স্মৃতি রাখে (state); state-এর setter call করলে React component আবার আঁকে, আর `useEffect` আঁকার পরে data আনার মতো কাজ চালায়, dependency বদলালে আবার চালায়। Next.js folder-কে page বানায়: `app/dealer/market/page.tsx` হলো `/dealer/market` page, আর `layout.tsx` সবার জন্য একই ফ্রেম যোগ করে।"
 
 ### Check yourself
 

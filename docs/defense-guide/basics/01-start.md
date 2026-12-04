@@ -13,16 +13,41 @@ This book is for you if you opened the code guide and felt that the code used wo
 
 ### How every idea is explained
 
-Most sections follow the same pattern:
+Learning code is easier when a new idea is tied to something you already know. So most chapters follow the same steps:
 
-1. **The idea in simple English**, in a few short paragraphs.
-2. **The same idea in Bangla** (the orange box). Code words stay in English, because you will see them in English in the code.
-3. **A small practice example**, made up to be as easy as possible.
-4. **The same idea in the real FreshNest code**, with the real file name and line numbers. This connects the book to the project.
-5. **Try it yourself**, **Words to remember**, **Common mistake** boxes, and a few **check yourself** questions at the end of a chapter.
+@flow Story scene -> In one line -> Everyday comparison -> The idea -> In Bangla -> Small example -> Real FreshNest code -> Guess / Try -> Say it to a friend
+
+1. **A story scene.** Something happens to the people of our story (next section). Then we ask: *what did the code do just now?*
+2. **In one line.** The whole chapter in one sentence, so you know where you are going.
+3. **Think of it like this.** The idea compared with something from daily life: a tea stall, a tailor's receipt, a haat, a bKash transfer.
+4. **The idea in simple English**, and then **the same idea in Bangla** (the orange box). Code words stay in English, because you will see them in English in the code.
+5. **A small example**, as easy as possible, and then **the same idea in the real FreshNest code**, with the real file name and line numbers.
+6. **Guess first, then check**, **Try it yourself** and **step-by-step tables** that show how values change, line by line.
+7. **Say it to a friend.** A short explanation you can say out loud. If you can say it, you understand it (and it is good practice for the viva).
 
 > [!BN]
-> প্রতিটা ধারণা একই নিয়মে বোঝানো হয়েছে: প্রথমে সহজ English-এ, তারপর কমলা box-এ বাংলায়, তারপর একটা ছোট অনুশীলনের উদাহরণ, আর শেষে FreshNest-এর আসল code-এ একই জিনিস (আসল file-এর নাম আর line number সহ)। Code-এর শব্দগুলো English-এই রাখা হয়েছে, কারণ code-এ তুমি সেগুলো English-এই দেখবে।
+> নতুন ধারণা আগে থেকে জানা কোনো জিনিসের সাথে মিলিয়ে নিলে সহজে বোঝা যায়। তাই প্রতিটা chapter একই ধাপে চলে: গল্পের একটা দৃশ্য → এক কথায় পুরো chapter → দৈনন্দিন জীবনের একটা তুলনা (চায়ের দোকান, দর্জির রসিদ, হাট, bKash) → সহজ English-এ ধারণা → কমলা box-এ বাংলায় → ছোট উদাহরণ → FreshNest-এর আসল code → আগে অনুমান করো, তারপর মিলিয়ে দেখো → বন্ধুকে বুঝিয়ে বলো। নিজের মুখে বুঝিয়ে বলতে পারলে বুঝবে যে সত্যিই বুঝেছ (viva-র জন্যও এটা ভালো অনুশীলন)।
+
+### The people in our story
+
+The whole book follows one story. These people are the demo accounts of FreshNest, so you can log in as each of them and see their screens:
+
+| Person | Role | Where | Phone (demo login) |
+|---|---|---|---|
+| **Karim Uddin** | farmer | Shakharia village, Bogura Sadar | `01712345678` |
+| **Hasan Ali** (Hasan Traders) | dealer (buyer) | Bogura Sadar | `01811000001` |
+| **Rubel Hossain** (Joypurhat Fresh) | dealer, Hasan's competitor | Joypurhat Sadar | `01811000002` |
+| **Rafiq Islam** (Bogura Logistics) | transport provider (truck owner) | Bogura Sadar | `01911000001` |
+| **Nusrat Jahan** | admin (Super Admin) | Bogura Sadar | `01700000001` |
+
+> [!STORY]
+> Karim has just harvested **30 mon of potatoes**. In the old days he would carry them to the haat, and a middleman would set the price. This time he opens FreshNest on his phone and creates a listing: *Potato, 30 mon, bidding for 24 hours*. In Bogura, Hasan sees the listing and bids ৳26.50 per kg. In Joypurhat, Rubel bids ৳27. Hasan bids ৳27.50 and wins. Rafiq's truck carries the potatoes to Hasan's warehouse, and Nusrat, the admin, makes sure everyone plays fair.
+>
+> Every chapter of this book stops somewhere in this story and asks: what did the code do just now?
+>
+> করিম মাত্র **৩০ মন আলু** তুলেছেন। আগে হলে হাটে নিয়ে যেতেন, আর দালাল দাম ঠিক করত। এবার তিনি phone-এ FreshNest খুলে একটা listing দিলেন: *আলু, ৩০ মন, ২৪ ঘণ্টার নিলাম (bidding)*। বগুড়া থেকে হাসান ৳২৬.৫০ bid দিলেন, জয়পুরহাট থেকে রুবেল দিলেন ৳২৭, হাসান আবার ৳২৭.৫০ দিয়ে জিতলেন। রফিকের truck আলু পৌঁছে দিল, আর admin নুসরাত দেখলেন সব ঠিকঠাক হচ্ছে কিনা। এই বইয়ের প্রতিটা chapter গল্পের কোথাও থেমে জিজ্ঞেস করে: এই মুহূর্তে code কী করল?
+
+@flow Karim lists 30 mon -> Hasan and Rubel bid -> Hasan wins (deal) -> Rafiq carries -> codes at pickup and delivery -> everyone rates
 
 ### The coloured boxes
 
@@ -37,6 +62,38 @@ Most sections follow the same pattern:
 
 > [!TRY]
 > A small thing to type and run on your own computer. Doing it once teaches more than reading it three times.
+
+And the teaching boxes:
+
+> [!SHORT]
+> The whole chapter in one sentence, at the start of a chapter.
+
+> [!STORY]
+> A scene from the story of Karim, Hasan, Rubel, Rafiq and Nusrat, in English and Bangla.
+
+> [!LIKE]
+> The idea compared with something from everyday life.
+
+> [!GUESS]
+> A question to answer in your head before reading on. The answer is in brackets after it.
+
+> [!TRICK]
+> A short trick to remember something.
+
+> [!FRIEND]
+> The chapter explained in a few sentences you can say aloud, in English and Bangla.
+
+### How to study with this book
+
+- **One chapter a day**, about 20–30 minutes. Short daily study is remembered far better than one long night.
+- **Read the story box first**, then the "in one line" box. Now you know what the chapter is for.
+- **Cover the answers.** In "Guess first" boxes and "Check yourself" questions, answer in your head (or on paper) *before* you read the answer. Trying to remember is what makes memory strong.
+- **Type the small examples yourself** in the browser console. Do not copy-paste; typing makes you notice every sign.
+- **Say it to a friend** (or to yourself, aloud) at the end of each chapter. If you get stuck, read that section again.
+- **Come back after a few days** to the "Words to remember" boxes of earlier chapters. Repeating after a gap moves things into long-term memory.
+
+> [!BN]
+> প্রতিদিন একটা chapter, ২০–৩০ মিনিট: এক রাতে অনেক পড়ার চেয়ে প্রতিদিন অল্প পড়া অনেক বেশি মনে থাকে। আগে গল্পের box আর "এক কথায়" box পড়ো। "আগে অনুমান করো" আর "Check yourself" প্রশ্নে উত্তর ঢেকে রেখে আগে নিজে ভাবো: মনে করার চেষ্টাটাই স্মৃতিকে শক্ত করে। ছোট উদাহরণগুলো copy না করে নিজে টাইপ করো। Chapter শেষে কাউকে (বা নিজেকে জোরে) বুঝিয়ে বলো। কয়েক দিন পর আগের chapter-গুলোর "Words to remember" আবার দেখো।
 
 ### Where to practise
 
@@ -73,7 +130,20 @@ The last chapters of this book give a full reading map and an English–Bangla w
 
 ## Computers, programs and the web
 
+> [!SHORT]
+> A website is two computers talking: the user's phone or laptop asks, a server answers, and the server keeps everything in a database.
+
+> [!STORY]
+> In Shakharia village, Karim taps the FreshNest icon on his phone. A second later he sees his listings. Where did that list come from? Not from his phone: his phone only *asked*. A computer far away (the server) read his listings from its records (the database) and *sent* them back. This chapter is about those three: the asker, the answerer and the records.
+>
+> শাখারিয়া গ্রামে করিম phone-এ FreshNest খুললেন, এক সেকেন্ডে নিজের listing-গুলো দেখলেন। তালিকাটা এল কোথা থেকে? Phone থেকে নয়, phone শুধু *জিজ্ঞেস* করেছে। দূরের একটা computer (server) তার খাতা (database) থেকে listing পড়ে *পাঠিয়ে* দিয়েছে। এই chapter এই তিনজনকে নিয়ে: যে জিজ্ঞেস করে, যে উত্তর দেয়, আর খাতা।
+
 ### A program is a list of instructions
+
+> [!LIKE]
+> A program is like a **recipe for khichuri** written for a new cook who knows nothing: "Wash 2 cups of rice. Add 1 cup of dal. Add 6 cups of water. Boil for 20 minutes." The cook follows each line exactly, in order, and never guesses. A computer is that cook: very fast, very obedient, and with no common sense. If the recipe says "add 60 cups of water", it will.
+>
+> Program হলো একদম নতুন রাঁধুনির জন্য লেখা **খিচুড়ির রেসিপি**: "২ কাপ চাল ধোও, ১ কাপ ডাল দাও, ৬ কাপ পানি দাও, ২০ মিনিট সেদ্ধ করো।" রাঁধুনি প্রতিটা লাইন হুবহু ক্রমানুসারে মানে, নিজে কিছু আন্দাজ করে না। Computer ঠিক এই রাঁধুনি: খুব দ্রুত, খুব বাধ্য, কিন্তু কোনো কাণ্ডজ্ঞান নেই। রেসিপিতে "৬০ কাপ পানি" লিখলে সে তাই দেবে।
 
 A computer does nothing by itself. A **program** is a list of instructions that tells it exactly what to do, step by step, written in a **programming language** that both humans and the computer can read. FreshNest is written in two languages that are almost the same: **JavaScript** and **TypeScript** (TypeScript is JavaScript with extra labels; Part 4).
 
@@ -83,6 +153,13 @@ The text of a program is called **source code** (or just **code**). Code lives i
 > Computer নিজে থেকে কিছুই করে না। **Program** হলো ধাপে ধাপে লেখা নির্দেশের একটা তালিকা, যা computer-কে বলে ঠিক কী করতে হবে। এই নির্দেশগুলো লেখা হয় একটা **programming language**-এ। FreshNest লেখা হয়েছে **JavaScript** আর **TypeScript**-এ (TypeScript হলো label লাগানো JavaScript)। লেখা নির্দেশগুলোকে বলে **source code** বা **code**। Code থাকে সাধারণ text file-এ। Node.js computer-এ JavaScript চালায়, আর Chrome web page-এর ভেতরে JavaScript চালায়।
 
 ### Client and server
+
+> [!LIKE]
+> Think of a **restaurant**. You (the **client**) sit at a table and give your order to the waiter. The **kitchen** (the **server**) cooks it and sends the plate back. The **store room** (the **database**) holds the rice, fish and vegetables. You never walk into the kitchen or the store room yourself; you only order and receive. A website works exactly like this, many times a second.
+>
+> একটা **রেস্টুরেন্ট** ভাবো। তুমি (**client**) টেবিলে বসে waiter-কে order দাও; **রান্নাঘর** (**server**) রান্না করে plate পাঠায়; **ভাঁড়ার ঘর** (**database**)-এ চাল, মাছ, সবজি রাখা থাকে। তুমি নিজে কখনো রান্নাঘরে বা ভাঁড়ারে ঢোকো না, শুধু order দাও আর খাবার পাও। Website ঠিক এভাবেই কাজ করে, প্রতি সেকেন্ডে অনেকবার।
+
+@flow You at the table = client (browser) -> order = request -> kitchen = server -> store room = database -> plate = response
 
 When you open a website, two computers work together:
 
@@ -104,6 +181,11 @@ The client sends a **request** ("give me the list of listings"), and the server 
 
 ### Frontend, backend and database
 
+> [!LIKE]
+> In a **shop**, the counter with the goods on display is the **frontend**: what customers see and touch. The shopkeeper behind the counter is the **backend**: he checks the money, applies the shop's rules ("no credit to strangers") and fetches goods. The locked godown at the back and the shop's khata are the **database**. A customer may point at anything, but only the shopkeeper opens the godown.
+>
+> একটা **দোকানে** সাজানো জিনিসসহ counter হলো **frontend**: ক্রেতা যা দেখে আর ছোঁয়। Counter-এর পেছনের দোকানদার হলো **backend**: টাকা মিলিয়ে দেখে, দোকানের নিয়ম মানে ("অচেনা লোককে বাকি নয়") আর জিনিস এনে দেয়। পেছনের তালাবন্ধ গুদাম আর দোকানের খাতা হলো **database**। ক্রেতা যেকোনো জিনিস দেখাতে পারে, কিন্তু গুদাম খোলে শুধু দোকানদার।
+
 A web application is usually split into three parts. FreshNest has exactly these three:
 
 | Part | What it does | In FreshNest | Folder |
@@ -121,6 +203,11 @@ The frontend never talks to the database directly. It always asks the backend, a
 > Browser (frontend) → asks → server (backend) → reads and writes → database. The answer goes back the same way.
 
 ### URLs: the address of everything
+
+> [!LIKE]
+> A URL is like the **address on an envelope**: *Bogura → Sadar → Shakharia → Karim's house → please give this to the eldest son*. The domain is the town and the house, the path is the room inside the house, and the query is the little note "please give this to…". A **port** is like a **counter number at a bank**: same building, but counter 3000 serves the website and counter 4000 serves the server.
+>
+> URL হলো **খামের উপরের ঠিকানার** মতো: *বগুড়া → সদর → শাখারিয়া → করিমের বাড়ি → বড় ছেলেকে দেবেন*। Domain হলো শহর আর বাড়ি, path বাড়ির ভেতরের ঘর, আর query হলো ছোট্ট নোট "অমুককে দেবেন"। **Port** হলো **ব্যাংকের counter নম্বরের** মতো: একই ভবন, কিন্তু ৩০০০ নম্বর counter website দেখে, ৪০০০ নম্বর counter server।
 
 A **URL** is the address of a page or of a piece of data. Take this one:
 
@@ -155,9 +242,25 @@ The code is the same in both places. Only the **settings** (which database, whic
 > [!WORDS]
 > **client**: the user's browser. **server**: the program that answers. **request / response**: question and answer between them. **frontend / backend**: the browser part / the server part. **database**: permanent storage. **URL**: an address. **localhost**: this computer. **port**: a number that picks the program on a computer. **development / production**: on your laptop / live on the internet.
 
+> [!GUESS]
+> Karim's phone shows his listings. Where are they **stored**: on his phone, on the website, or in the database? *(Answer: in the database. The phone only shows a copy that the server sent. That is why Karim sees the same listings on any phone he logs in with.)*
+
 ## Files, folders and your tools
 
+> [!SHORT]
+> Code lives in files and folders; you read it in VS Code, run it from the terminal, and npm brings in ready-made code from others.
+
+> [!STORY]
+> You copy the FreshNest project to your laptop and open it in VS Code. On the left you see folders: `backend`, `frontend`, `docs`. Inside them, hundreds of files. Where do you even start? This chapter gives you the map: how files and folders are named, how to find a file in two seconds, and how to start the whole app with one command.
+>
+> FreshNest project laptop-এ নিয়ে VS Code-এ খুললে বাম দিকে দেখবে `backend`, `frontend`, `docs` folder, ভেতরে শত শত file। কোথা থেকে শুরু করবে? এই chapter সেই মানচিত্র দেয়: file আর folder-এর নাম কীভাবে পড়তে হয়, দুই সেকেন্ডে কীভাবে একটা file খুঁজে পাবে, আর এক command-এ পুরো app কীভাবে চালু করবে।
+
 ### Files, folders and paths
+
+> [!LIKE]
+> A path is like telling someone where a paper is kept: *"the almirah in the bedroom → the second drawer → the blue file → the land paper"*. In code that becomes `bedroom/almirah/drawer-2/blue-file/land-paper.pdf`. Each `/` means "go inside".
+>
+> Path হলো কাগজটা কোথায় রাখা তা বলে দেওয়ার মতো: *"শোবার ঘরের আলমারি → দ্বিতীয় ড্রয়ার → নীল ফাইল → জমির কাগজ"*। Code-এ এটা হয় `bedroom/almirah/drawer-2/blue-file/land-paper.pdf`। প্রতিটা `/` মানে "ভেতরে যাও"।
 
 Code is kept in **files**, and files are kept in **folders** (also called **directories**). A **path** is the way to a file through its folders. In this book and in the code guide paths are written with forward slashes, like `frontend/src/lib/units.ts`. That means: open folder `frontend`, then `src`, then `lib`, and there is the file `units.ts`.
 
@@ -187,6 +290,9 @@ The **file extension** (the end of the name) says what is inside: `.ts` TypeScri
 
 ### The terminal
 
+> [!LIKE]
+> Clicking is like pointing at things in a shop; the terminal is like **telling the shopkeeper exactly what you want in words**: "give me 2 kg of rice". It feels harder at first, but it is faster and exact, and many developer tools only understand words.
+
 The **terminal** (also called the command line or shell) is a window where you type commands instead of clicking. On Windows it is PowerShell; in VS Code press `` Ctrl + ` ``. A few commands you will use:
 
 ```bash
@@ -205,6 +311,11 @@ To stop a running program (such as `npm run dev`), click in the terminal and pre
 
 ### Node.js, npm and packages
 
+> [!LIKE]
+> Cooking a big dinner, you do not grow your own spices and grind your own flour: you **buy ready-made packets**. Packages are those packets of code. `package.json` is the **shopping list**, `npm install` is **going to the shop with the list**, and `node_modules` is the **full shopping bag** (big, and you can always buy it again with the same list, so it is never saved in git).
+>
+> বড় দাওয়াতের রান্নায় কেউ নিজে মশলা চাষ করে না বা আটা ভাঙায় না, **তৈরি প্যাকেট কেনে**। Package হলো code-এর সেই প্যাকেট। `package.json` হলো **বাজারের ফর্দ**, `npm install` হলো **ফর্দ নিয়ে বাজারে যাওয়া**, আর `node_modules` হলো **ভরা বাজারের ব্যাগ** (অনেক বড়, আর একই ফর্দ দিয়ে আবার কেনা যায়, তাই git-এ রাখা হয় না)।
+
 **Node.js** is the program that runs JavaScript outside a browser. The FreshNest server is a Node.js program.
 
 Nobody writes everything from zero. Developers share ready-made code as **packages** (also called **libraries**): Express (a web server), Prisma (database access), React (pages), bcrypt (password hashing). **npm** (Node Package Manager) downloads packages and runs scripts.
@@ -219,6 +330,9 @@ When you type `npm run dev` in the `backend` folder, npm looks up `"dev"` in thi
 > **Node.js** হলো browser-এর বাইরে JavaScript চালানোর program; FreshNest-এর server একটা Node.js program। কেউ সব কিছু শূন্য থেকে লেখে না: অন্যদের বানানো তৈরি code **package** (বা **library**) হিসেবে পাওয়া যায়, যেমন Express, Prisma, React। **npm** package download করে আর script চালায়। প্রতিটা project-এ একটা **package.json** থাকে, যেখানে দরকারি package-এর তালিকা (**dependencies**) আর লম্বা command-এর ছোট নাম (**scripts**) লেখা থাকে। `npm install` সব package **node_modules** folder-এ নামিয়ে আনে; এই folder হাতে বদলানো হয় না, git-এও রাখা হয় না।
 
 ### Settings and secrets: .env files
+
+> [!LIKE]
+> The shop's **signboard** (the code) is seen by everyone. The **key of the cash box** (a secret) stays in the shopkeeper's pocket, never painted on the signboard. A `.env` file is that pocket.
 
 Some values must not be written in the code: the database password, the secret key that signs login tokens, the SMS API key. They are different on your laptop and online, and they must stay secret. They live in a **.env** file, one `NAME=value` per line, and the code reads them through `process.env.NAME` (Part 6).
 
@@ -237,6 +351,11 @@ JWT_SECRET="a long random text"
 
 > [!WORDS]
 > **path**: the way to a file. **extension**: `.ts`, `.css` … at the end of a file name. **terminal**: a window for typed commands. **comment**: a note the computer ignores. **Node.js**: runs JavaScript outside the browser. **package / library**: ready-made code from others. **npm**: downloads packages, runs scripts. **package.json**: the project's package list and scripts. **node_modules**: the downloaded packages. **.env**: settings and secrets, never uploaded.
+
+> [!FRIEND]
+> "When Karim opens FreshNest, his phone's browser is the client. It sends a request to the server, which is a program on another computer. The server reads his data from the database and sends a response back. The website part is called the frontend, the server part the backend. Secrets like passwords live in a `.env` file, not in the code."
+>
+> "করিম FreshNest খুললে তার phone-এর browser হলো client। সেটা server-এ request পাঠায়; server হলো অন্য computer-এ চলা একটা program। Server database থেকে তার data পড়ে response পাঠায়। Website-এর অংশকে বলে frontend, server-এর অংশকে backend। Password-এর মতো গোপন জিনিস থাকে `.env` file-এ, code-এ নয়।"
 
 ### Check yourself
 

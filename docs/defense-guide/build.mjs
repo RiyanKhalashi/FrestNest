@@ -16,6 +16,8 @@
 //   @pagebreak
 //   > [!KEY] / [!NOTE] / [!TIP] / [!VIVA] / [!HONEST] …   coloured box (other lines start with "> ")
 //   > [!BN]                       the same idea explained in Bangla (basics book)
+//   > [!STORY] [!LIKE] [!SHORT] [!GUESS] [!FRIEND] [!TRICK]   basics book teaching boxes
+//   @flow a -> b -> c             steps in boxes joined by arrows
 //   Q: question  /  A: answer      (defense questions)
 //   | tables |, - lists, 1. lists, ```code```, **bold**, *italic*, `code`
 
@@ -40,9 +42,9 @@ const BOOKS = {
     dir: "basics", out: "FreshNest-Code-Basics.pdf", html: "basics.html", title: "FreshNest — Learn the code basics first",
     css: `@page { @top-left { content: "FreshNest · Learn the code basics first"; } }`,
     h1: "Learn the code basics first",
-    sub: "Everything you need to know before reading “How the FreshNest code works”: HTML, CSS, JavaScript, TypeScript, the web, Node.js, Express, databases, React and Next.js, in simple English with a Bangla explanation under each idea",
-    facts: [["Start here", "No programming knowledge needed. Read it in order, one chapter at a time"],
-      ["Examples", "Small practice examples first, then the same idea in the real FreshNest code"],
+    sub: "Everything you need to know before reading “How the FreshNest code works”, told through one story: Karim the farmer sells 30 mon of potatoes to Hasan the dealer. Simple English, a Bangla explanation under each idea, and everyday examples",
+    facts: [["Start here", "No programming knowledge needed. Read it in order, one chapter a day"],
+      ["How it teaches", "A story scene, an everyday comparison, a picture, a small example, then the real FreshNest code"],
       ["Then", "Read the code guide; the last chapter says which of its chapters to read after each one here"]],
   },
 };
@@ -181,7 +183,10 @@ function inline(s) {
 
 const counters = { part: 0, chapter: 0, section: 0, figure: 0, q: 0 };
 const toc = []; // { level, no, title, id }
-const BOX = { KEY: "Key idea", NOTE: "Note", TIP: "Tip", VIVA: "Viva tip: how to say it", HONEST: "Answer honestly", TRY: "Try it yourself", EXAMPLE: "Example", WHY: "Why it is built this way", BN: "বাংলায় (in Bangla)", WORDS: "Words to remember", MISTAKE: "Common mistake" };
+const BOX = { KEY: "Key idea", NOTE: "Note", TIP: "Tip", VIVA: "Viva tip: how to say it", HONEST: "Answer honestly", TRY: "Try it yourself", EXAMPLE: "Example", WHY: "Why it is built this way", BN: "বাংলায় (in Bangla)", WORDS: "Words to remember", MISTAKE: "Common mistake",
+  // basics book: teaching boxes
+  STORY: "Story · গল্প", LIKE: "Think of it like this · যেন…", SHORT: "In one line · এক কথায়", GUESS: "Guess first, then check · আগে অনুমান করো",
+  FRIEND: "Say it to a friend · বন্ধুকে বুঝিয়ে বলো", TRICK: "Memory trick · মনে রাখার কৌশল" };
 
 function figure(src, caption, cls = "") {
   counters.figure++;
@@ -195,6 +200,8 @@ function blocks(lines) {
     const t = para.join(" ");
     if (t.startsWith("Q: ")) { counters.q++; out += `<div class="q"><span class="qn">Q${counters.q}</span><p>${inline(t.slice(3))}</p></div>`; }
     else if (t.startsWith("A: ")) out += `<div class="a"><p>${inline(t.slice(3))}</p></div>`;
+    // a paragraph that is mostly Bangla gets the Bangla font
+    else if ((t.match(/[ঀ-৿]/g) ?? []).length > (t.match(/[A-Za-z]/g) ?? []).length) out += `<p class="bnp">${inline(t)}</p>`;
     else out += `<p>${inline(t)}</p>`;
     para = [];
   };
@@ -280,6 +287,12 @@ function blocks(lines) {
       continue;
     }
     if (/^@endpoints\s*$/.test(line)) { flush(); out += endpoints(); continue; }
+    // @flow a -> b -> c   steps in boxes joined by arrows
+    if ((m = line.match(/^@flow\s+(.+)$/))) {
+      flush();
+      out += `<div class="flow">${m[1].split(/\s+->\s+/).map((s) => `<span class="fs">${inline(s)}</span>`).join('<span class="fa">→</span>')}</div>`;
+      continue;
+    }
     if (/^@pagebreak\s*$/.test(line)) { flush(); out += `<div class="pb"></div>`; continue; }
     if (/^\|/.test(line)) { flushPara(); flushList(); (table ??= []).push(line); continue; }
     if ((m = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/))) {

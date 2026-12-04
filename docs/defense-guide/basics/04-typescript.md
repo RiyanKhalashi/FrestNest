@@ -4,7 +4,20 @@ Every FreshNest file ends in `.ts` or `.tsx`: it is written in **TypeScript**. T
 
 ## Why TypeScript
 
+> [!SHORT]
+> TypeScript adds labels like `: number` to JavaScript, and a checker reads them while you type, so many mistakes are caught before anyone uses the site.
+
+> [!STORY]
+> Imagine a developer types `"Mon"` instead of `"MON"` in one place. In plain JavaScript nothing complains. The site goes live, Karim lists 30 mon of potatoes, and the page shows **30 kg**, because the unit was not recognised. Dealers think it is a tiny lot, and nobody bids. With TypeScript, VS Code draws a red line under `"Mon"` the moment it is typed: *this is not one of "KG", "MON", "TON"*. The bug never reaches Karim.
+>
+> ধরো একজন developer এক জায়গায় `"MON"`-এর বদলে `"Mon"` লিখলেন। সাধারণ JavaScript কিছুই বলে না। Site live হলো, করিম ৩০ মন আলু দিলেন, আর page দেখাল **30 kg**, কারণ একক চেনা যায়নি। Dealer-রা ভাবলেন খুব ছোট lot, কেউ bid দিলেন না। TypeScript থাকলে লেখার সাথে সাথেই VS Code `"Mon"`-এর নিচে লাল দাগ দেয়: *এটা "KG", "MON", "TON"-এর কোনোটা নয়*। ভুলটা করিম পর্যন্ত পৌঁছায়ই না।
+
 ### Labels that catch mistakes before the program runs
+
+> [!LIKE]
+> Think of the **checker at the loading point** before a truck leaves. Every carton has a label: *"Potatoes, 40 kg, keep dry"*. The checker reads every label and stops a carton that says *"Fish"* from going into a truck for dry goods, *before* the truck leaves. TypeScript is that checker for your code: it reads the labels and stops the wrong thing before the program runs. Once the truck leaves, the labels are not needed any more (they are removed).
+>
+> Truck ছাড়ার আগে **loading point-এর পরিদর্শক** ভাবো। প্রতিটা carton-এ label: *"আলু, ৪০ kg, শুকনো রাখুন"*। পরিদর্শক সব label পড়েন, আর truck ছাড়ার *আগেই* শুকনো মালের truck-এ *"মাছ"* লেখা carton উঠতে দেন না। TypeScript তোমার code-এর এই পরিদর্শক: label পড়ে, program চলার আগেই ভুল জিনিস আটকায়। Truck ছেড়ে দিলে আর label লাগে না (মুছে ফেলা হয়)।
 
 In plain JavaScript, nothing stops you from passing text where a number is expected, or from misspelling a property name. The mistake shows up only when the program runs, maybe in front of a user. TypeScript reads the labels **while you write the code** and underlines mistakes in red in VS Code:
 
@@ -46,6 +59,9 @@ Most of the time TypeScript **works out** the type by itself (this is called **t
 
 ### Union types: "one of these"
 
+> [!LIKE]
+> A union type is a **multiple-choice question**: the answer must be (a), (b) or (c). Writing "(d)" is simply wrong, and TypeScript marks it wrong at once.
+
 The bar `|` means **or**. A **union type** allows several types or several exact values:
 
 @code frontend/src/lib/units.ts 2-2 | export type Unit
@@ -58,6 +74,11 @@ This creates a new type name, `Unit`, that allows exactly three strings. Anywher
 > Label লেখা হয় colon-এর পরে: `name: string`, `price: number`, `photos: string[]` (string-এর array)। বেশিরভাগ সময় TypeScript নিজেই type বুঝে নেয় (**type inference**), তাই label লাগে মূলত function-এর parameter-এ। `|` মানে **অথবা**: **union type** কয়েকটা type বা কয়েকটা নির্দিষ্ট মান অনুমতি দেয়। `type Unit = "KG" | "MON" | "TON"` মানে শুধু এই তিনটা লেখাই চলবে; `"Mon"` লিখলে লাল দাগ। Role আর account-এর অবস্থাও এভাবেই লেখা।
 
 ### Interfaces: the shape of an object
+
+> [!LIKE]
+> An interface is a **blank form**: it says which fields exist and what goes in each ("Phone: 11 digits"). An object is a **filled-in copy** of that form. TypeScript checks every filled-in copy against the blank form.
+>
+> Interface হলো **খালি ফর্ম**: কোন কোন ঘর আছে আর প্রতিটায় কী লিখতে হবে ("Phone: ১১ সংখ্যা")। Object হলো সেই ফর্মের **পূরণ করা কপি**। TypeScript প্রতিটা পূরণ করা কপি খালি ফর্মের সাথে মিলিয়ে দেখে।
 
 An **interface** describes an object: which properties it has, and the type of each. Here is the shape of an offer (a dealer's offer on a fixed-price listing) as the website receives it from the server:
 
@@ -93,6 +114,11 @@ FreshNest's server always sends every property and uses `null` for "nothing", so
 
 ### Generics: a type that is filled in later
 
+> [!LIKE]
+> A generic is a **sack with an empty label**: *"This sack holds: ______"*. The same sack is used for potatoes one day and onions the next; whoever fills it writes on the label what is inside. `api<T>` is the sack; `api<{ listings: Listing[] }>` writes "listings" on the label, so everyone who opens it knows what to expect.
+>
+> Generic হলো **খালি label লাগানো বস্তা**: *"এই বস্তায় আছে: ______"*। একই বস্তা একদিন আলুর জন্য, পরদিন পেঁয়াজের জন্য; যে ভরবে সে label-এ লিখে দেবে ভেতরে কী। `api<T>` হলো বস্তা; `api<{ listings: Listing[] }>` label-এ "listings" লিখে দেয়, তাই যে খুলবে সে জানে কী পাবে।
+
 Some functions work with many kinds of data. The `api()` helper fetches listings on one page and deals on another. A **generic** lets the caller say which type to expect. The `<T>` after the name is a **type parameter**: a blank to be filled in, like a normal parameter but for a type.
 
 ```ts
@@ -114,6 +140,9 @@ It takes a list of `T` (`xs: T[]`), a sort key, and an object of small functions
 > কিছু function অনেক ধরনের data নিয়ে কাজ করে: `api()` এক page-এ listing আনে, আরেক page-এ deal। **Generic** দিয়ে caller বলে দেয় কোন type আশা করছে। নামের পরের `<T>` হলো **type parameter**: type-এর জন্য একটা খালি জায়গা, পরে পূরণ হবে। `api<{ listings: Listing[] }>(…)` মানে "এবার T হলো `listings` array-ওয়ালা একটা object"; `Promise<T>` মানে "এমন একটা promise যেটা T দেবে"। Sort helper-ও generic: My Sales থেকে call করলে T হয় `Listing`, My Purchases থেকে হয় `Deal`, কিন্তু code একটাই।
 
 ### Three small signs: `as`, `!` and `import type`
+
+> [!TRICK]
+> **`as` = "trust me"**, **`!` = "surely not empty"**. Both switch the checker off for one spot, so each one is a small promise by the developer.
 
 - `value as Type` tells TypeScript "trust me, this value is of this type". `api()` ends with `return data as T;`, because the checker cannot know what the server sent. Use it rarely: it switches the check off.
 - `value!` (an exclamation mark **after** a value) says "this is surely not `null` or `undefined`". The server writes `req.user!` after a guard has already made sure that a user is logged in.
@@ -141,6 +170,14 @@ Other common ones: `Property 'x' does not exist on type 'Y'` (a misspelled or mi
 
 > [!WORDS]
 > **TypeScript**: JavaScript with type labels. **type label**: `: string` after a name. **tsc / typecheck**: the checker. **type inference**: TypeScript guesses the type itself. **union**: `A | B`. **literal type**: an exact value like `"KG"`. **interface**: the shape of an object. **optional**: `x?:`. **Record**: a lookup-table type. **generic / type parameter**: `<T>`, a type filled in by the caller. **`as`**: "trust me". **`!`**: "not null".
+
+> [!GUESS]
+> `const units: Unit[] = ["KG", "MON", "TONS"];` Where is the mistake? *(Answer: `"TONS"`. The type `Unit` allows only `"KG"`, `"MON"` and `"TON"`, so VS Code underlines `"TONS"` in red.)*
+
+> [!FRIEND]
+> "TypeScript is JavaScript with labels that say what kind of value each thing holds, like `price: number` or `unit: "KG" | "MON" | "TON"`. An interface describes the fields of an object, and a generic like `api<T>` lets the caller say what kind of answer to expect. The checker finds mistakes while you type, and the labels are removed before the code runs, so the browser only sees JavaScript."
+>
+> "TypeScript হলো label লাগানো JavaScript: প্রতিটা জিনিস কী ধরনের মান রাখে তা লেখা থাকে, যেমন `price: number` বা `unit: "KG" | "MON" | "TON"`। Interface একটা object-এর ঘরগুলো বর্ণনা করে, আর `api<T>`-এর মতো generic দিয়ে caller বলে দেয় কী ধরনের উত্তর আশা করছে। লেখার সময়েই checker ভুল ধরে, আর চালানোর আগে label মুছে ফেলা হয়, তাই browser শুধু JavaScript দেখে।"
 
 ### Check yourself
 
