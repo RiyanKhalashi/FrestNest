@@ -1,5 +1,6 @@
 // Builds FreshNest-Code-Guide.pdf from the Markdown files in content/ with Google Chrome.
-//   node build.mjs
+//   node build.mjs             the code guide (content/ → FreshNest-Code-Guide.pdf)
+//   node build.mjs basics      the beginner book to read first (basics/ → FreshNest-Code-Basics.pdf)
 // Code examples are read from the real source files at build time (with their real line numbers), so the
 // guide always shows the code as it is. If a file changes so that an example no longer starts where the guide
 // expects, the build stops and says which example to fix.
@@ -14,6 +15,7 @@
 //   @endpoints                    table of every API endpoint, read from backend/src
 //   @pagebreak
 //   > [!KEY] / [!NOTE] / [!TIP] / [!VIVA] / [!HONEST] …   coloured box (other lines start with "> ")
+//   > [!BN]                       the same idea explained in Bangla (basics book)
 //   Q: question  /  A: answer      (defense questions)
 //   | tables |, - lists, 1. lists, ```code```, **bold**, *italic*, `code`
 
@@ -25,8 +27,29 @@ import { getDocument } from "../report/node_modules/pdfjs-dist/legacy/build/pdf.
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "../..");
-const OUT = path.join(HERE, "FreshNest-Code-Guide.pdf");
-const HTML = path.join(HERE, ".build", "guide.html");
+const BOOKS = {
+  guide: {
+    dir: "content", out: "FreshNest-Code-Guide.pdf", html: "guide.html", title: "FreshNest — How the code works", css: "",
+    h1: "How the FreshNest code works",
+    sub: "A complete, beginner-friendly study guide with the real source code, screenshots and defense questions",
+    facts: [["What it is", "Agricultural marketplace for Bangladesh: farmers, dealers, transport providers and admins"],
+      ["Built with", "Next.js + React (website), Express + Node.js (server), PostgreSQL + Prisma (database), Socket.IO (live updates)"],
+      ["Made for", "Preparing for the project defense"]],
+  },
+  basics: {
+    dir: "basics", out: "FreshNest-Code-Basics.pdf", html: "basics.html", title: "FreshNest — Learn the code basics first",
+    css: `@page { @top-left { content: "FreshNest · Learn the code basics first"; } }`,
+    h1: "Learn the code basics first",
+    sub: "Everything you need to know before reading “How the FreshNest code works”: HTML, CSS, JavaScript, TypeScript, the web, Node.js, Express, databases, React and Next.js, in simple English with a Bangla explanation under each idea",
+    facts: [["Start here", "No programming knowledge needed. Read it in order, one chapter at a time"],
+      ["Examples", "Small practice examples first, then the same idea in the real FreshNest code"],
+      ["Then", "Read the code guide; the last chapter says which of its chapters to read after each one here"]],
+  },
+};
+const BOOK = BOOKS[process.argv[2] ?? "guide"];
+if (!BOOK) { console.error("Unknown book. Use: node build.mjs  or  node build.mjs basics"); process.exit(1); }
+const OUT = path.join(HERE, BOOK.out);
+const HTML = path.join(HERE, ".build", BOOK.html);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -101,7 +124,8 @@ function codeInclude(arg) {
 }
 
 function fenced(lang, text) {
-  const lines = colour(text, lang || "ts");
+  // ```text = drawings and plain output: no colours
+  const lines = lang === "text" ? text.split("\n").map(esc) : colour(text, lang || "ts");
   return `<div class="code plain${lines.length <= 16 ? " keep" : ""}"><div class="body">${lines.map((h) => `<div class="ln"><span class="src">${h || " "}</span></div>`).join("")}</div></div>`;
 }
 
@@ -144,19 +168,20 @@ function endpoints() {
 
 // ---------------------------------------------------------------- Markdown → HTML
 function inline(s) {
-  return s.split(/(`[^`]+`)/).map((part) => {
-    if (/^`[^`]+`$/.test(part)) return `<code>${esc(part.slice(1, -1))}</code>`;
-    return esc(part)
-      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-      .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>")
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-      .replace(/ -- /g, " – ");
-  }).join("");
+  // code spans are set aside first (so **bold `code` text** works); ``a `b` c`` = code that itself contains backticks
+  const codes = [];
+  const held = s.replace(/``(.+?)``|`([^`]+)`/g, (_, a, b) => `\u0000${codes.push(`<code>${esc(a !== undefined ? a.trim() : b)}</code>`) - 1}\u0000`);
+  return esc(held)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/ -- /g, " – ")
+    .replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n]);
 }
 
 const counters = { part: 0, chapter: 0, section: 0, figure: 0, q: 0 };
 const toc = []; // { level, no, title, id }
-const BOX = { KEY: "Key idea", NOTE: "Note", TIP: "Tip", VIVA: "Viva tip: how to say it", HONEST: "Answer honestly", TRY: "Try it yourself", EXAMPLE: "Example", WHY: "Why it is built this way" };
+const BOX = { KEY: "Key idea", NOTE: "Note", TIP: "Tip", VIVA: "Viva tip: how to say it", HONEST: "Answer honestly", TRY: "Try it yourself", EXAMPLE: "Example", WHY: "Why it is built this way", BN: "বাংলায় (in Bangla)", WORDS: "Words to remember", MISTAKE: "Common mistake" };
 
 function figure(src, caption, cls = "") {
   counters.figure++;
@@ -289,24 +314,20 @@ function cover() {
   return `<section class="cover">
     <div class="ct">
       <div class="brand"><span class="leaf"></span>FreshNest</div>
-      <h1>How the FreshNest code works</h1>
-      <p class="sub">A complete, beginner-friendly study guide with the real source code, screenshots and defense questions</p>
+      <h1>${esc(BOOK.h1)}</h1>
+      <p class="sub">${esc(BOOK.sub)}</p>
       <img src="../screenshots/landing.jpg" class="cimg">
-      <div class="facts">
-        <div><b>What it is</b>Agricultural marketplace for Bangladesh: farmers, dealers, transport providers and admins</div>
-        <div><b>Built with</b>Next.js + React (website), Express + Node.js (server), PostgreSQL + Prisma (database), Socket.IO (live updates)</div>
-        <div><b>Made for</b>Preparing for the project defense</div>
-      </div>
+      <div class="facts">${BOOK.facts.map(([t, d]) => `<div><b>${esc(t)}</b>${esc(d)}</div>`).join("")}</div>
       <p class="date">Built from the project code on ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p>
     </div></section>`;
 }
 
-const files = fs.readdirSync(path.join(HERE, "content")).filter((f) => f.endsWith(".md")).sort();
+const files = fs.readdirSync(path.join(HERE, BOOK.dir)).filter((f) => f.endsWith(".md")).sort();
 let body = "";
-for (const f of files) body += blocks(fs.readFileSync(path.join(HERE, "content", f), "utf8").replace(/\r\n/g, "\n").split("\n"));
+for (const f of files) body += blocks(fs.readFileSync(path.join(HERE, BOOK.dir, f), "utf8").replace(/\r\n/g, "\n").split("\n"));
 if (problems.length) { console.error("Fix these first:\n- " + problems.join("\n- ")); process.exit(1); }
 
-const page = (pages) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>FreshNest — How the code works</title><style>${CSS}</style></head><body>${cover()}${tocHtml(pages)}<main><div class="mk">FN-GUIDE-MAIN-START</div>${body}</main></body></html>`;
+const page = (pages) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(BOOK.title)}</title><style>${CSS}${BOOK.css}</style></head><body>${cover()}${tocHtml(pages)}<main><div class="mk">FN-GUIDE-MAIN-START</div>${body}</main></body></html>`;
 
 fs.mkdirSync(path.dirname(HTML), { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });

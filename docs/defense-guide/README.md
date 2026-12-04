@@ -2,11 +2,14 @@
 
 `FreshNest-Code-Guide.pdf` explains how every part of FreshNest works, with the real code, screenshots, journeys, security, testing, hosting and about 80 defense questions with answers. It is written for someone who is new to web development.
 
+`FreshNest-Code-Basics.pdf` ("Learn the code basics first") is the book to read **before** the guide: HTML, CSS, JavaScript, TypeScript, HTTP and login, Node.js and Express, databases and Prisma, React and Next.js, from zero, in simple English with a Bangla explanation under each idea, using small examples and then the real FreshNest code. Its last chapters follow one click through the whole system, give a reading map into the guide, and an English–Bangla word list.
+
 ## Files
 
 | File or folder | What it is |
 |---|---|
 | `content/01-…08-*.md` | the text of the guide, one file per part (the Markdown rules are at the top of `build.mjs`) |
+| `basics/01-…09-*.md` | the text of the basics book, one file per part (`> [!BN]` boxes hold the Bangla explanations) |
 | `build.mjs` | builds the PDF with Google Chrome; code examples are read from the real source files at build time |
 | `guide.css` | the look of the PDF |
 | `shots.mjs` | takes the screenshots in `screenshots/` from the app running on this computer |
@@ -21,7 +24,8 @@ Playwright and pdf.js come from `docs/report/node_modules` (run `npm install` in
 After changing text in `content/`, or after the code changed:
 
 ```
-node docs/defense-guide/build.mjs
+node docs/defense-guide/build.mjs          # the code guide
+node docs/defense-guide/build.mjs basics   # the basics book (code examples are checked the same way)
 ```
 
 If a code file changed so that an example no longer starts on the expected line, the build stops and names the example. Fix the line numbers in the `@code` line and build again.

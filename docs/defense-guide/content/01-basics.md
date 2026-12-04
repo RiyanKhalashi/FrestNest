@@ -6,6 +6,9 @@ This part assumes you know nothing about web development. It explains the words 
 
 This guide explains **every feature of FreshNest and the code that makes it work**. All code you see is the real code of the project: the build script copies it straight from the source files, with the **real line numbers**, so what you read here is exactly what is in `backend/` and `frontend/`.
 
+> [!TIP]
+> New to programming? Read the companion book **Learn the code basics first** (`FreshNest-Code-Basics.pdf`, in the same folder as this guide) before this one. It teaches HTML, CSS, JavaScript, TypeScript, HTTP, Express, databases, React and Next.js from zero, with a Bangla explanation under each idea, and its last chapters say which chapter of this guide to read after each of its parts.
+
 ### What is in each part
 
 | Part | What you learn | Read it when |

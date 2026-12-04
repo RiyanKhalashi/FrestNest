@@ -92,6 +92,10 @@ h4 { font: 700 10.5pt "Segoe UI"; color: #23432f; margin: 11pt 0 4pt; break-afte
 .box.try { background: #eaf6f6; border-color: #2a9d9b; } .box.try .bt { color: #1d7270; }
 .box.example { background: #f7f7f2; border-color: #a3a37a; } .box.example .bt { color: #6c6c45; }
 .box.why { background: #eef6f1; border-color: #4f8f6a; } .box.why .bt { color: #2f6a4a; }
+/* basics book: Bangla explanation under each idea, word lists, common mistakes */
+.box.bn { background: #fff8ec; border-color: #e0a43a; font-family: "Nirmala UI", "Segoe UI", sans-serif; font-size: 10.3pt; line-height: 1.7; } .box.bn .bt { color: #9a6500; font-family: "Nirmala UI", "Segoe UI", sans-serif; letter-spacing: .03em; }
+.box.words { background: #f3f1fa; border-color: #7d6bc2; } .box.words .bt { color: #5a49a0; }
+.box.mistake { background: #fdeeee; border-color: #d0645a; } .box.mistake .bt { color: #a8392f; }
 
 /* ---------- tables */
 table { width: 100%; border-collapse: collapse; margin: 5pt 0 11pt; font-size: 8.8pt; line-height: 1.4; }
