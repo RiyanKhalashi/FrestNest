@@ -1,8 +1,10 @@
-# HTML and CSS: what a page is made of
+# HTML and CSS: what a page is made of {#p2}
 
-Every web page is made of two languages working together. **HTML** says *what* is on the page (a heading, a form, a button). **CSS** says *how it looks* (colours, sizes, where things sit). JavaScript, in Part 3, then makes the page *do* things.
+Every web page is made of two languages working together. **HTML** says *what* is on the page (a heading, a form, a button). **CSS** says *how it looks* (colours, sizes, where things sit). JavaScript, in Part {{p3}}, then makes the page *do* things. The part ends with FreshNest's real style files and how the same site fits a phone.
 
-## HTML: the structure of a page
+HTML বলে page-এ *কী* আছে, CSS বলে সেটা *দেখতে কেমন*। দুটো শেখার পর দেখবে FreshNest-এর আসল CSS file আর phone-এ একই website কীভাবে সাজে।
+
+## HTML: the structure of a page {#b4}
 
 > [!SHORT]
 > HTML is a list of labelled parts (a heading, a box, a button) that tells the browser *what* is on the page.
@@ -110,19 +112,24 @@ Two attributes are special because CSS and JavaScript use them to **find** eleme
 
 ### HTML in FreshNest looks a little different
 
-FreshNest does not have `.html` files. Its pages are written in **JSX**, which is HTML written inside JavaScript (Part 8). It looks almost the same, with a few changes: `class` is written `className`, and `for` is written `htmlFor`. Here is the real login form; read it as HTML:
+FreshNest does not have `.html` files. Its pages are written in **JSX**, which is HTML written inside JavaScript (Part {{p9}}). It looks almost the same, with a few changes: `class` is written `className`, and `for` is written `htmlFor`. Here is the real login form; read it as HTML:
 
 @code frontend/src/app/login/page.tsx 32-35 | <form onSubmit={submit}>
 
-You can already recognise a `<form>`, a heading `<h1>`, a paragraph `<p>`, a `<label>` that points at the input with id `ph`, and an `<input>` of type `tel` that is `required`. The parts in curly braces `{ }` are JavaScript, explained in Part 8.
+You can already recognise a `<form>`, a heading `<h1>`, a paragraph `<p>`, a `<label>` that points at the input with id `ph`, and an `<input>` of type `tel` that is `required`. The parts in curly braces `{ }` are JavaScript, explained in Part {{p9}}.
 
 > [!BN]
-> FreshNest-এ আলাদা `.html` file নেই। Page-গুলো লেখা **JSX**-এ, যা আসলে JavaScript-এর ভেতরে লেখা HTML। প্রায় একই রকম দেখতে, শুধু `class`-এর জায়গায় `className` আর `for`-এর জায়গায় `htmlFor` লেখা হয়। উপরের আসল login form-এ তুমি `<form>`, `<h1>`, `<label>`, আর `required` phone `<input>` চিনতে পারবে। `{ }`-এর ভেতরের অংশ JavaScript, Part 8-এ বোঝানো হয়েছে।
+> FreshNest-এ আলাদা `.html` file নেই। Page-গুলো লেখা **JSX**-এ, যা আসলে JavaScript-এর ভেতরে লেখা HTML। প্রায় একই রকম দেখতে, শুধু `class`-এর জায়গায় `className` আর `for`-এর জায়গায় `htmlFor` লেখা হয়। উপরের আসল login form-এ তুমি `<form>`, `<h1>`, `<label>`, আর `required` phone `<input>` চিনতে পারবে। `{ }`-এর ভেতরের অংশ JavaScript, Part {{p9}}-এ বোঝানো হয়েছে।
 
 > [!TRY]
 > Open the FreshNest login page in Chrome, right-click the phone box and choose **Inspect**. DevTools shows the real HTML of the page, with the `<input id="ph" …>` highlighted. You can change the text there; it only changes your own copy of the page.
 
-## CSS: how a page looks
+> [!INAPP]
+> FreshNest writes its HTML as JSX inside React components: the login page in chapter {{g22}} is the first full example. Next comes CSS, and then FreshNest's real styles in chapter {{g31}}.
+>
+> FreshNest-এর HTML লেখা React component-এর ভেতরে JSX হিসেবে: পুরো প্রথম উদাহরণ login page, chapter {{g22}}-এ। এরপর CSS, তারপর chapter {{g31}}-এ FreshNest-এর আসল style।
+
+## CSS: how a page looks {#b5}
 
 > [!SHORT]
 > CSS is a list of rules: "these elements" + "look like this", written once and used on every page.
@@ -313,3 +320,39 @@ A: The picker has `position: relative` (the anchor) and the panel has `position:
 Q: What does `grid-template-columns: 1fr 1.3fr 1fr` do?
 
 A: It makes three columns that share the free width; the middle column is 1.3 times as wide as each of the others.
+
+> [!INAPP]
+> Next, chapter {{g31}} opens FreshNest's real CSS files and the phone layout.
+>
+> পরের chapter {{g31}}-এ FreshNest-এর আসল CSS file আর phone-এর layout।
+
+## Design, CSS and phones {#g31}
+
+> [!LEARNED]
+> Chapters {{b4}} (HTML) and {{b5}} (CSS). The pages themselves are written in JSX, which Part {{p9}} explains; here you only look at the styles.
+
+> [!BN]
+> এই chapter-এ FreshNest-এর আসল CSS file-গুলো দেখবে: কোন file-এ কোন রং আর নকশা, আর একই website phone-এ কীভাবে এক column হয়ে যায় (media query দিয়ে)। যে CSS শিখলে, তা এখানে সত্যিকারের project-এ কাজ করছে।
+
+### The CSS files
+
+| File | What it styles |
+|---|---|
+| `styles/base.css` | the shared building blocks from the prototype: layout, sidebar, panels, tables, buttons, forms, tags, and the rules for tablets and phones |
+| `styles/theme.css` | the colours and the "premium" design; one accent colour per role, switched by the body class |
+| `styles/landing.css`, `home.css` | the landing page, login/register, and the home dashboards |
+| `styles/transporter.css`, `admin.css` | extra styles for those roles |
+
+### The same website on a phone
+
+FreshNest is **responsive**: the same pages rearrange themselves for smaller screens using CSS **media queries** ("if the screen is at most … pixels wide, use these rules").
+
+@code frontend/src/styles/base.css 298-315 | /* tablet
+
+At **1,024 pixels or less** (tablets), the sidebar becomes a **slide-in menu**: it is moved off the screen (`translateX(-100%)`) and slides in when the menu button is pressed (`.nav-open`), with a dark layer behind it (`.scrim`) that closes it when tapped. Wide layouts with two columns become one column.
+
+@code frontend/src/styles/base.css 317-330 | /* phone
+
+At **640 pixels or less** (phones), every grid becomes **one column**, paddings get smaller, and less important details are hidden.
+
+@phones phone-farmer phone-menu The farmer's home page on a phone (390 pixels wide), and the same page with the slide-in menu open.

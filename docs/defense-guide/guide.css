@@ -103,6 +103,13 @@ h4 { font: 700 10.5pt "Segoe UI"; color: #23432f; margin: 11pt 0 4pt; break-afte
 .box.friend { background: #eef0fb; border-color: #5563c9; } .box.friend .bt { color: #3b47a0; }
 .box.trick { background: #fbeefa; border-color: #b04cb0; } .box.trick .bt { color: #883588; }
 .box .bt { font-family: "Segoe UI", "Nirmala UI", sans-serif; }
+/* links between an idea chapter and the FreshNest chapters that use it */
+.box.learned { background: #f2f4f1; border-color: #5b6b60; } .box.learned .bt { color: #3c4a40; }
+.box.inapp { background: #e6f4ee; border-color: #1f8a5a; } .box.inapp .bt { color: #156b44; }
+.box.inapp .bt::before { content: "→ "; } .box.learned .bt::before { content: "← "; }
+.box.learned .bt, .box.inapp .bt { letter-spacing: .05em; }
+/* a chapter number in the text is a link to that chapter */
+main a[href^="#"] { color: #1d6b3f; font-weight: 700; text-decoration: none; border-bottom: 1px dotted #7fb894; }
 .box.story .bt, .box.like .bt, .box.short .bt, .box.guess .bt, .box.friend .bt, .box.trick .bt { letter-spacing: .05em; }
 p.bnp { font-family: "Nirmala UI", "Segoe UI", sans-serif; font-size: 10.3pt; line-height: 1.7; }
 /* @flow: steps joined by arrows */

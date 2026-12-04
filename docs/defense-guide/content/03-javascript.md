@@ -1,10 +1,12 @@
-# JavaScript: making things happen
+# JavaScript: making things happen {#p3}
 
-JavaScript is the language of FreshNest. The same language runs the pages in the browser and the server on Node.js. This part teaches the pieces you will meet in every code example: values, variables, decisions, functions, arrays and objects, modules, errors, and waiting for answers.
+JavaScript is the language of FreshNest. The same language runs the pages in the browser and the server on Node.js. This part teaches the pieces you will meet in every code example: values, variables, decisions, functions, arrays and objects, modules, errors, and waiting for answers. Each chapter already shows the idea in real FreshNest code, and ends by saying where else FreshNest uses it.
 
 Keep the browser console open (F12 → Console) while you read, and type every small example.
 
-## Values, variables and operators
+JavaScript-ই FreshNest-এর ভাষা: browser-এর page আর Node.js-এর server দুটোই এতে লেখা। এই part-এ প্রতিটা code উদাহরণের মূল টুকরোগুলো শিখবে, আর প্রতিটা chapter-এর শেষে দেখবে FreshNest-এ সেটা কোথায় ব্যবহার হয়েছে।
+
+## Values, variables and operators {#b6}
 
 > [!SHORT]
 > A program works with values (numbers, text, yes/no), keeps them in named boxes called variables, and combines them with operators.
@@ -125,7 +127,7 @@ user.district?.id ?? null    // null
 const min = l.minIncrement ?? 0.5;   // a missing minimum step counts as ৳0.50
 ```
 
-You will see `?.` and `??` on almost every page of the code guide. The Marketplace page passes the dealer's own district to the district dropdown like this: `mine={user?.district?.id ?? null}`. Read it as: "the id of the district of the user; if there is no user or no district, `null`".
+You will see `?.` and `??` in almost every FreshNest file. The Marketplace page passes the dealer's own district to the district dropdown like this: `mine={user?.district?.id ?? null}`. Read it as: "the id of the district of the user; if there is no user or no district, `null`".
 
 > [!BN]
 > Backtick-এর ভেতরের লেখায় `${ }` দিয়ে মান বসানো যায়: `` `FN-${code}` ``। Server থেকে আসা data-র কোনো অংশ প্রায়ই থাকে না (dealer-এর district নেই, listing-এ এখনো bid নেই)। না-থাকা জিনিসের অংশ পড়তে গেলে program crash করে। তাই `a?.b` মানে "`a` থাকলে `a.b` দাও, না থাকলে crash না করে `undefined` দাও"; আর `a ?? b` মানে "`a` দাও, কিন্তু সেটা `null`/`undefined` হলে `b` দাও"। `user?.district?.id ?? null` পড়ো এভাবে: "user-এর district-এর id; user বা district না থাকলে `null`"।
@@ -136,7 +138,12 @@ You will see `?.` and `??` on almost every page of the code guide. The Marketpla
 > [!TRY]
 > In the console: `const a = null; a?.name` then `a ?? "nothing"` then `` `Total: ${5 * 40} kg` ``.
 
-## Decisions and repeats
+> [!INAPP]
+> FreshNest's numbers and sums: the kg, mon and ton conversions in chapter {{g19}}, and the business rules in `rules.ts` in chapter {{g8}}.
+>
+> FreshNest-এর সংখ্যা আর হিসাব: kg, মন, টনের রূপান্তর chapter {{g19}}-এ, আর ব্যবসার নিয়ম (`rules.ts`) chapter {{g8}}-এ।
+
+## Decisions and repeats {#b7}
 
 > [!SHORT]
 > `if` lets the program choose what to do, and loops let it do the same thing for every item in a list.
@@ -215,7 +222,12 @@ for (const p of prices) {
 > [!BN]
 > **Loop** একটা block বারবার চালায়। `for (const p of prices) { … }` মানে তালিকার প্রতিটা জিনিসের জন্য block-টা একবার করে চালাও। `console.log(…)` console বা terminal-এ একটা মান ছাপায়; চলমান program-এর ভেতরে কী হচ্ছে দেখতে developer-রা এটা ব্যবহার করে। FreshNest-এ হাতে লেখা loop কম; বেশিরভাগ জায়গায় `map`, `filter`-এর মতো array method ব্যবহার করা হয়েছে।
 
-## Functions
+> [!INAPP]
+> Almost every rule in FreshNest is an `if`: see `rules.ts` in chapter {{g8}}, and the checks before a bid is accepted in chapter {{g10}}.
+>
+> FreshNest-এর প্রায় প্রতিটা নিয়মই একটা `if`: দেখো chapter {{g8}}-এর `rules.ts`, আর bid গ্রহণের আগের যাচাই chapter {{g10}}-এ।
+
+## Functions {#b8}
 
 > [!SHORT]
 > A function is a named machine: you put values in, it gives one answer out, and you can use it again and again.
@@ -272,7 +284,7 @@ const hello = () => "Hello";                        // no inputs
 
 When the part after `=>` is a single value (no `{ }`), it is returned automatically. With `{ }` you write `return` yourself, as in a normal function.
 
-The real unit converters of FreshNest are arrow functions. The `: number` and `: Unit` labels are TypeScript (Part 4); for now read past them:
+The real unit converters of FreshNest are arrow functions. The `: number` and `: Unit` labels are TypeScript (Part {{p4}}); for now read past them:
 
 @code frontend/src/lib/units.ts 10-11,20-21 | /** 1200 kg → "30 mon" */
 
@@ -302,7 +314,12 @@ This idea is everywhere: `onClick={() => setOpen(!open)}` in a React page, `(req
 > [!BN]
 > Function-ও একটা মান: variable-এ রাখা যায়, অন্য function-কে দেওয়া যায়। অন্য function-কে দেওয়া function-কে বলে **callback**: "দরকারের সময় এটা call করো"। `onClick={() => …}` (click হলে চালাও), Express-এর `(req, res) => { … }` (request এলে চালাও), `filter`-এর `(l) => …` (প্রতিটা listing-এর জন্য চালাও) সবই callback: তুমি একটা function দিয়ে দাও, আর ঠিক সময়ে অন্য কেউ সেটা চালায়।
 
-## Arrays and objects
+> [!INAPP]
+> Chapter {{g19}} reads two whole FreshNest files made of small functions (the unit converters), and `rules.ts` in chapter {{g8}} is a file of functions too.
+>
+> Chapter {{g19}}-এ ছোট ছোট function দিয়ে লেখা দুটো পুরো FreshNest file পড়বে (unit রূপান্তর); chapter {{g8}}-এর `rules.ts`-ও function-এরই file।
+
+## Arrays and objects {#b9}
 
 > [!SHORT]
 > An object is one thing with named parts (like a form), an array is a list of things, and most data in FreshNest is a list of objects.
@@ -426,7 +443,7 @@ const f = { product: "1", mode: "" };
 const f2 = { ...f, mode: "BID" };         // copy f, then change one property
 ```
 
-The second pattern, *copy and change one property*, is how every React page updates its form state (Part 8): `setF({ ...f, upazilaId: "" })`.
+The second pattern, *copy and change one property*, is how every React page updates its form state (Part {{p9}}): `setF({ ...f, upazilaId: "" })`.
 
 **Destructuring** does the opposite: it takes parts out into variables:
 
@@ -460,7 +477,12 @@ Now read six real lines from the farmer's dashboard page. They turn the farmer's
 > [!WORDS]
 > **value / type**: one piece of data / its kind. **variable**: a named box (`const`, `let`). **operator**: `+`, `===`, `&&` … **truthy / falsy**. **template string**: `` `…${x}…` ``. `?.` / `??`: safe read / fallback value. **function, parameter, argument, return**. **arrow function**: `(x) => …`. **callback**: a function you hand over to be called later. **object / property**: `{ name: … }`. **array / index**: `[…]`, starting at 0. **method**: a function that belongs to a value (`ls.filter`). **spread**: `...`. **destructuring**: `const { a } = obj`.
 
-## Modules: import and export
+> [!INAPP]
+> Every Prisma query is an object (chapter {{g6}}), the Marketplace filters are objects and arrays (chapter {{g27}}), and every list of listings, bids or deals is an array.
+>
+> প্রতিটা Prisma query একটা object (chapter {{g6}}), Marketplace-এর filter-গুলো object আর array (chapter {{g27}}), আর listing, bid বা deal-এর প্রতিটা তালিকা একটা array।
+
+## Modules: import and export {#b10}
 
 > [!SHORT]
 > Each file keeps its code to itself unless it exports it; other files import what they need.
@@ -494,7 +516,7 @@ The real top of the login page:
 
 @code frontend/src/app/login/page.tsx 2-6 | import Link from "next/link";
 
-Line 2 takes the default export of a Next.js package. Line 3 takes `useState` from React. Line 4 takes four things from the project's own `frontend/src/lib/api.ts` (`type User` is only a TypeScript label, Part 4).
+Line 2 takes the default export of a Next.js package. Line 3 takes `useState` from React. Line 4 takes four things from the project's own `frontend/src/lib/api.ts` (`type User` is only a TypeScript label, Part {{p4}}).
 
 > [!BN]
 > বড় program অনেক file-এ ভাগ করা থাকে; প্রতিটা file একটা **module**। একটা file-এর variable সেই file-এরই নিজস্ব, যদি না সেটা **export** করা হয়। অন্য file **import** দিয়ে সেটা নেয়। `export const` (named export) আনতে হয় `{ }` দিয়ে একই নামে; `export default` (প্রতি file-এ একটা) আনা হয় `{ }` ছাড়া। `from "react"` মানে `node_modules`-এর package; `from "./x"` বা `"../lib/db.js"` মানে project-এর নিজের file; frontend-এ `@/` মানে `frontend/src/`।
@@ -502,7 +524,12 @@ Line 2 takes the default export of a Next.js package. Line 3 takes `useState` fr
 > [!TIP]
 > In VS Code, hold `Ctrl` and click a name in an `import` line to open the file it comes from. This is the fastest way to follow code you do not know.
 
-## Errors: throw, try and catch
+> [!INAPP]
+> Chapter {{g5}} shows how `index.ts` imports every router of the server; chapter {{g4}} shows the folders the imports point to.
+>
+> Chapter {{g5}}-এ দেখবে `index.ts` কীভাবে server-এর সব router import করে; import-গুলো যে folder-এ যায় সেগুলো chapter {{g4}}-এ।
+
+## Errors: throw, try and catch {#b11}
 
 > [!SHORT]
 > When something fails, the code *throws* an error; `try … catch` *catches* it and shows a friendly message instead of crashing.
@@ -536,12 +563,17 @@ An **Error** is an object with a `message`. A program can make its own kinds of 
 
 @code frontend/src/lib/api.ts 28-30 | export class ApiError extends Error {
 
-Read it as: "`ApiError` is a kind of `Error` (`extends Error`). Besides the message, it carries the HTTP status number (`404`, `409` …, Part 5) and, for forms, which fields were wrong." A `class` is a template for making objects; `new ApiError(…)` makes one. You do not need to write classes for this project; reading this one is enough.
+Read it as: "`ApiError` is a kind of `Error` (`extends Error`). Besides the message, it carries the HTTP status number (`404`, `409` …, Part {{p5}}) and, for forms, which fields were wrong." A `class` is a template for making objects; `new ApiError(…)` makes one. You do not need to write classes for this project; reading this one is enough.
 
 > [!BN]
 > কিছু কাজ ব্যর্থ হয়: server বন্ধ, password ভুল, listing এক সেকেন্ড আগে বিক্রি হয়ে গেছে। JavaScript ব্যর্থতা জানায় **error throw** করে। Throw হওয়া error সব function থেকে লাফিয়ে বেরিয়ে যায়, যতক্ষণ না কোনো code সেটা **catch** করে। `try { … }`-এর ভেতরে error হলে বাকি লাইন বাদ দিয়ে `catch (err) { … }`-এ চলে আসে। কেউ catch না করলে program থেমে যায়। FreshNest-এর `ApiError` হলো `Error`-এরই একটা ধরন, যা message-এর সাথে HTTP status নম্বর আর form-এর কোন field ভুল সেটাও বহন করে।
 
-## Waiting: async, Promise and await
+> [!INAPP]
+> `ApiError` and how a page shows the server's message: chapter {{g23}}. The server's own error handler: chapter {{g5}}.
+>
+> `ApiError` আর page কীভাবে server-এর বার্তা দেখায়: chapter {{g23}}। Server-এর নিজের error handler: chapter {{g5}}।
+
+## Waiting: async, Promise and await {#b12}
 
 > [!SHORT]
 > Slow work (asking the server, reading the database) gives a Promise at once; `await` waits for the real answer without freezing the page.
@@ -599,9 +631,9 @@ async function loadListings() {
 
 Line by line:
 
-- **39**: an `async` function with two parameters: the `path` (like `"/market"`) and an options object with an optional `method` and `body`. `= {}` makes the options empty when none are given. (`<T>` and `Promise<T>` are TypeScript, Part 4: "the caller says what kind of answer to expect".)
+- **39**: an `async` function with two parameters: the `path` (like `"/market"`) and an options object with an optional `method` and `body`. `= {}` makes the options empty when none are given. (`<T>` and `Promise<T>` are TypeScript, Part {{p4}}: "the caller says what kind of answer to expect".)
 - **40**: start a small timer that shows a "server is waking up" message if the answer is slow (the free online server sleeps when unused).
-- **41–46**: send the request to `"/api" + path`. The method is the one given, or `POST` when there is a body, otherwise `GET` (Part 5). If there is a body, it is turned into JSON text (`JSON.stringify`) and labelled as JSON. `credentials: "include"` sends the login cookie. `.finally(done)` stops the timer whether it worked or not.
+- **41–46**: send the request to `"/api" + path`. The method is the one given, or `POST` when there is a body, otherwise `GET` (Part {{p5}}). If there is a body, it is turned into JSON text (`JSON.stringify`) and labelled as JSON. `credentials: "include"` sends the login cookie. `.finally(done)` stops the timer whether it worked or not.
 - **47**: wait for the body and read it as JSON. If the body is not JSON, `.catch(() => ({}))` uses an empty object instead of crashing.
 - **48**: if the status is not OK (not 200–299), **throw** an `ApiError` with the server's message (or a general one).
 - **49**: otherwise return the data.
@@ -622,7 +654,12 @@ And this is how a page uses it, in the login form. Notice `async`, `await`, `try
 > [!MISTAKE]
 > Forgetting `await`. `const data = api("/listings/mine")` does not give the data; it gives a promise (a receipt). Printing it shows `Promise {<pending>}`. Write `const data = await api(…)`, inside an `async` function.
 
-## Dates and JSON
+> [!INAPP]
+> `api()` in chapter {{g23}} is the `async` function every page uses to call the server; the timed jobs in chapter {{g12}} use `await` on every database step.
+>
+> Chapter {{g23}}-এর `api()` হলো সেই `async` function যা দিয়ে প্রতিটা page server ডাকে; chapter {{g12}}-এর timed job-ও প্রতিটা database ধাপে `await` করে।
+
+## Dates and JSON {#b13}
 
 ### Dates and times
 
@@ -684,3 +721,8 @@ A: `api()` throws an `ApiError` with the server's message and status 409. The pa
 Q: Why is `await` needed in front of `api(…)`?
 
 A: `api` is slow, so it returns a promise at once. `await` waits until the promise is fulfilled and gives the real data (or throws the error).
+
+> [!INAPP]
+> Bidding deadlines are dates (chapters {{g8}} and {{g12}}); every answer of the server is JSON (chapter {{g23}}).
+>
+> Bidding-এর শেষ সময় হলো date (chapter {{g8}} আর {{g12}}); server-এর প্রতিটা উত্তর JSON (chapter {{g23}})।

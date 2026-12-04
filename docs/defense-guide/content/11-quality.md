@@ -1,8 +1,16 @@
-# Quality: security, testing, hosting and limits
+# Quality: security, testing, hosting and limits {#p11}
 
-A defense board does not only ask "what does it do?". It also asks "is it safe?", "how do you know it works?", "where does it run?" and "what is missing?". This part answers those four questions.
+A defense board does not only ask "what does it do?". It also asks "is it safe?", "how do you know it works?", "where does it run?" and "what is missing?". This part answers those four questions. Testing and going online each start with a short idea chapter.
 
-## Security: how FreshNest protects people and data
+Board শুধু "কী করে?" জিজ্ঞেস করে না; জিজ্ঞেস করে "নিরাপদ তো?", "কাজ করে কীভাবে জানলে?", "কোথায় চলে?" আর "কী বাকি আছে?"। এই part এই চারটা প্রশ্নের উত্তর।
+
+## Security: how FreshNest protects people and data {#g35}
+
+> [!LEARNED]
+> Chapters {{b17}} (bcrypt, cookies and JWT), {{b22}} (zod), {{b24}} (Prisma) and {{g7}} (`loadUser` and the guards).
+
+> [!BN]
+> FreshNest মানুষ আর data কীভাবে রক্ষা করে: কোন বিপদ আর তার প্রতিরোধ, SQL injection কেন সম্ভব নয়, কে কার phone number দেখতে পায়, আর ৭ দিনের token থাকা সত্ত্বেও ban কেন সাথে সাথে কাজ করে।
 
 A good answer to any security question has three parts: **name the danger**, **say what FreshNest does**, and **point to the code**. The table below does this for every danger that boards usually ask about. The chapter number tells you where the code is explained.
 
@@ -44,20 +52,59 @@ tx.$queryRaw`SELECT id FROM "Listing" WHERE id = ${id} FOR UPDATE`; // ${id} is 
 
 ### Why a ban works at once, even with a 7-day token
 
-A JWT cannot be "taken back" before it expires. FreshNest handles this in `loadUser` (chapter 7): on **every** request it reads the user again from the database. So when an admin bans someone, the very next request sees `status = "BANNED"` and `requireAuth` answers 403, even though the token itself is still valid.
+A JWT cannot be "taken back" before it expires. FreshNest handles this in `loadUser` (chapter {{g7}}): on **every** request it reads the user again from the database. So when an admin bans someone, the very next request sees `status = "BANNED"` and `requireAuth` answers 403, even though the token itself is still valid.
 
 > [!HONEST]
 > What is **not** there yet, and what you can say about it:
 > - **No rate limiting.** Nothing stops a script from trying many passwords quickly; bcrypt only slows each try. Future work: a limiter such as `express-rate-limit` on `/api/auth/login`.
 > - **No security headers package** (such as `helmet`).
-> - **No phone number check.** Nobody confirms by SMS that a phone number belongs to the person; the SMS code is planned (chapter 39).
+> - **No phone number check.** Nobody confirms by SMS that a phone number belongs to the person; the SMS code is planned (chapter {{g39}}).
 > - **No two-step login** for admins.
 > - **The session lasts 7 days.** Logging out deletes the cookie in that browser, but a copied token would still work until it expires (bans still work at once, as explained above).
 
 > [!VIVA]
 > "Security is enforced on the server, not in the browser. Passwords are bcrypt hashes, the session is a signed JWT in an httpOnly cookie, every route checks the role and, where needed, verification, and every query checks visibility or ownership. Prisma prevents SQL injection, React prevents script injection, zod checks every input, row locks prevent double sales, and the hand-over codes allow only five tries. The weak points I know of are the missing rate limit and the missing SMS verification, which are in my future work."
 
-## Testing: how we know it works
+## Tests: how we know it works {#b32}
+
+### What a test is
+
+A **test** is a small program that runs a piece of the real code and **checks the result automatically**. When all tests pass after a change, you know the change did not break the features they cover. FreshNest has four kinds:
+
+| Kind | Tool | Tests | How to run |
+|---|---|---|---|
+| **Unit tests** | Vitest | one function on its own, no server or database (unit conversions, visibility rules) | `npm run test:unit` in `backend` |
+| **API tests** | Vitest | real requests to a running server with a test database (bidding, offers, transport) | `npm test` in `backend` |
+| **API collection** | Postman (Newman) | every endpoint with example requests and checks | `npm run test:postman` |
+| **End-to-end tests** | Selenium | a real Chrome clicking through the website like a user | `npm run test:e2e` |
+
+### Reading a test
+
+Tests are written in a form that reads almost like English: `describe` names a group, `test` names one case, and `expect(actual).toBe(expected)` checks one result. These are real unit tests of the server's unit conversion:
+
+@code backend/test/unit/units.test.ts 5-14 | describe("Units: kg / mon / ton", () => {
+
+And a real API test of the race condition from Part {{p7}}: two dealers press **Buy Now** at the same moment, and exactly one of them must get the deal:
+
+@code backend/test/phase2.test.ts 102-108 | test("two dealers press Buy Now at the same moment
+
+Line 103 makes a new listing as the farmer Karim. Line 105 sends two Buy Now requests **at the same time** with `Promise.all` (Part {{p3}}), as two different dealers. Line 106 expects one `200` and one `409`; line 107 asks the database directly that exactly one deal exists. Chapter {{g36}} explains all FreshNest tests and their results.
+
+> [!BN]
+> **Test** হলো ছোট একটা program যা আসল code-এর একটা অংশ চালিয়ে **নিজে থেকে ফলাফল মিলিয়ে দেখে**। কোনো পরিবর্তনের পরে সব test pass করলে বোঝা যায় পুরোনো feature ভাঙেনি। FreshNest-এ চার ধরনের test: **unit test** (একটা function একা, Vitest), **API test** (চলমান server-এ আসল request, test database সহ), **Postman** (প্রতিটা endpoint), আর **Selenium** (আসল Chrome ব্যবহারকারীর মতো click করে)। `describe` একটা দলের নাম, `test` একটা ঘটনার নাম, `expect(…).toBe(…)` একটা ফল মিলিয়ে দেখে। Race condition-এর test-এ দুজন dealer একসাথে Buy Now চাপে, আর test নিশ্চিত করে যে ঠিক একজনই deal পায় (`200` আর `409`)।
+
+> [!INAPP]
+> Next, chapter {{g36}} shows FreshNest's real tests (Vitest, Postman and Selenium) and their results.
+>
+> পরের chapter {{g36}}-এ FreshNest-এর আসল test (Vitest, Postman, Selenium) আর তাদের ফলাফল।
+
+## Testing: how we know it works {#g36}
+
+> [!LEARNED]
+> Chapter {{b32}} (what tests are and why they matter).
+
+> [!BN]
+> FreshNest কীভাবে পরীক্ষা করা হয়েছে: Vitest (unit আর API test), Postman (প্রতিটা request), Selenium (browser-এ আসল click)। এখানে প্রতিটার আসল উদাহরণ, ফলাফল আর চালানোর command।
 
 FreshNest is tested with **three tools**, each from a different angle:
 
@@ -93,7 +140,7 @@ The API tests log in as the demo users, exactly as the website does, and keep th
 
 @code backend/test/phase2.test.ts 10-20 | async function session(phone: string)
 
-Then they use the real API. This is the test for the race condition from chapter 10:
+Then they use the real API. This is the test for the race condition from chapter {{g10}}:
 
 @code backend/test/phase2.test.ts 102-108 | two dealers press Buy Now at the same moment
 
@@ -120,7 +167,7 @@ The robot fills in the Create listing form like a person (`choose`, `type`, `cli
 | Vitest | 82 tests (20 unit + 62 API), 355 checks, all pass, about 1 minute |
 | Code coverage (lines of backend code run by the tests) | 79.0% of lines, 68.3% of statements, 60.3% of branches, 57.0% of functions; the rules in `src/services`: 97.3% of lines |
 | Postman / Newman | 42 requests, 119 checks, all pass, about 2 seconds |
-| Selenium | 8 flows pass (the report shows 7; the language flow is left out, as chapter 30 explains) |
+| Selenium | 8 flows pass (the report shows 7; the language flow is left out, as chapter {{g30}} explains) |
 | Defect found | the transport offer window stayed open 18 hours instead of 12: a time-zone shift in a database default. Fixed by setting the end time in code; a test now checks the length. |
 
 @fig docs/report/screenshots/test-vitest.jpg Vitest: all unit and API tests pass (from the report).
@@ -149,7 +196,48 @@ The full test report with every test and screenshot is `docs/report/FreshNest-Te
 > [!VIVA]
 > "I tested at three levels. Unit tests check the business rules alone. API tests run the real server and database and check every rule, including a race test where two dealers press Buy Now at the same moment. Postman checks the API from outside, and Selenium drives the real website in Chrome for the main flow of each role. 82 Vitest tests, 119 Postman checks and 8 Selenium flows all pass, with 79% line coverage and 97% on the business rules."
 
-## Hosting: how FreshNest runs on the internet
+## Git and going online {#b33}
+
+### Git: the project's history
+
+**Git** saves snapshots of the whole project. Each snapshot is a **commit**, with a short message that says what changed. The commits together are the project's history: you can see what changed when, and go back if needed. The project folder with its history is a **repository** (repo). A copy of the repository lives on **GitHub**, so the work is safe even if the laptop breaks.
+
+| Command | Does |
+|---|---|
+| `git status` | which files changed since the last commit |
+| `git diff` | the changed lines themselves |
+| `git add .` | choose all changes for the next commit |
+| `git commit -m "Add sort to My Sales"` | save the snapshot with a message |
+| `git push` | upload new commits to GitHub |
+| `git log --oneline` | the list of commits, newest first |
+
+The main line of history is the **branch** called `main`. Files listed in `.gitignore` (`node_modules`, `.env`) are never committed.
+
+### From a commit to the live site
+
+Pushing to `main` on GitHub starts the deployment by itself:
+
+- **Vercel** sees the new commit, runs `next build` for the frontend, and replaces the live website when the build succeeds.
+- **Render** does the same for the backend when files in `backend/` changed: it builds the server, runs the migrations (`prisma migrate deploy`), and starts it.
+- **Neon** keeps the live PostgreSQL database; only migrations change its tables.
+
+Settings and secrets for the live site are typed into the Vercel and Render dashboards as environment variables, never committed.
+
+> [!BN]
+> **Git** পুরো project-এর snapshot রাখে; প্রতিটা snapshot একটা **commit**, সাথে কী বদলেছে তার ছোট message। সব commit মিলে project-এর ইতিহাস, তাই কখন কী বদলেছে দেখা যায় আর দরকার হলে ফেরত যাওয়া যায়। ইতিহাস সহ project folder হলো **repository**, যার একটা কপি থাকে **GitHub**-এ। `git status` কী বদলেছে দেখায়, `git commit -m "…"` snapshot রাখে, `git push` GitHub-এ পাঠায়। `main` branch-এ push করলে নিজে থেকেই deploy শুরু হয়: **Vercel** frontend build করে live website বদলায়, **Render** backend বদলালে server build করে migration চালিয়ে চালু করে, আর **Neon**-এ live database থাকে।
+
+> [!INAPP]
+> Next, chapter {{g37}} shows how a push updates the live site, and chapter {{g38}} builds the Android app from the same repository.
+>
+> পরের chapter {{g37}}-এ দেখবে push করলে live site কীভাবে update হয়, আর chapter {{g38}}-এ একই repository থেকে Android app build।
+
+## Hosting: how FreshNest runs on the internet {#g37}
+
+> [!LEARNED]
+> Chapters {{b3}} (`.env` files) and {{b33}} (git and going online).
+
+> [!BN]
+> FreshNest internet-এ কীভাবে চলে: website Vercel-এ, API Render-এ, database Neon-এ। Online-এ website কীভাবে API-র কাছে পৌঁছায়, আর code push করলে live site কীভাবে নিজে থেকে update হয়।
 
 @fig docs/report/diagrams/deployment.png The deployment diagram from the report.
 
@@ -176,19 +264,25 @@ Singapore is the closest region to Bangladesh, so requests travel a shorter dist
 
 ### How the website reaches the API online
 
-On Vercel two settings are used: `API_URL` (where `next.config.ts` forwards `/api/...`, chapter 4) and `NEXT_PUBLIC_SOCKET_URL` (where the browser opens the Socket.IO connection). Because `/api` is forwarded, the browser thinks the API is on the **same site** as the website, so the session cookie works with `sameSite: lax`. The live connection goes straight to Render, which is a different site; that is why it uses the 2-minute socket ticket (chapter 15) instead of the cookie.
+On Vercel two settings are used: `API_URL` (where `next.config.ts` forwards `/api/...`, chapter {{g4}}) and `NEXT_PUBLIC_SOCKET_URL` (where the browser opens the Socket.IO connection). Because `/api` is forwarded, the browser thinks the API is on the **same site** as the website, so the session cookie works with `sameSite: lax`. The live connection goes straight to Render, which is a different site; that is why it uses the 2-minute socket ticket (chapter {{g15}}) instead of the cookie.
 
 ### Updating the live site
 
 Every `git push` to the `main` branch on GitHub starts a new build on Vercel, and on Render when the push changes the `backend` folder. Render runs the new migrations at start, so the online database always matches the code. The demo data was put online once by running the seed scripts against the Neon address.
 
 > [!HONEST]
-> The free Render server **sleeps after 15 minutes** without visitors. The first visit after that takes about 50 seconds while it wakes up; the website shows a "waking up" notice (chapter 23). Before presenting, open the site a minute early. The job loop also sleeps while the server sleeps; when it wakes, it catches up at once, because all deadlines are stored in the database (chapter 12).
+> The free Render server **sleeps after 15 minutes** without visitors. The first visit after that takes about 50 seconds while it wakes up; the website shows a "waking up" notice (chapter {{g23}}). Before presenting, open the site a minute early. The job loop also sleeps while the server sleeps; when it wakes, it catches up at once, because all deadlines are stored in the database (chapter {{g12}}).
 
 > [!VIVA]
 > "The website is on Vercel, the API with Socket.IO and the job loop on Render in Singapore, the PostgreSQL database on Neon in Singapore, and photos on Cloudinary. A push to GitHub redeploys them automatically, and the server applies database migrations before it starts. Secrets are environment variables, never in the code."
 
-## The Android app
+## The Android app {#g38}
+
+> [!LEARNED]
+> Chapters {{b33}} (git and going online) and {{g37}} (hosting).
+
+> [!BN]
+> Android app আসলে live website-এর একটা Capacitor মোড়ক, তাই website update হলে app-ও update হয়। APK GitHub Actions-এ নিজে থেকে build হয়।
 
 FreshNest also has an Android app. It is a **wrapper**: a small native app that opens the live website inside the phone's built-in browser view. The tool that makes this is **Capacitor**.
 
@@ -223,7 +317,10 @@ GitHub Actions builds the APK on GitHub's computers:
 > [!VIVA]
 > "I used Capacitor to wrap the live website as an Android app. One code base serves the website and the app, website updates reach the app instantly, and GitHub Actions builds and signs the APK automatically."
 
-## Limits and future work
+## Limits and future work {#g39}
+
+> [!BN]
+> যা এখনো বানানো হয়নি বা যেখানে সীমাবদ্ধতা আছে (যেমন SMS দিয়ে password reset, free server-এর ঘুম)। Board জিজ্ঞেস করলে এগুলো সৎভাবে বলো।
 
 Every project has limits. Saying them yourself, with a reason and a plan, makes a strong impression. Saying "it is perfect" makes a weak one.
 

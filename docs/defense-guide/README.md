@@ -1,20 +1,17 @@
 # FreshNest code guide (defense preparation)
 
-`FreshNest-Code-Guide.pdf` explains how every part of FreshNest works, with the real code, screenshots, journeys, security, testing, hosting and about 80 defense questions with answers. It is written for someone who is new to web development.
-
-`FreshNest-Code-Basics.pdf` ("Learn the code basics first") is the book to read **before** the guide: HTML, CSS, JavaScript, TypeScript, HTTP and login, Node.js and Express, databases and Prisma, React and Next.js, from zero, in simple English with a Bangla explanation under each idea, using small examples and then the real FreshNest code. Its last chapters follow one click through the whole system, give a reading map into the guide, and an English–Bangla word list.
+`FreshNest-Code-Guide.pdf` ("How the FreshNest code works") teaches the code from zero and explains every part of FreshNest. Since 2026-12-05 it is **one book** made from the earlier code guide and the basics book: each *idea chapter* (HTML, CSS, JavaScript, TypeScript, HTTP and login, Node.js and Express, databases and Prisma, React and Next.js; with a story, an everyday comparison and a Bangla box) is followed by the *FreshNest chapters* that use the idea, with the real code, screenshots, journeys, security, testing, hosting and about 80 defense questions. Idea chapters end with a "Where FreshNest does this" box; FreshNest chapters start with a "You already know" box and a Bangla summary.
 
 ## Files
 
 | File or folder | What it is |
 |---|---|
-| `content/01-…08-*.md` | the text of the guide, one file per part (the Markdown rules are at the top of `build.mjs`) |
-| `basics/01-…09-*.md` | the text of the basics book, one file per part (`> [!BN]` boxes hold the Bangla explanations) |
+| `content/01-…12-*.md` | the text of the book, one file per part (the Markdown rules are at the top of `build.mjs`). Each chapter has a key: `{#b5}` for an idea chapter, `{#g10}` for a FreshNest chapter (the letters come from the two old books); `{{g10}}` in the text becomes that chapter's number, so chapters can be moved freely |
 | `build.mjs` | builds the PDF with Google Chrome; code examples are read from the real source files at build time |
 | `guide.css` | the look of the PDF |
 | `shots.mjs` | takes the screenshots in `screenshots/` from the app running on this computer |
 | `activity.mjs` | adds a little live activity (a bid, an announcement, an accepted offer, a new dealer) before the screenshots |
-| `screenshots/` | the 35 screenshots used in the guide |
+| `screenshots/` | the 35 screenshots used in the book |
 | `.build/` | the HTML made on the way (can be deleted) |
 
 Playwright and pdf.js come from `docs/report/node_modules` (run `npm install` in `docs/report` once). Google Chrome must be installed.
@@ -24,8 +21,7 @@ Playwright and pdf.js come from `docs/report/node_modules` (run `npm install` in
 After changing text in `content/`, or after the code changed:
 
 ```
-node docs/defense-guide/build.mjs          # the code guide
-node docs/defense-guide/build.mjs basics   # the basics book (code examples are checked the same way)
+node docs/defense-guide/build.mjs
 ```
 
 If a code file changed so that an example no longer starts on the expected line, the build stops and names the example. Fix the line numbers in the `@code` line and build again.

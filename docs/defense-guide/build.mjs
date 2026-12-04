@@ -1,12 +1,14 @@
 // Builds FreshNest-Code-Guide.pdf from the Markdown files in content/ with Google Chrome.
-//   node build.mjs             the code guide (content/ → FreshNest-Code-Guide.pdf)
-//   node build.mjs basics      the beginner book to read first (basics/ → FreshNest-Code-Basics.pdf)
+//   node build.mjs             content/*.md → FreshNest-Code-Guide.pdf (one book: the basics, then the code)
 // Code examples are read from the real source files at build time (with their real line numbers), so the
 // guide always shows the code as it is. If a file changes so that an example no longer starts where the guide
 // expects, the build stops and says which example to fix.
 //
 // Markdown used in content/*.md:
 //   # Part …            part divider page          ## Title     chapter (numbered, new page)
+//   ## Title {#key}     a chapter (or # part) with a name; write {{key}} anywhere in the text and it becomes
+//                       that chapter's (or part's) number, linked. Numbers follow the order, so moving a
+//                       chapter never breaks a reference. An unknown {{key}} stops the build.
 //   ### Title           section (numbered)         #### Title   small heading
 //   @code <file> <from>-<to>[,<from>-<to>] [| text the first line must contain]
 //   @shot <name> <caption>        screenshot from screenshots/<name>.jpg
@@ -15,8 +17,10 @@
 //   @endpoints                    table of every API endpoint, read from backend/src
 //   @pagebreak
 //   > [!KEY] / [!NOTE] / [!TIP] / [!VIVA] / [!HONEST] …   coloured box (other lines start with "> ")
-//   > [!BN]                       the same idea explained in Bangla (basics book)
-//   > [!STORY] [!LIKE] [!SHORT] [!GUESS] [!FRIEND] [!TRICK]   basics book teaching boxes
+//   > [!BN]                       the same idea explained in Bangla
+//   > [!STORY] [!LIKE] [!SHORT] [!GUESS] [!FRIEND] [!TRICK]   teaching boxes
+//   > [!LEARNED]                   "You already know": the ideas a FreshNest chapter builds on
+//   > [!INAPP]                     "Where FreshNest does this": from an idea to the chapters that use it
 //   @flow a -> b -> c             steps in boxes joined by arrows
 //   Q: question  /  A: answer      (defense questions)
 //   | tables |, - lists, 1. lists, ```code```, **bold**, *italic*, `code`
@@ -29,27 +33,14 @@ import { getDocument } from "../report/node_modules/pdfjs-dist/legacy/build/pdf.
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "../..");
-const BOOKS = {
-  guide: {
-    dir: "content", out: "FreshNest-Code-Guide.pdf", html: "guide.html", title: "FreshNest — How the code works", css: "",
-    h1: "How the FreshNest code works",
-    sub: "A complete, beginner-friendly study guide with the real source code, screenshots and defense questions",
-    facts: [["What it is", "Agricultural marketplace for Bangladesh: farmers, dealers, transport providers and admins"],
-      ["Built with", "Next.js + React (website), Express + Node.js (server), PostgreSQL + Prisma (database), Socket.IO (live updates)"],
-      ["Made for", "Preparing for the project defense"]],
-  },
-  basics: {
-    dir: "basics", out: "FreshNest-Code-Basics.pdf", html: "basics.html", title: "FreshNest — Learn the code basics first",
-    css: `@page { @top-left { content: "FreshNest · Learn the code basics first"; } }`,
-    h1: "Learn the code basics first",
-    sub: "Everything you need to know before reading “How the FreshNest code works”, told through one story: Karim the farmer sells 30 mon of potatoes to Hasan the dealer. Simple English, a Bangla explanation under each idea, and everyday examples",
-    facts: [["Start here", "No programming knowledge needed. Read it in order, one chapter a day"],
-      ["How it teaches", "A story scene, an everyday comparison, a picture, a small example, then the real FreshNest code"],
-      ["Then", "Read the code guide; the last chapter says which of its chapters to read after each one here"]],
-  },
+const BOOK = {
+  dir: "content", out: "FreshNest-Code-Guide.pdf", html: "guide.html", title: "FreshNest — How the code works", css: "",
+  h1: "How the FreshNest code works",
+  sub: "From zero to the real code in one book. Each idea is taught simply, with a story, an everyday comparison and a Bangla explanation, and then shown working in FreshNest's own source code, with screenshots and defense questions",
+  facts: [["Start here", "No programming knowledge needed. Read in order, about one chapter a day"],
+    ["How it teaches", "Learn an idea first, then see exactly where and how FreshNest uses it"],
+    ["Built with", "Next.js + React (website), Express + Node.js (server), PostgreSQL + Prisma (database), Socket.IO (live updates)"]],
 };
-const BOOK = BOOKS[process.argv[2] ?? "guide"];
-if (!BOOK) { console.error("Unknown book. Use: node build.mjs  or  node build.mjs basics"); process.exit(1); }
 const OUT = path.join(HERE, BOOK.out);
 const HTML = path.join(HERE, ".build", BOOK.html);
 
@@ -178,15 +169,20 @@ function inline(s) {
     .replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
     .replace(/ -- /g, " – ")
+    .replace(/\{\{([\w-]+)\}\}/g, (_, k) => { const t = KEYS.get(k); if (!t) { problems.push(`unknown reference {{${k}}}`); return "?"; } return `<a href="#${t.id}">${t.no}</a>`; })
     .replace(/\u0000(\d+)\u0000/g, (_, n) => codes[n]);
 }
 
 const counters = { part: 0, chapter: 0, section: 0, figure: 0, q: 0 };
+const KEYS = new Map(); // "g10" → { no: "17", id: "ch-17" }, from "## Title {#g10}"
+const KEY_RE = /\s*\{#([\w-]+)\}\s*$/;
 const toc = []; // { level, no, title, id }
 const BOX = { KEY: "Key idea", NOTE: "Note", TIP: "Tip", VIVA: "Viva tip: how to say it", HONEST: "Answer honestly", TRY: "Try it yourself", EXAMPLE: "Example", WHY: "Why it is built this way", BN: "বাংলায় (in Bangla)", WORDS: "Words to remember", MISTAKE: "Common mistake",
   // basics book: teaching boxes
   STORY: "Story · গল্প", LIKE: "Think of it like this · যেন…", SHORT: "In one line · এক কথায়", GUESS: "Guess first, then check · আগে অনুমান করো",
-  FRIEND: "Say it to a friend · বন্ধুকে বুঝিয়ে বলো", TRICK: "Memory trick · মনে রাখার কৌশল" };
+  FRIEND: "Say it to a friend · বন্ধুকে বুঝিয়ে বলো", TRICK: "Memory trick · মনে রাখার কৌশল",
+  // links between an idea and the FreshNest code that uses it
+  LEARNED: "You already know · যা আগে শিখেছ", INAPP: "Where FreshNest does this · FreshNest-এ কোথায় আছে" };
 
 function figure(src, caption, cls = "") {
   counters.figure++;
@@ -241,7 +237,7 @@ function blocks(lines) {
     }
     if (/^#{1,4} /.test(line)) {
       flush();
-      const level = line.match(/^#+/)[0].length, text = line.replace(/^#+\s*/, "");
+      const level = line.match(/^#+/)[0].length, text = line.replace(/^#+\s*/, "").replace(KEY_RE, "");
       if (level === 1) {
         counters.part++;
         const id = "part-" + counters.part;
@@ -254,7 +250,7 @@ function blocks(lines) {
         continue;
       }
       if (level === 2) {
-        counters.chapter++; counters.section = 0;
+        counters.chapter++; counters.section = 0; counters.q = 0; // questions are numbered per chapter
         const id = "ch-" + counters.chapter;
         toc.push({ level: 2, no: String(counters.chapter), title: text, id });
         out += `<h2 id="${id}"><span class="chn">${counters.chapter}</span>${inline(text)}</h2>`;
@@ -336,8 +332,26 @@ function cover() {
 }
 
 const files = fs.readdirSync(path.join(HERE, BOOK.dir)).filter((f) => f.endsWith(".md")).sort();
+const sources = files.map((f) => fs.readFileSync(path.join(HERE, BOOK.dir, f), "utf8").replace(/\r\n/g, "\n").split("\n"));
+// first look: number every part and chapter, so {{key}} can name one that comes later in the book
+{
+  let part = 0, chapter = 0;
+  for (const lines of sources) {
+    let fence = false;
+    for (const line of lines) {
+      if (/^```/.test(line)) { fence = !fence; continue; }
+      if (fence || !/^#{1,2} /.test(line)) continue;
+      const level = line.startsWith("## ") ? 2 : 1;
+      if (level === 1) part++; else chapter++;
+      const m = line.match(KEY_RE);
+      if (!m) continue;
+      if (KEYS.has(m[1])) problems.push(`the key {#${m[1]}} is used twice`);
+      KEYS.set(m[1], level === 1 ? { no: String(part), id: `part-${part}` } : { no: String(chapter), id: `ch-${chapter}` });
+    }
+  }
+}
 let body = "";
-for (const f of files) body += blocks(fs.readFileSync(path.join(HERE, BOOK.dir, f), "utf8").replace(/\r\n/g, "\n").split("\n"));
+for (const lines of sources) body += blocks(lines);
 if (problems.length) { console.error("Fix these first:\n- " + problems.join("\n- ")); process.exit(1); }
 
 const page = (pages) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(BOOK.title)}</title><style>${CSS}${BOOK.css}</style></head><body>${cover()}${tocHtml(pages)}<main><div class="mk">FN-GUIDE-MAIN-START</div>${body}</main></body></html>`;

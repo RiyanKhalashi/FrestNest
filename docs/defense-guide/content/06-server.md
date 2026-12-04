@@ -1,8 +1,10 @@
-# The server: Node.js and Express
+# The server: Node.js and Express {#p6}
 
-The server (`backend/`) is a JavaScript program that runs on Node.js. It waits for HTTP requests, checks them, applies the business rules, reads and writes the database, and answers with JSON. This part teaches the pieces it is built from: Node.js, Express, routes, middleware and input checks.
+The server (`backend/`) is a JavaScript program that runs on Node.js. It waits for HTTP requests, checks them, applies the business rules, reads and writes the database, and answers with JSON. This part teaches the pieces it is built from: Node.js, Express, routes, middleware and input checks. It ends with `index.ts`, the file where the FreshNest server starts.
 
-## Node.js: JavaScript on the server
+Server হলো Node.js-এ চলা একটা JavaScript program: request নেয়, যাচাই করে, নিয়ম মানে, database পড়ে-লেখে, JSON-এ উত্তর দেয়। এর টুকরোগুলো শেখার পর দেখবে FreshNest server যেখান থেকে চালু হয়: `index.ts`।
+
+## Node.js: JavaScript on the server {#b19}
 
 > [!SHORT]
 > Node.js runs JavaScript on a computer without a browser; the FreshNest server is one Node.js program that starts at `index.ts` and then waits for requests day and night.
@@ -40,7 +42,7 @@ The database connection is made once, from that setting, and shared by every fil
 
 @code backend/src/lib/db.ts 5-6 | const adapter = new PrismaPg
 
-Every route file then writes `import { prisma } from "../lib/db.js";` and uses `prisma` to talk to the database (Part 7).
+Every route file then writes `import { prisma } from "../lib/db.js";` and uses `prisma` to talk to the database (Part {{p7}}).
 
 > [!BN]
 > `process.env` হলো program কোন setting (**environment variable**) নিয়ে চালু হয়েছে তার একটা object: `DATABASE_URL` database-এর ঠিকানা, `JWT_SECRET` login token sign করার key। `index.ts`-এর প্রথম লাইন `import "dotenv/config";`: **dotenv** package `.env` file পড়ে প্রতিটা `NAME=value` `process.env`-এ রাখে। Online-এ `.env` file নেই; Render একই নামগুলো সরাসরি দেয়। Database সংযোগ একবারই বানানো হয় (`lib/db.ts`) আর সব file `prisma` import করে সেটা ব্যবহার করে।
@@ -48,7 +50,12 @@ Every route file then writes `import { prisma } from "../lib/db.js";` and uses `
 > [!TIP]
 > `.js` at the end of imports such as `"../lib/db.js"` is not a mistake even though the file is `db.ts`. The server is compiled to `.js` files before it runs online, and Node.js needs the final name.
 
-## Express: routes, requests and responses
+> [!INAPP]
+> Chapter {{g5}}, at the end of this part, walks through `backend/src/index.ts`, the file Node.js starts.
+>
+> এই part-এর শেষে chapter {{g5}}-এ `backend/src/index.ts`, যে file Node.js চালু করে।
+
+## Express: routes, requests and responses {#b20}
 
 > [!SHORT]
 > Express connects each method + path to a function (a route); the function reads the request (`req`) and sends exactly one response (`res`).
@@ -113,12 +120,17 @@ FreshNest has more than a hundred endpoints, so they are grouped by area into **
 
 @code backend/src/routes/listings.ts 152-155 | listingsRouter.get("/mine", requireRole("FARMER"), async (req, res) => {
 
-answers `GET /api/listings/mine`: the farmer's own listings, the list behind My Sales. Line 153 asks the database for all listings whose `farmerId` is the logged-in user's id, newest first (Part 7). Line 154 turns each one into the shape the website expects (`listingView`) and sends them as `{ listings: [...] }`. Between the path and the handler sits `requireRole("FARMER")`: a guard, explained next.
+answers `GET /api/listings/mine`: the farmer's own listings, the list behind My Sales. Line 153 asks the database for all listings whose `farmerId` is the logged-in user's id, newest first (Part {{p7}}). Line 154 turns each one into the shape the website expects (`listingView`) and sends them as `{ listings: [...] }`. Between the path and the handler sits `requireRole("FARMER")`: a guard, explained next.
 
 > [!BN]
 > FreshNest-এ একশোর বেশি endpoint, তাই এলাকা অনুযায়ী এগুলো **router**-এ ভাগ করা, `backend/src/routes/`-এ প্রতিটা আলাদা file। `index.ts` প্রতিটা router-কে একটা path-এর নিচে বসায়: `app.use("/api/listings", listingsRouter)` মানে `/api/listings` দিয়ে শুরু হওয়া সব request listings router-এ যাবে। তাই `listingsRouter.get("/mine", …)` আসলে `GET /api/listings/mine`: farmer-এর নিজের listing, নতুনগুলো আগে, My Sales-এর পেছনের তালিকা। Path আর handler-এর মাঝে `requireRole("FARMER")` একটা পাহারাদার (guard)।
 
-## Middleware: steps before the route
+> [!INAPP]
+> Every feature in Part {{p8}} is a set of Express routes, and chapter {{g20}} lists them all.
+>
+> Part {{p8}}-এর প্রতিটা feature কিছু Express route দিয়ে তৈরি; chapter {{g20}}-এ সবগুলোর তালিকা।
+
+## Middleware: steps before the route {#b21}
 
 > [!SHORT]
 > Middleware are checkpoints every request passes before it reaches its route; any checkpoint can add information or stop the request.
@@ -180,7 +192,12 @@ If a handler throws an error that nobody catches, Express 5 sends it to the **er
 
 Line 78 answers `404 Not found` for any path that no route matched. Lines 80–87 turn known problems into friendly `400` messages (a photo over 5 MB, broken JSON), write any other error to the server's log (`console.error`), and answer `500` with a general message. The user never sees the technical details.
 
-## Checking input: zod
+> [!INAPP]
+> The real middleware chain: chapter {{g5}}. The guards `requireRole` and `requireActive`: chapter {{g7}}. Receiving uploaded files with multer: chapter {{g16}}.
+>
+> আসল middleware-এর সারি: chapter {{g5}}। `requireRole` আর `requireActive` guard: chapter {{g7}}। multer দিয়ে upload করা file নেওয়া: chapter {{g16}}।
+
+## Checking input: zod {#b22}
 
 > [!SHORT]
 > zod describes what valid input looks like, and the server refuses anything that does not match, before using it.
@@ -261,3 +278,74 @@ A: The browser is under the user's control; anyone can send a request by hand. O
 Q: Why does a Marketplace filter use `z.coerce.number()`?
 
 A: Query-string values always arrive as text. `coerce` converts them to numbers before checking.
+
+> [!INAPP]
+> Every form is checked with zod on the server: registering in chapter {{g7}}, a new listing in chapter {{g9}}, offers in chapter {{g11}}.
+>
+> Server-এ প্রতিটা form zod দিয়ে যাচাই হয়: register chapter {{g7}}-এ, নতুন listing chapter {{g9}}-এ, offer chapter {{g11}}-এ।
+
+## How the server starts: index.ts {#g5}
+
+> [!LEARNED]
+> Chapters {{b10}} (import and export), {{b19}} (Node.js), {{b20}} (Express routes) and {{b21}} (middleware).
+
+> [!BN]
+> `backend/src/index.ts` হলো server-এর মূল দরজা। এখানে দেখবে Express app কীভাবে তৈরি হয়, প্রতিটা request কোন কোন middleware পার হয় (cors, cookie, `loadUser`), কোন router কোন ঠিকানা সামলায়, ভুল হলে কী উত্তর যায়, আর শেষে Socket.IO আর timed job কীভাবে চালু হয়।
+
+`backend/src/index.ts` is the first file that runs. It builds the Express app, plugs in the middleware and routers, and starts listening on port 4000. If the examiner asks "where does your backend start?", open this file.
+
+### Creating the app and the middleware chain
+
+@code backend/src/index.ts 30-38 | const app = express();
+
+Think of **middleware** as checkpoints at the gate of a building. Every request passes them in this order, before it reaches any route:
+
+| Line | Middleware | What it does |
+|---|---|---|
+| 31 | `trust proxy` | Online, Render and Vercel sit in front of the server (they are *proxies*). This tells Express to trust them, so it sees HTTPS and the real user address correctly. |
+| 32–33 | `cors(...)` | **CORS** (Cross-Origin Resource Sharing) is a browser rule. A page from another website is not allowed to call our API, except the addresses listed in `WEB_ORIGIN`. `credentials: true` allows the login cookie. |
+| 34 | `express.json` | Reads the JSON body of a request and puts it in `req.body`. The `1mb` limit protects the server from huge requests. |
+| 35 | `cookieParser` | Reads the cookies and puts them in `req.cookies`, so the login cookie can be found. |
+| 36–37 | `express.static` | Serves public files: listing photos and profile pictures. Anyone may see them, like a shop window. |
+| 38 | `loadUser` | Finds out **who** is asking, from the login cookie, and puts the user in `req.user` (chapter {{g7}}). It never blocks; the guards on each route decide. |
+
+### Connecting the routers
+
+@code backend/src/index.ts 40-53 | app.get("/api/health"
+
+A **router** is a group of routes for one area. `app.use("/api/market", marketRouter)` means: every address that starts with `/api/market` is handled by the routes in `routes/market.ts`. For example, `marketRouter.post("/:id/bid", …)` answers `POST /api/market/<listing id>/bid`. The `:id` part is a *route parameter*: the real listing id is read with `req.params.id`.
+
+The `/api/health` route only answers `{ ok: true }`. Render calls it (`healthCheckPath` in `render.yaml`) to check that the server is alive.
+
+### Private files
+
+@code backend/src/index.ts 54-61 | // private documents
+
+Vehicle registration papers, NID cards and delivery-failure photos are **private**. They are not served like public photos. Before sending one, the server checks three things:
+
+1. `requireAuth`: you must be signed in.
+2. Line 57: the file name must look exactly like the random names the server makes (24 hex characters plus `.jpg`, `.png` or `.webp`). A *regular expression* checks this, so tricks like `../../.env` cannot be used to read other files.
+3. Lines 58–59: you must be the **owner** of the file or an **admin**. Otherwise the answer is 404, which does not even admit that the file exists.
+
+The same pattern is repeated for NID documents (`/api/files/ids/…`) and failure photos (`/api/files/failures/…`, which the reporting driver, the farmer, the dealer and admins may see).
+
+### When something goes wrong
+
+@code backend/src/index.ts 78-87 | app.use((_req, res) => res.status(404)
+
+Line 78 catches every address that no route handled and answers **404 Not found**. The function on lines 80–87 is the **error handler**: Express 5 sends any error from any route here. Known problems get a friendly message (a photo over 5 MB, more than 4 photos, broken JSON), and anything else is written to the server log (`console.error`) while the user only sees "Something went wrong". The user never sees technical details, which is safer.
+
+### Starting everything
+
+@code backend/src/index.ts 89-94 | const port
+
+| Line | What starts |
+|---|---|
+| 90 | An HTTP server from the Express app. |
+| 91 | **Socket.IO** on the same server, for live updates (chapter {{g15}}). |
+| 92 | The **timed jobs** that run every 5 seconds: closing bidding, expiring offers… (chapter {{g12}}). |
+| 93 | Loads the season calendar now and again every 60 seconds (`60_000` ms; the `_` only makes the number easier to read). |
+| 94 | Starts listening on port 4000. |
+
+> [!VIVA]
+> "When the server starts, index.ts creates the Express app, adds middleware for CORS, JSON, cookies and the signed-in user, connects one router per area under /api, adds a 404 and an error handler, and then starts the HTTP server together with Socket.IO for live updates and a 5-second job loop for timed rules."

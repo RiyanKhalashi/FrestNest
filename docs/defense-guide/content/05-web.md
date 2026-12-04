@@ -1,8 +1,10 @@
-# How the browser and the server talk
+# How the browser and the server talk {#p5}
 
-Part 1 said that everything on the web is requests and responses. This part shows what a request really contains, how the server answers, how it knows who you are (login), and how a page can update by itself when something changes (live updates).
+Part {{p1}} said that everything on the web is requests and responses. This part shows what a request really contains, how the server answers, how it knows who you are (login), and how a page can update by itself when something changes (live updates). It ends with `api.ts`, the one function the FreshNest website uses for every request.
 
-## HTTP: requests and responses
+Request-এর ভেতরে আসলে কী থাকে, server কীভাবে উত্তর দেয়, login করলে server কীভাবে চেনে, আর page নিজে থেকে কীভাবে নতুন হয় — এই part-এ সব। শেষে দেখবে FreshNest website-এর প্রতিটা request যে একটা function দিয়ে যায়: `api.ts`।
+
+## HTTP: requests and responses {#b16}
 
 > [!SHORT]
 > The browser sends the server a request (method + path + maybe data), and the server sends back a response (a status code + data).
@@ -77,7 +79,7 @@ The query string is the part after `?`: `name=value` pairs joined by `&`. The de
 - **188**: if the dealer chose some farmer districts, add them as one value, joined by commas: `districtIds=8,12`.
 - **189**: send `GET /api/market?productId=3&districtIds=8,12` and wait for the listings.
 
-On the server, Express gives these values as `req.query` (Part 6): `{ productId: "3", districtIds: "8,12" }`. Notice that they arrive as **text**; the server must check and convert them.
+On the server, Express gives these values as `req.query` (Part {{p6}}): `{ productId: "3", districtIds: "8,12" }`. Notice that they arrive as **text**; the server must check and convert them.
 
 > [!BN]
 > **Method** বলে কী ধরনের কাজ: `GET` পড়া (কিছু বদলায় না), `POST` নতুন কিছু বানানো বা কাজ শুরু (bid দেওয়া), `PUT` পুরো জিনিস বদলানো (listing edit), `PATCH` কয়েকটা field বদলানো (profile), `DELETE` মুছে ফেলা। Path-এর `:id` হলো জায়গা ধরে রাখা চিহ্ন, আসল request-এ সেখানে listing-এর id বসে। `GET`-এর body থাকে না; তার setting যায় **query string**-এ (`?`-এর পরে `name=value`, `&` দিয়ে জোড়া)। Marketplace page `URLSearchParams` দিয়ে filter থেকে query বানায়: `districtIds=8,12`। Server-এ এগুলো আসে `req.query` হিসেবে, কিন্তু **লেখা** আকারে, তাই server-কে যাচাই করে সংখ্যায় বদলাতে হয়।
@@ -111,7 +113,7 @@ Codes starting with **2** mean success, **4** mean the request was wrong (the cl
 > [!LIKE]
 > An API is the **menu of a restaurant**. It lists what you may order (the endpoints) and how to ask for each. You never walk into the kitchen; you order from the menu, and the kitchen decides how to cook it.
 
-The FreshNest server does not send pages; it sends **data** (JSON). A server like this is called an **API** (Application Programming Interface): a set of addresses that programs, not people, call. Each method + path pair, such as `POST /api/market/:id/bid`, is one **endpoint**. The code guide's chapter 20 lists every endpoint of FreshNest.
+The FreshNest server does not send pages; it sends **data** (JSON). A server like this is called an **API** (Application Programming Interface): a set of addresses that programs, not people, call. Each method + path pair, such as `POST /api/market/:id/bid`, is one **endpoint**. Chapter {{g20}} lists every endpoint of FreshNest.
 
 The paths follow a common style called **REST**: the path names a *thing* (`/listings`, `/deals/:id`), and the method says what to do with it (`GET` to read, `PUT` to edit). Actions that are not simple edits get their own word at the end: `/bid`, `/buy-now`, `/accept`.
 
@@ -129,7 +131,12 @@ The main reason is the login cookie: when the website and the API share one addr
 > [!TRY]
 > Open FreshNest, log in as the demo dealer, press F12 and click the **Network** tab. Change a filter on the Marketplace. A row `market?…` appears: click it to see the method, the full query string, the status code (**Headers** tab) and the JSON answer (**Response** or **Preview** tab). Every claim in this chapter can be seen there.
 
-## Logging in: passwords, cookies and tokens
+> [!INAPP]
+> Chapter {{g23}} shows `api()`, the one function that sends every request of the website; chapter {{g20}} lists every endpoint of the server.
+>
+> Chapter {{g23}}-এ `api()`: website-এর প্রতিটা request পাঠানোর একমাত্র function; chapter {{g20}}-এ server-এর সব endpoint-এর তালিকা।
+
+## Logging in: passwords, cookies and tokens {#b17}
 
 > [!SHORT]
 > The password is checked once against a scrambled copy; then the server gives the browser a signed ticket (a JWT in a cookie) that is shown with every later request.
@@ -187,8 +194,8 @@ The server's login endpoint:
 
 @code backend/src/routes/auth.ts 45-53 | authRouter.post("/login", async (req, res) => {
 
-- **46–47**: check the input (a phone number and a non-empty password; Part 6 explains `z`). If it is wrong, answer `400`.
-- **48**: find the user with that phone number in the database (Part 7).
+- **46–47**: check the input (a phone number and a non-empty password; Part {{p6}} explains `z`). If it is wrong, answer `400`.
+- **48**: find the user with that phone number in the database (Part {{p7}}).
 - **49**: if there is no such user, or the password does not match the stored hash, answer `401` with one general message. It never says *which* one was wrong, so nobody can find out which phone numbers have accounts.
 - **50**: a banned account gets `403`, with the reason.
 - **51**: create the session cookie (below).
@@ -200,7 +207,7 @@ And `setSession`, which makes the ticket and puts it in the cookie:
 
 Line 11 signs a JWT that says "this is user `userId`", valid for 7 days. Line 12 tells the browser to keep it as the `fn_session` cookie with the safety settings listed above.
 
-From now on, every request from this browser carries the cookie. Before any route runs, a small function on the server (`loadUser`, Part 6) checks the JWT's signature, finds the user and attaches it to the request as `req.user`.
+From now on, every request from this browser carries the cookie. Before any route runs, a small function on the server (`loadUser`, Part {{p6}}) checks the JWT's signature, finds the user and attaches it to the request as `req.user`.
 
 ```text
 1. POST /api/auth/login {phone, password}
@@ -221,12 +228,17 @@ From now on, every request from this browser carries the cookie. Before any rout
 - **401 Unauthorized** really means "unauthenticated": *I do not know who you are*. Log in first.
 - **403 Forbidden** means "I know who you are, and you may not do this": a farmer calling a dealer-only endpoint, or a banned account.
 
-**Authentication** is proving who you are (login). **Authorization** is deciding what you may do (roles and permissions). Part 6 shows the small functions that do the second.
+**Authentication** is proving who you are (login). **Authorization** is deciding what you may do (roles and permissions). Part {{p6}} shows the small functions that do the second.
 
 > [!MISTAKE]
 > Thinking that hiding a button is enough. A user can send any request by hand (from the console or a tool like Postman). Every rule must be checked on the **server**; hiding the button only makes the page tidier.
 
-## Live updates: WebSockets and Socket.IO
+> [!INAPP]
+> The whole login code (register, bcrypt, the JWT cookie, `loadUser`, the guards): chapter {{g7}}. How every page knows who is signed in: chapter {{g24}}. Why a ban works at once: chapter {{g35}}.
+>
+> Login-এর পুরো code (register, bcrypt, JWT cookie, `loadUser`, guard): chapter {{g7}}। প্রতিটা page কীভাবে জানে কে sign in করেছে: chapter {{g24}}। Ban কেন সাথে সাথে কাজ করে: chapter {{g35}}।
+
+## Live updates: WebSockets and Socket.IO {#b18}
 
 > [!SHORT]
 > A WebSocket is a line that stays open, so the server can tell a page "something changed" the moment it happens.
@@ -266,7 +278,7 @@ FreshNest sends only short "something changed" pings, never the data itself. The
 
 @code frontend/src/app/dealer/market/page.tsx 199-199 | useLiveEvent("market", load);
 
-"When a `market` event arrives, run `load` again." Part 8 explains how `useLiveEvent` works.
+"When a `market` event arrives, run `load` again." Part {{p9}} explains how `useLiveEvent` works.
 
 > [!BN]
 > HTTP-তে শুধু browser কথা শুরু করতে পারে। কিন্তু dealer bid দিলে farmer-এর খোলা My Sales page-এ সাথে সাথে নতুন bid দেখাতে হবে, reload ছাড়াই। এজন্য **WebSocket**: একবার তৈরি হলে সংযোগটা খোলা থাকে, আর দুই দিক থেকেই যেকোনো সময় message পাঠানো যায়। **Socket.IO** এর উপর বানানো library: প্রতিটা message-এর একটা নাম (**event**) থাকে, আর সংযোগগুলোকে **room**-এ ভাগ করা যায় (`user:<id>`, `listing:<id>`)। FreshNest শুধু "কিছু বদলেছে" ধরনের ছোট ping পাঠায়, data নয়; page তারপর সাধারণ `GET` request দিয়ে নতুন data আনে, যেখানে server আবার যাচাই করে কে কী দেখতে পারে। তাই live channel দিয়ে কোনো গোপন data ফাঁস হতে পারে না।
@@ -300,3 +312,35 @@ A: The JWT is signed with a secret key that only the server knows. A changed tok
 Q: Why does FreshNest send only "something changed" pings over Socket.IO and not the data?
 
 A: The page fetches the data again through the normal API, which checks what this user may see. So the live channel never carries private data.
+
+> [!INAPP]
+> The server side (`notify()` and the pings): chapter {{g15}}. The page side (`useLiveEvent`): chapter {{g25}}.
+>
+> Server-এর দিক (`notify()` আর ping): chapter {{g15}}। Page-এর দিক (`useLiveEvent`): chapter {{g25}}।
+
+## Talking to the server: api.ts {#g23}
+
+> [!LEARNED]
+> Chapters {{b11}} (errors), {{b12}} (async and await), {{b16}} (HTTP and status codes) and {{b17}} (cookies).
+
+> [!BN]
+> Website-এর প্রতিটা page server-এর সাথে কথা বলে একটাই ছোট function দিয়ে: `api()`। এখানে দেখবে সেটা কীভাবে `fetch` দিয়ে request পাঠায়, cookie সাথে নেয়, JSON পড়ে, আর server ভুল বললে (400, 401, 409…) `ApiError` ছুঁড়ে দেয় যাতে page ঠিক বার্তা দেখাতে পারে। আর free server ঘুমিয়ে থাকলে "waking up" বার্তা কীভাবে আসে।
+
+All pages use one small helper to call the API, in `frontend/src/lib/api.ts`.
+
+@code frontend/src/lib/api.ts 28-50 | export class ApiError
+
+- **Line 41:** `fetch` is the browser's built-in way to send an HTTP request. The address starts with `/api`, which Next.js forwards to Express (chapter {{g4}}.3).
+- **Line 42:** the method is `POST` when there is a body, otherwise `GET`, unless the caller says otherwise (`PUT`, `PATCH`, `DELETE`).
+- **Lines 43–45:** the body is turned into JSON text, and `credentials: "include"` sends the login cookie along.
+- **Line 48:** if the server answered with an error status, the helper **throws** an `ApiError` with the server's message, the status code and the **field errors**. Forms catch it and show each message under the right box, for example "At least 8 characters" under the password.
+
+A typical call, from the dealer's bid box:
+
+```ts
+await api(`/market/${l.id}/bid`, { body: { pricePerKg: toPerKg(+price, u) } });
+```
+
+### When the free server is asleep
+
+The free Render server **goes to sleep** after about 15 minutes without visitors and needs roughly a minute to wake up. Lines 32–37 start a 4-second timer for every request. If a request is still running after 4 seconds, a small notice appears at the bottom of the page: "Starting the server… this can take up to a minute the first time." (`WakeNotice.tsx`). So the user knows the site is not broken. The sleeping is a limit of the **free** hosting plan, not of the code: a paid plan keeps the server always on.

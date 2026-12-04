@@ -31,3 +31,15 @@ The user asked for an even more beginner-friendly book, using techniques such as
 ## Not in the report
 
 The book is a study aid for the user, like the guide; nothing was added to the project report.
+
+## Update 2026-12-05: one book instead of two
+
+The user asked to merge the code guide and this basics book so they can be read together, in a way where **whatever you read, you then see right away where and how it is implemented in FreshNest**. Done:
+
+- **One PDF:** `docs/defense-guide/FreshNest-Code-Guide.pdf` ("How the FreshNest code works"). `FreshNest-Code-Basics.pdf` and the `basics/` folder were removed; all text is now in `docs/defense-guide/content/01-before.md … 12-defense.md`.
+- **12 parts, idea first, then FreshNest:** before the code · HTML and CSS · JavaScript · TypeScript · how the web talks · the server · the database · FreshNest's features on the server · the website · putting it together (one click, the three journeys, reading code and errors) · quality · defense. Inside each part the *idea chapters* (from the basics book) come first, and the *FreshNest chapters* (from the guide) that use them follow at once. Example: tables and Prisma → FreshNest's real database, login and business rules; React state and hooks → the login page → Next.js → every screen.
+- **Links both ways:** every idea chapter ends with a green "Where FreshNest does this" box (English + Bangla) naming the chapters that use the idea; every FreshNest chapter starts with a "You already know" box (the idea chapters it builds on) and a Bangla box saying what the chapter shows. Chapter numbers in the text are clickable links.
+- **Joined chapters:** one "How to use this book" chapter (from both first chapters: how the chapters are linked, the story people, a table of the parts, reading a code block, all boxes, how to study, a one-week plan before the defense). The old reading map was dropped (the order itself is the map); its closing story moved to the defense part's opening page. "Design, CSS and phones" is now in the HTML and CSS part; its photo-shrinking section moved to the uploads chapter.
+- **Language:** English text with Bangla boxes, as before. The user left a fully Bangla version to my choice; the code, the report and the viva are in English, so the book keeps English and adds Bangla summaries to the code chapters too (full Bangla for chosen chapters can be added on request).
+- **Builder:** `## Title {#key}` names a chapter or part, and `{{key}}` in the text becomes its number (an unknown key stops the build), so chapters can be moved without breaking references. "Check yourself" and Q&A questions are numbered per chapter.
+- **Size:** 316 pages, 12 parts, 75 chapters.

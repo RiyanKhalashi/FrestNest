@@ -1,8 +1,10 @@
-# TypeScript: JavaScript with labels
+# TypeScript: JavaScript with labels {#p4}
 
-Every FreshNest file ends in `.ts` or `.tsx`: it is written in **TypeScript**. TypeScript is JavaScript plus **type labels** that say what kind of value each variable, parameter and property holds. This short part teaches you to read those labels, so they stop looking like noise in the code guide.
+Every FreshNest file ends in `.ts` or `.tsx`: it is written in **TypeScript**. TypeScript is JavaScript plus **type labels** that say what kind of value each variable, parameter and property holds. This short part teaches you to read those labels, and then reads a whole small FreshNest file with you: how kg, mon and ton are converted.
 
-## Why TypeScript
+FreshNest-এর প্রতিটা file TypeScript-এ লেখা: JavaScript, সাথে type label যা বলে কোন জিনিসে কী ধরনের মান থাকবে। Label পড়া শেখার পর একটা পুরো ছোট FreshNest file পড়বে: kg, মন আর টনের রূপান্তর।
+
+## Why TypeScript {#b14}
 
 > [!SHORT]
 > TypeScript adds labels like `: number` to JavaScript, and a checker reads them while you type, so many mistakes are caught before anyone uses the site.
@@ -39,7 +41,12 @@ Before the code runs, a tool called the **TypeScript compiler** (`tsc`) checks e
 > [!KEY]
 > Types change nothing about what the program does. They are labels for the developer and for the checker. If you remove every type label, you get working JavaScript.
 
-## Reading the labels
+> [!INAPP]
+> Every FreshNest file is TypeScript. The next chapter teaches you to read its labels, and chapter {{g19}} puts them to work in a real file.
+>
+> FreshNest-এর প্রতিটা file TypeScript। পরের chapter-এ label পড়া শিখবে, আর chapter {{g19}}-এ সেগুলো একটা আসল file-এ কাজ করছে।
+
+## Reading the labels {#b15}
 
 ### Basic labels
 
@@ -128,7 +135,7 @@ const r = await api<{ listings: Listing[] }>("/listings/mine");
 r.listings   // TypeScript knows: an array of Listing
 ```
 
-Read `<{ listings: Listing[] }>` as "this time, T is an object with a `listings` array". `Promise<T>` means "a promise that will give a T". In the same way, `useState<number[] | null>(null)` (Part 8) says what the state will hold.
+Read `<{ listings: Listing[] }>` as "this time, T is an object with a `listings` array". `Promise<T>` means "a promise that will give a T". In the same way, `useState<number[] | null>(null)` (Part {{p9}}) says what the state will hold.
 
 The sort helper is generic too, so the same code sorts listings and deals:
 
@@ -196,3 +203,32 @@ A: An object with a `deals` property that is an array of `Deal`. The function re
 Q: Do browsers run TypeScript?
 
 A: No. The compiler checks the labels and removes them; the browser and Node.js run the plain JavaScript that is left.
+
+> [!INAPP]
+> Next, chapter {{g19}} is a short, complete FreshNest file to practise on. The types of the database tables come from Prisma (chapter {{g6}}).
+>
+> পরের chapter {{g19}} অনুশীলনের জন্য একটা ছোট, পুরো FreshNest file। Database table-গুলোর type আসে Prisma থেকে (chapter {{g6}})।
+
+## Units: kg, mon and ton {#g19}
+
+> [!LEARNED]
+> Chapters {{b8}} (functions), {{b14}} and {{b15}} (type labels).
+
+> [!BN]
+> Farmer kg, মন বা টন-এ বিক্রি করতে পারেন, কিন্তু database সবসময় kg আর প্রতি kg-এর দাম রাখে। এই ছোট chapter-এ দুটো আসল file দেখবে যা শুধু function আর type label দিয়ে লেখা: এক unit থেকে আরেক unit-এ রূপান্তর, আর ৩০ মন আলু কীভাবে ১২০০ kg হয়ে save হয়।
+
+Bangladeshi farmers often sell by the **mon** (maund, here 40 kg). FreshNest lets the farmer choose **kg, mon or ton** for each listing, and dealers then see and bid in that unit. But the database always stores **kg** and **price per kg**.
+
+@code backend/src/services/units.ts 1-17 | // Listing display units
+
+@code frontend/src/lib/units.ts 19-24 | /** user input in the unit
+
+| Step | Example: 30 mon of potato at ৳880 per mon |
+|---|---|
+| The farmer types | quantity `30`, unit **mon**, price `880` |
+| The website converts (`toKg`, `toPerKg`) and sends | `quantityKg: 1200`, `pricePerKg: 22`, `unit: "MON"` |
+| The database stores | `1200` kg at `22.00` per kg, `unit = MON` |
+| Everyone sees (`qtyText`, `priceText`) | "30 mon", "৳880/mon" |
+
+> [!WHY]
+> Storing one unit (kg) means all the rules, comparisons and totals work the same way for every listing: the minimum bid raise, the 300 kg small-pickup limit, vehicle capacity, and the admin reports that add up tonnes. Only the display changes.
