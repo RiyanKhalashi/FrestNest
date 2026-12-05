@@ -2,6 +2,7 @@
 import { prisma } from "../lib/db.js";
 import { productInfo, newCode, code, DAY } from "./rules.js";
 import { notify, notifyMany } from "./notify.js";
+import { smsDeliveryCode } from "./dealSms.js";
 import { pingListing, pingMarket, pingTransport, pingUser } from "../lib/realtime.js";
 import type { Prisma, Scope } from "../generated/prisma/client.js";
 
@@ -115,6 +116,7 @@ export async function afterEmergencyDeal(dealId: string, setup: { sameVehicle: b
   const name = productInfo(d.listing).name;
   if (setup.sameVehicle && setup.transporterId) {
     await notify(setup.transporterId, "Deliver to the new buyer", `Emergency sale ${code(d.code)}: take the ${name} from ${d.listing.upazila.name} to ${d.dealer.businessName ?? d.dealer.name}. Enter their delivery code on arrival.`, "/transporter/trips");
+    smsDeliveryCode(dealId);
     await notify(d.dealerId, "On the way to you", `The same vehicle brings the ${name} (${code(d.code)}). Give the driver your delivery code after checking it.`, "/dealer/purchases");
   } else {
     if (setup.transporterId) await notify(setup.transporterId, "Hand over the produce", `Emergency sale ${code(d.code)}: a local transporter will collect the ${name} from your vehicle in ${d.listing.upazila.name}. Give them the pickup code shown in My trips.`, "/transporter/trips");

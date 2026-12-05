@@ -58,7 +58,7 @@ A JWT cannot be "taken back" before it expires. FreshNest handles this in `loadU
 > What is **not** there yet, and what you can say about it:
 > - **No rate limiting.** Nothing stops a script from trying many passwords quickly; bcrypt only slows each try. Future work: a limiter such as `express-rate-limit` on `/api/auth/login`.
 > - **No security headers package** (such as `helmet`).
-> - **No phone number check.** Nobody confirms by SMS that a phone number belongs to the person; the SMS code is planned (chapter {{g39}}).
+> - **No phone number check at registration.** Nobody confirms by SMS that a phone number belongs to the person who registers. The SMS sending is built (chapter {{g7}}), so this is a small next step (chapter {{g39}}).
 > - **No two-step login** for admins.
 > - **The session lasts 7 days.** Logging out deletes the cookie in that browser, but a copied token would still work until it expires (bans still work at once, as explained above).
 
@@ -111,7 +111,7 @@ FreshNest is tested with **three tools**, each from a different angle:
 | Tool | What it tests | How | Size |
 |---|---|---|---|
 | **Vitest** (unit) | the pure rules in `rules.ts` and `units.ts` | calls the functions directly, no server, no database | 20 tests |
-| **Vitest** (API) | the real API with the real database | starts the API inside the test on port 4100 and sends real HTTP requests as the demo users | 61 tests |
+| **Vitest** (API) | the real API with the real database | starts the API inside the test on port 4100 and sends real HTTP requests as the demo users | 67 tests |
 | **Postman / Newman** | the API from outside, like another program would use it | a collection of 42 requests with 119 checks, run from the command line by Newman | 42 requests |
 | **Selenium** | the real website in Google Chrome | a robot opens pages, types, clicks and checks the screen and the database | 8 flows |
 
@@ -164,7 +164,7 @@ The robot fills in the Create listing form like a person (`choose`, `type`, `cli
 
 | Measure | Result |
 |---|---|
-| Vitest | 82 tests (20 unit + 62 API), 355 checks, all pass, about 1 minute |
+| Vitest | 87 tests (20 unit + 67 API), 386 checks, all pass, about 1 minute |
 | Code coverage (lines of backend code run by the tests) | 79.0% of lines, 68.3% of statements, 60.3% of branches, 57.0% of functions; the rules in `src/services`: 97.3% of lines |
 | Postman / Newman | 42 requests, 119 checks, all pass, about 2 seconds |
 | Selenium | 8 flows pass (the report shows 7; the language flow is left out, as chapter {{g30}} explains) |
@@ -260,7 +260,7 @@ Singapore is the closest region to Bangladesh, so requests travel a shorter dist
 | `buildCommand` | install the libraries, then `npm run build` = `prisma generate && tsc` (TypeScript → JavaScript in `dist/`) |
 | `startCommand: npm start` | `prisma migrate deploy && node dist/index.js`: first bring the database up to date with any new migrations, then start the server |
 | `healthCheckPath: /api/health` | Render calls this address; if it answers, the new version goes live |
-| `envVars` | the settings: `DATABASE_URL` (the Neon address) and `WEB_ORIGIN` (the Vercel address, for CORS) and `CLOUDINARY_URL` are typed in by hand in Render (`sync: false`), so they are never in the code; `JWT_SECRET` is made by Render as a long random value (`generateValue: true`) |
+| `envVars` | the settings: `DATABASE_URL` (the Neon address) and `WEB_ORIGIN` (the Vercel address, for CORS) and `CLOUDINARY_URL` are typed in by hand in Render (`sync: false`), so they are never in the code; `JWT_SECRET` is made by Render as a long random value (`generateValue: true`). The SMS settings (`BULKSMS_API_KEY`, `BULKSMS_SENDER_ID`, `SMS_MODE`) are added by hand in Render's Environment page |
 
 ### How the website reaches the API online
 
@@ -320,18 +320,17 @@ GitHub Actions builds the APK on GitHub's computers:
 ## Limits and future work {#g39}
 
 > [!BN]
-> যা এখনো বানানো হয়নি বা যেখানে সীমাবদ্ধতা আছে (যেমন SMS দিয়ে password reset, free server-এর ঘুম)। Board জিজ্ঞেস করলে এগুলো সৎভাবে বলো।
+> যা এখনো বানানো হয়নি বা যেখানে সীমাবদ্ধতা আছে (যেমন registration-এর সময় phone number যাচাই, online payment, free server-এর ঘুম)। Board জিজ্ঞেস করলে এগুলো সৎভাবে বলো।
 
 Every project has limits. Saying them yourself, with a reason and a plan, makes a strong impression. Saying "it is perfect" makes a weak one.
 
 | Limit | Why it is like this now | Future work |
 |---|---|---|
-| **No password reset by SMS** (the report describes it with BulkSMSBD, FR03 and Figure 2.8) | the design is ready, but the code is not built yet; it needs a paid SMS account | add the "Forgot password" page and send a one-time code through BulkSMSBD |
-| No phone number verification | same reason: needs SMS | send a code at registration |
+| No phone number check at registration | SMS was built first for the password reset and the deal codes | send a code at registration with the same `sendSms` |
 | No online payment | payment between farmer, dealer and transporter happens outside the app (agreed scope) | bKash or Nagad payment, or holding the money until the delivery code is entered |
 | Closeness is by upazila and district neighbours, not GPS | the 496 upazilas and their neighbours are enough for matching | real distances with maps and live vehicle tracking |
 | Seasons come from a calendar, not live weather | a fixed calendar is simple and needs no paid service (agreed: calendar first) | a weather API for the pickup day |
-| Notifications only inside the app | push needs extra services | push notifications in the Android app; SMS for important events |
+| Most notifications only inside the app (SMS only for the reset code and the deal codes) | push needs extra services, and each SMS costs money | push notifications in the Android app |
 | The free server sleeps | free hosting | a paid plan that stays awake |
 | The job loop runs inside the one server | enough for one server | a job queue (for example pg-boss) if there are several servers |
 | Bangla comes from a dictionary | quick to add to the whole site | full translation files for every page |
@@ -340,4 +339,4 @@ Every project has limits. Saying them yourself, with a reason and a plan, makes 
 | No load testing | time | test with many users at once |
 
 > [!VIVA]
-> "The main things I would add next are the SMS password reset, online payment that is released by the delivery code, GPS tracking, live weather, and push notifications. The design already leaves room for them: for example, the season advice is in one function, so a weather API can replace the calendar without changing the rest."
+> "The main things I would add next are a phone number check by SMS at registration, online payment that is released by the delivery code, GPS tracking, live weather, and push notifications. The design already leaves room for them: for example, the season advice is in one function, so a weather API can replace the calendar without changing the rest."

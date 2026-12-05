@@ -1,9 +1,19 @@
 // Phase 3 rule tests (transport, codes, cancel requests, reviews) against the running API.
 import { describe, test, expect, beforeAll, afterAll } from "vitest";
 import { prisma } from "../src/lib/db.js";
+import { outbox } from "../src/services/sms.js";
 
 const API = `http://localhost:${process.env.TEST_PORT ?? 4100}/api`;
 const H = 3600_000, D = 24 * H;
+/** The newest SMS to this phone that contains the text (deal SMS are sent in the background, so wait a moment). */
+async function sms(phone: string, has: string) {
+  for (let i = 0; i < 20; i++) {
+    const m = outbox.filter((x) => x.to === phone && x.text.includes(has)).at(-1);
+    if (m) return m.text;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  return "";
+}
 
 async function session(phone: string) {
   let cookie = "";
@@ -120,6 +130,7 @@ describe("Phase 3 rules", () => {
     expect(dd.transport.confirmed.transporter.phone).toBeTruthy();
     const fd = (await karim("/deals")).data.deals.find((x: any) => x.id === potatoDeal);
     expect(fd.pickupCode).toMatch(/^\d{4}$/); expect(fd.deliveryCode).toBe(null);
+    expect(await sms("01712345678", "Your pickup code: " + fd.pickupCode)).toMatch(/^FreshNest: .+ pickup .+ by /); // the farmer also gets it by SMS
     const cl = (await coldline("/transport/trips")).data.trips.find((x: any) => x.id === potatoDeal);
     expect(cl.transport.offers[0].status).toBe("NOT_CHOSEN");
   });
@@ -146,7 +157,9 @@ describe("Phase 3 rules", () => {
     expect(w.status).toBe(400); expect(w.data.error).toMatch(/4 tries left/);
     expect((await mintu(`/transport/trips/${potatoDeal}/pickup`, { code: pickup })).status).toBe(404); // not the driver
     expect((await logistics(`/transport/trips/${potatoDeal}/pickup`, { code: pickup })).status).toBe(200);
-    expect((await prisma.deal.findUniqueOrThrow({ where: { id: potatoDeal } })).status).toBe("IN_TRANSIT");
+    const moving = await prisma.deal.findUniqueOrThrow({ where: { id: potatoDeal } });
+    expect(moving.status).toBe("IN_TRANSIT");
+    expect(await sms("01811000001", "Your delivery code: " + moving.deliveryCode)).toContain("on the way to you"); // the dealer gets the delivery code by SMS
     expect((await karim(`/deals/${potatoDeal}/cancel`, { reason: "Too late to cancel" })).status).toBe(409);
   });
 
@@ -155,6 +168,7 @@ describe("Phase 3 rules", () => {
     expect((await logistics(`/transport/trips/${potatoDeal}/deliver`, { code: del })).status).toBe(200);
     const d = (await hasan("/deals")).data.deals.find((x: any) => x.id === potatoDeal);
     expect(d.status).toBe("COMPLETED");
+    expect(await sms("01712345678", "was delivered to")).toContain("The deal is complete"); // the farmer is told by SMS
     expect(d.reviews.targets.map((t: any) => t.role).sort()).toStrictEqual(["FARMER", "TRANSPORTER"]);
     const tId = d.reviews.targets.find((t: any) => t.role === "TRANSPORTER").id;
     expect((await hasan(`/deals/${potatoDeal}/review`, { toId: tId, stars: 5, comment: "On time, careful loading." })).status).toBe(200);

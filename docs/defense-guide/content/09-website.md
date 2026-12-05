@@ -291,7 +291,7 @@ React is easiest to learn from one real component. Here is the whole login page.
 
 ### JSX: HTML inside JavaScript
 
-@code frontend/src/app/login/page.tsx 30-49 | return (
+@code frontend/src/app/login/page.tsx 30-50 | return (
 
 The part after `return` looks like HTML but is **JSX**:
 
@@ -304,7 +304,7 @@ The part after `return` looks like HTML but is **JSX**:
 | `{DEMO.map(([l, p]) => <button key={p} …>)}` | make one button per demo account; `key` helps React keep track of list items |
 | `className="au-btn"` | the CSS class (`class` is a reserved word in JavaScript, so React says `className`) |
 
-Line 43: the **demo buttons** are shown only when `NODE_ENV` is not `production`. On your laptop they fill in a demo phone and the password `freshnest123`; on the live website they do not exist.
+Line 44: the **demo buttons** are shown only when `NODE_ENV` is not `production`. On your laptop they fill in a demo phone and the password `freshnest123`; on the live website they do not exist.
 
 @shot login The login page. Below the form, the demo buttons (only on the developer's computer) fill in a demo account.
 

@@ -111,21 +111,21 @@ An **index** is like the index at the back of a book: a sorted list that lets th
 
 **Prisma** is the tool between the server and PostgreSQL. You describe the tables once, in `backend/prisma/schema.prisma`, and Prisma makes the SQL tables and a TypeScript **client** to use them. Each `model` becomes a table. Here is the whole `Bid` model:
 
-@code backend/prisma/schema.prisma 263-273 | model Bid {
+@code backend/prisma/schema.prisma 278-288 | model Bid {
 
 Read each line as *name, type, extras*:
 
-- **264** `id String @id @default(cuid())`: the primary key (`@id`), text, filled in automatically with a new cuid.
-- **265** `listingId String`: the foreign key column.
-- **266** `listing Listing @relation(…)`: not a column but the **relation**: "`listingId` points at a `Listing`'s `id`". `onDelete: Cascade` means: when a listing is deleted, delete its bids too.
-- **267–268**: the same for the dealer (a `User`).
-- **269** `Decimal @db.Decimal(10, 2)`: an exact decimal number with 2 digits after the point. Money is never kept as an ordinary floating-point number, because those can be off by tiny fractions (0.1 + 0.2 is 0.30000000000000004 in JavaScript).
-- **270** `@default(now())`: the time the row was made, filled in automatically.
-- **272** `@@index([listingId, pricePerKg])`: the index described above.
+- **279** `id String @id @default(cuid())`: the primary key (`@id`), text, filled in automatically with a new cuid.
+- **280** `listingId String`: the foreign key column.
+- **281** `listing Listing @relation(…)`: not a column but the **relation**: "`listingId` points at a `Listing`'s `id`". `onDelete: Cascade` means: when a listing is deleted, delete its bids too.
+- **282–283**: the same for the dealer (a `User`).
+- **284** `Decimal @db.Decimal(10, 2)`: an exact decimal number with 2 digits after the point. Money is never kept as an ordinary floating-point number, because those can be off by tiny fractions (0.1 + 0.2 is 0.30000000000000004 in JavaScript).
+- **285** `@default(now())`: the time the row was made, filled in automatically.
+- **287** `@@index([listingId, pricePerKg])`: the index described above.
 
 The bigger `Listing` model, shortened. Notice the relation fields at the bottom: a listing **has** many bids, offers and deals:
 
-@code backend/prisma/schema.prisma 204-208,220-226,244-244,252-257 | model Listing {
+@code backend/prisma/schema.prisma 219-223,235-241,259-259,267-272 | model Listing {
 
 A `?` after a type (`String?`, `DateTime?`) means the column may be empty (`null`). `[]` (`String[]`, `Bid[]`) means a list.
 
@@ -139,9 +139,9 @@ A `?` after a type (`String?`, `DateTime?`) means the column may be empty (`null
 
 An **enum** is a column type that allows only a fixed list of words. The life of a listing:
 
-@code backend/prisma/schema.prisma 196-202 | enum ListingStatus {
+@code backend/prisma/schema.prisma 211-217 | enum ListingStatus {
 
-A listing starts `OPEN` (`@default(OPEN)` on line 244 above). It becomes `SOLD` when a sale is made, `NO_SALE` when bidding ends without any bid, `WITHDRAWN` when the farmer takes it back, and `EXPIRED` when its shelf life has passed. The database itself refuses any other word. On the website, the same list appears as a TypeScript union type (Part {{p4}}).
+A listing starts `OPEN` (`@default(OPEN)` on line 259 above). It becomes `SOLD` when a sale is made, `NO_SALE` when bidding ends without any bid, `WITHDRAWN` when the farmer takes it back, and `EXPIRED` when its shelf life has passed. The database itself refuses any other word. On the website, the same list appears as a TypeScript union type (Part {{p4}}).
 
 ### Migrations: changing tables safely
 
@@ -281,11 +281,11 @@ A: The bid is saved inside a transaction that first locks the listing's row. The
 
 ### What is stored
 
-FreshNest's PostgreSQL database has **21 tables**. Each table is described once, as a **model**, in `backend/prisma/schema.prisma`.
+FreshNest's PostgreSQL database has **22 tables**. Each table is described once, as a **model**, in `backend/prisma/schema.prisma`.
 
 | Area | Tables | What they hold |
 |---|---|---|
-| People and places | `User`, `District`, `Upazila` | every account (all four roles in one table, with a `role` column); all 64 districts and 496 upazilas of Bangladesh with Bangla names and neighbours |
+| People and places | `User`, `PasswordReset`, `District`, `Upazila` | every account (all four roles in one table, with a `role` column); one-time "forgot password" codes; all 64 districts and 496 upazilas of Bangladesh with Bangla names and neighbours |
 | Products | `Product` | the product list (68 products) with Bangla name, shelf life in days and storage need |
 | Selling | `Listing`, `Bid`, `Offer` | what farmers sell; dealers' bids on bidding lots; dealers' offers on own-price lots |
 | Deals | `Deal`, `Review`, `CancelRequest` | a confirmed sale between one farmer and one dealer; star ratings; cancellations that need an admin |
@@ -299,7 +299,7 @@ Prisma also creates **4 small hidden link tables** for the many-to-many lists (f
 
 ### How to read schema.prisma
 
-@code backend/prisma/schema.prisma 74-105,124-128 | model User {
+@code backend/prisma/schema.prisma 74-105,125-129 | model User {
 
 Each line inside a model is one **column**: its name, its type, and optional *attributes* that start with `@`.
 
@@ -333,7 +333,7 @@ A table can also point to **itself**: `District.neighbours` lists the nearby dis
 
 ### The Listing table
 
-@code backend/prisma/schema.prisma 204-245 | model Listing {
+@code backend/prisma/schema.prisma 219-260 | model Listing {
 
 Things worth noticing (examiners like these):
 
@@ -345,7 +345,7 @@ Things worth noticing (examiners like these):
 
 ### The Deal table
 
-@code backend/prisma/schema.prisma 323-341 | model Deal {
+@code backend/prisma/schema.prisma 338-356 | model Deal {
 
 A **deal** is created when a sale is agreed: the highest bid wins, a dealer uses Buy Now, or the farmer accepts an offer (`source` says which). The deal keeps its own copy of the quantity and price, so later changes to the listing cannot change an agreed deal. Its `status` moves through the delivery stages (chapter {{g13}}).
 
@@ -407,20 +407,20 @@ Some numbers in the rules are not fixed in the code. They are stored in the `Set
 
 ### Registering an account
 
-@code backend/src/routes/auth.ts 10-21 | // Bangladesh mobile
+@code backend/src/routes/auth.ts 13-24 | // Bangladesh mobile
 
-This is **validation with zod**: a description of what a correct form looks like. Line 11 cleans the phone number first (removes spaces and dashes, turns `+880` into `0`) and then checks it with a regular expression: `^01[3-9]\d{8}$` means "starts with 01, then a digit from 3 to 9, then exactly 8 more digits", which is the shape of every Bangladeshi mobile number. Line 21 adds a rule across fields: dealers and transporters must give a business name; farmers need not.
+This is **validation with zod**: a description of what a correct form looks like. Line 14 cleans the phone number first (removes spaces and dashes, turns `+880` into `0`) and then checks it with a regular expression: `^01[3-9]\d{8}$` means "starts with 01, then a digit from 3 to 9, then exactly 8 more digits", which is the shape of every Bangladeshi mobile number. Line 24 adds a rule across fields: dealers and transporters must give a business name; farmers need not.
 
-@code backend/src/routes/auth.ts 25-43 | authRouter.post("/register"
+@code backend/src/routes/auth.ts 28-46 | authRouter.post("/register"
 
 Step by step:
 
-1. **Line 26–27:** check the form. If it is wrong, answer **400** with the error of each field, so the form can show the message under the right box.
-2. **Line 29:** if the phone is already registered, answer **409 Conflict**.
-3. **Line 30–31:** the upazila must exist. The district is taken from the upazila, so they can never disagree.
-4. **Line 34:** the password is **hashed** with bcrypt (cost 10) and only the hash is saved.
-5. **Line 36:** farmers are `ACTIVE` at once. Dealers and transporters start as `PENDING`: they can sign in and look around, but cannot bid, make offers or carry produce until an admin checks their documents (chapter {{g17}}).
-6. **Line 41–42:** sign the new user in (set the cookie) and answer **201 Created**.
+1. **Line 29–30:** check the form. If it is wrong, answer **400** with the error of each field, so the form can show the message under the right box.
+2. **Line 32:** if the phone is already registered, answer **409 Conflict**.
+3. **Line 33–34:** the upazila must exist. The district is taken from the upazila, so they can never disagree.
+4. **Line 37:** the password is **hashed** with bcrypt (cost 10) and only the hash is saved.
+5. **Line 39:** farmers are `ACTIVE` at once. Dealers and transporters start as `PENDING`: they can sign in and look around, but cannot bid, make offers or carry produce until an admin checks their documents (chapter {{g17}}).
+6. **Line 44–45:** sign the new user in (set the cookie) and answer **201 Created**.
 
 @fig docs/report/diagrams/seq-registration.png Registration as a sequence diagram (from the report).
 
@@ -433,9 +433,9 @@ FreshNest never stores a password. `bcrypt.hash("mypassword1", 10)` turns it int
 
 ### Logging in
 
-@code backend/src/routes/auth.ts 45-53 | authRouter.post("/login"
+@code backend/src/routes/auth.ts 48-56 | authRouter.post("/login"
 
-`bcrypt.compare` hashes the typed password with the salt stored in the hash and compares the results. Notice line 49: **the same message** is used whether the phone does not exist or the password is wrong. A different message would tell an attacker which phone numbers have accounts. A banned user gets **403** with the reason.
+`bcrypt.compare` hashes the typed password with the salt stored in the hash and compares the results. Notice line 52: **the same message** is used whether the phone does not exist or the password is wrong. A different message would tell an attacker which phone numbers have accounts. A banned user gets **403** with the reason.
 
 ### The session: a JWT in an httpOnly cookie
 
@@ -488,9 +488,49 @@ For every request: read the cookie (line 25), check the signature and expiry (li
 | `SUSPENDED` | for 7 or 30 days, with a reason | yes | no; it ends by itself |
 | `BANNED` | permanent; only the Super Admin can lift it | no (403) | no |
 
+### Forgot password: a code by SMS
+
+A farmer who forgets the password cannot walk into an office for help. So FreshNest sends a one-time code by SMS to the phone number of the account. The link **Forgot password?** under the password box opens `/forgot-password`, which has two steps: the phone number, then the code and a new password.
+
+@code backend/src/routes/auth.ts 58-85 | // ------
+
+- **Line 61:** the agreed rules in one place: a code works for **5 minutes**, allows **5 wrong tries**, a new code can be asked for after **60 seconds**, and at most **3 codes an hour** go to one number. The wait and the hourly limit keep the SMS bill small and stop anyone from flooding a phone with codes.
+- **Line 63:** the code is never stored as it is, only a **hash** of it (mixed with the user id and the server secret), just like the password. Someone who reads the database cannot use the codes.
+- **Lines 69–72:** the answer is the same whether or not the number has an account (and banned accounts get no SMS), so the form cannot be used to find out who is registered.
+- **Lines 73–76:** the 60-second wait and the 3-an-hour limit, counted from the codes of the last hour. Too soon gives **429 Too Many Requests** with the seconds to wait, which the page shows as a countdown.
+- **Line 77:** `randomInt` gives a cryptographically random 6-digit number.
+- **Lines 79–83:** the SMS goes out through `sendSms` (next section). If the gateway refuses it, the code is deleted and the user is asked to try again: a code nobody received must not count.
+
+@code backend/src/routes/auth.ts 87-109 | authRouter.post("/reset"
+
+- **Lines 93–95:** only the **newest** code counts, and it must be unused, not expired, and under 5 wrong tries.
+- **Lines 96–99:** a wrong code adds 1 to `attempts` and says how many tries are left. A 6-digit code has a million possibilities; with 5 tries per code and 3 codes an hour, guessing is hopeless.
+- **Line 103:** `usedAt: null` in the `where` makes using the code a single, safe step: if the same code arrives twice at the same moment, only one request can mark it used.
+- **Lines 105–108:** the new password is hashed with bcrypt, the user gets a "Password changed" notification (so a reset they did not make does not go unnoticed), and they are signed in straight away.
+
+The table behind it is `PasswordReset` (one row per code: the user, the code's hash, `expiresAt`, `attempts`, `usedAt`), added by the migration `20261205120000_password_reset`.
+
+### Sending an SMS: sms.ts
+
+Every SMS of FreshNest goes through one function, `sendSms`, in `backend/src/services/sms.ts`. It talks to **BulkSMSBD**, a Bangladeshi SMS gateway: the server sends the API key, the approved sender ID, the number and the text, and BulkSMSBD delivers the SMS.
+
+@code backend/src/services/sms.ts 30-57 | export function smsMode
+
+- **Line 31:** SMS are really sent only when `SMS_MODE=live` **and** the API key and sender ID are set, and never in tests (`VITEST`).
+- **Lines 39–43:** otherwise the SMS is written to the server log and kept in `outbox`. The tests read the codes from `outbox`; on a laptop you read them from the terminal.
+- **Line 39:** `SMS_ALLOW` can limit live SMS to a few numbers, for example your own phone for a first try.
+- **Lines 46–47:** the request to BulkSMSBD. `toIntl` turns `01712345678` into `8801712345678`, the format the gateway expects. A 10-second timeout means a slow gateway cannot hang the server.
+- **Lines 48–55:** BulkSMSBD answers `202` when it accepts the SMS. Any other answer (wrong sender ID, no balance, IP not allowed…) is logged with its meaning, and the function returns `sent: false` instead of throwing.
+
+> [!WHY]
+> **Why is sending off unless `SMS_MODE=live`?** The demo accounts (Karim, Hasan, Rafiq…) have made-up phone numbers that may belong to real people. Sending real SMS from demo deals would disturb strangers and cost money. So a laptop, the tests and the demo only log SMS; the live site sends them once the setting is switched on.
+
+> [!VIVA]
+> "Forgot password works with a 6-digit code by SMS through BulkSMSBD. The code is stored only as a hash, works for 5 minutes, allows 5 wrong tries, and a number gets at most one code a minute and three an hour. The answer never reveals whether a number is registered. All SMS go through one function, `sendSms`, which only really sends when `SMS_MODE` is `live`."
+
 ### The other account routes
 
-@code backend/src/routes/auth.ts 55-66 | /** Short-lived ticket
+@code backend/src/routes/auth.ts 111-122 | /** Short-lived ticket
 
 - `GET /api/auth/me`: "who am I?" Every page calls it when it opens, to get the user and the number of unread notifications.
 - `POST /api/auth/logout`: deletes the cookie.

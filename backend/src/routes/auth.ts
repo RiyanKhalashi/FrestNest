@@ -2,8 +2,11 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import jwt from "jsonwebtoken";
+import { createHash, randomInt, timingSafeEqual } from "node:crypto";
 import { prisma } from "../lib/db.js";
 import { setSession, clearSession, requireAuth, publicUser } from "../lib/auth.js";
+import { sendSms } from "../services/sms.js";
+import { notify } from "../services/notify.js";
 
 export const authRouter = Router();
 
@@ -48,6 +51,59 @@ authRouter.post("/login", async (req, res) => {
   const user = await prisma.user.findUnique({ where: { phone: parsed.data.phone }, include: withPlace });
   if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) return res.status(401).json({ error: "Wrong phone number or password." });
   if (user.status === "BANNED") return res.status(403).json({ error: "This account is banned." + (user.statusReason ? " Reason: " + user.statusReason : "") });
+  setSession(res, user.id);
+  res.json({ user: publicUser(user) });
+});
+
+// ---------------------------------------------------------------- Forgot password: a code by SMS
+// Agreed 2026-12-05: a 6-digit code that works for 5 minutes, at most 5 wrong tries per code,
+// a new code after 60 seconds, at most 3 codes per hour for one number.
+const RESET = { minutes: 5, tries: 5, waitSeconds: 60, perHour: 3 };
+// only a hash of the code is stored, mixed with the user id and the server secret
+const hashCode = (userId: string, c: string) => createHash("sha256").update(`${userId}:${c}:${process.env.JWT_SECRET}`).digest("hex");
+const sameHash = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a, "hex"), Buffer.from(b, "hex"));
+
+authRouter.post("/forgot", async (req, res) => {
+  const parsed = z.object({ phone }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a valid Bangladeshi mobile number.", fields: { phone: ["Enter a valid Bangladeshi mobile number"] } });
+  // the same answer whether or not the number has an account, so this form cannot be used to find accounts
+  const answer = { ok: true, minutes: RESET.minutes, waitSeconds: RESET.waitSeconds };
+  const user = await prisma.user.findUnique({ where: { phone: parsed.data.phone } });
+  if (!user || user.status === "BANNED") return res.json(answer);
+  const lastHour = await prisma.passwordReset.findMany({ where: { userId: user.id, createdAt: { gt: new Date(Date.now() - 3600_000) } }, orderBy: { createdAt: "desc" } });
+  const wait = lastHour[0] ? Math.ceil(RESET.waitSeconds - (Date.now() - lastHour[0].createdAt.getTime()) / 1000) : 0;
+  if (wait > 0) return res.status(429).json({ error: `Please wait ${wait} seconds before asking for a new code.`, waitSeconds: wait });
+  if (lastHour.length >= RESET.perHour) return res.status(429).json({ error: "Too many codes for this number. Please try again in an hour." });
+  const c = String(randomInt(100000, 1000000));
+  const row = await prisma.passwordReset.create({ data: { userId: user.id, codeHash: hashCode(user.id, c), expiresAt: new Date(Date.now() + RESET.minutes * 60_000) } });
+  const sms = await sendSms(user.phone, `FreshNest: your password reset code is ${c}. It works for ${RESET.minutes} minutes. Do not share it with anyone.`);
+  if (!sms.sent && !sms.logged) {
+    await prisma.passwordReset.delete({ where: { id: row.id } });
+    return res.status(502).json({ error: "We could not send the SMS right now. Please try again in a few minutes." });
+  }
+  res.json(answer);
+});
+
+authRouter.post("/reset", async (req, res) => {
+  const parsed = z.object({ phone, code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code"), password: z.string().min(8, "At least 8 characters").max(100) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Please check the form.", fields: z.flattenError(parsed.error).fieldErrors });
+  const d = parsed.data;
+  const user = await prisma.user.findUnique({ where: { phone: d.phone }, include: withPlace });
+  // only the newest code counts: asking for a new code makes the older ones useless
+  const last = user ? await prisma.passwordReset.findFirst({ where: { userId: user.id }, orderBy: { createdAt: "desc" } }) : null;
+  if (!user || !last || last.usedAt || last.expiresAt < new Date()) return res.status(400).json({ error: "This code has expired or was already used. Ask for a new code.", fields: { code: ["Ask for a new code"] } });
+  if (last.attempts >= RESET.tries) return res.status(429).json({ error: "Too many wrong codes. Ask for a new code." });
+  if (!sameHash(last.codeHash, hashCode(user.id, d.code))) {
+    await prisma.passwordReset.update({ where: { id: last.id }, data: { attempts: { increment: 1 } } });
+    const left = RESET.tries - last.attempts - 1;
+    return res.status(400).json({ error: left > 0 ? `Wrong code. ${left} ${left === 1 ? "try" : "tries"} left.` : "Wrong code. Ask for a new code.", fields: { code: ["Wrong code"] } });
+  }
+  if (user.status === "BANNED") return res.status(403).json({ error: "This account is banned." + (user.statusReason ? " Reason: " + user.statusReason : "") });
+  // "usedAt: null" in the condition: if the same code arrives twice at once, only one request can use it
+  const used = await prisma.passwordReset.updateMany({ where: { id: last.id, usedAt: null }, data: { usedAt: new Date() } });
+  if (!used.count) return res.status(400).json({ error: "This code was already used. Ask for a new code." });
+  await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await bcrypt.hash(d.password, 10) } });
+  await notify(user.id, "Password changed", "Your password was reset with a code sent by SMS to your phone. If this was not you, please contact FreshNest.");
   setSession(res, user.id);
   res.json({ user: publicUser(user) });
 });

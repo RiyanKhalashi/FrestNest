@@ -192,14 +192,14 @@ What is inside the cookie? A **JWT** (JSON Web Token, said "jot"): a short text 
 
 The server's login endpoint:
 
-@code backend/src/routes/auth.ts 45-53 | authRouter.post("/login", async (req, res) => {
+@code backend/src/routes/auth.ts 48-56 | authRouter.post("/login", async (req, res) => {
 
-- **46–47**: check the input (a phone number and a non-empty password; Part {{p6}} explains `z`). If it is wrong, answer `400`.
-- **48**: find the user with that phone number in the database (Part {{p7}}).
-- **49**: if there is no such user, or the password does not match the stored hash, answer `401` with one general message. It never says *which* one was wrong, so nobody can find out which phone numbers have accounts.
-- **50**: a banned account gets `403`, with the reason.
-- **51**: create the session cookie (below).
-- **52**: answer with the user's public details (never the hash).
+- **49–50**: check the input (a phone number and a non-empty password; Part {{p6}} explains `z`). If it is wrong, answer `400`.
+- **51**: find the user with that phone number in the database (Part {{p7}}).
+- **52**: if there is no such user, or the password does not match the stored hash, answer `401` with one general message. It never says *which* one was wrong, so nobody can find out which phone numbers have accounts.
+- **53**: a banned account gets `403`, with the reason.
+- **54**: create the session cookie (below).
+- **55**: answer with the user's public details (never the hash).
 
 And `setSession`, which makes the ticket and puts it in the cookie:
 

@@ -371,7 +371,7 @@ On your laptop all three parts run on your own computer. On the internet each pa
 @fig docs/report/diagrams/block-diagram.png The block diagram of FreshNest (from the report). Users use the website or Android app; it talks to the Express server through a REST API and Socket.IO; the server stores data in PostgreSQL through Prisma and files in Cloudinary.
 
 > [!HONEST]
-> The block diagram shows an **SMS gateway (BulkSMSBD)**. That is for the planned "forgot password by SMS" feature. It is designed and written in the report, but **it is not in the code yet**. If asked, say: "SMS password reset is designed and planned; the current version resets passwords from the profile page while signed in."
+> The block diagram shows an **SMS gateway (BulkSMSBD)**. FreshNest uses it for two things: the **forgot password** code, and the **pickup and delivery codes** of a deal (chapters {{g7}} and {{g13}}). Real SMS go out only when the server setting `SMS_MODE` is `live`; on a laptop and in the demo they are written to the server log instead, because the demo accounts have made-up numbers.
 
 ### Two channels: requests and live updates
 
@@ -475,7 +475,7 @@ Why PostgreSQL? It is **relational** (tables are linked by keys, which suits use
 
 Writing raw SQL by hand is slow and error-prone. **Prisma** is an **ORM** (Object–Relational Mapper): you describe the tables once in `schema.prisma`, and Prisma gives you TypeScript functions to read and write them. For example:
 
-@code backend/src/routes/auth.ts 48-48 | prisma.user.findUnique
+@code backend/src/routes/auth.ts 51-51 | prisma.user.findUnique
 
 Prisma turns this into SQL similar to `SELECT * FROM "User" WHERE phone = $1` and gives back a typed `user` object. Because values are sent separately from the SQL text (the `$1`), **SQL injection is not possible** through these queries.
 
@@ -709,6 +709,8 @@ Some values must not be written in the code: the database password, the JWT secr
 | `PORT` | the port the server listens on (4000) |
 | `WEB_ORIGIN` | the website address allowed to call the API (CORS) |
 | `CLOUDINARY_URL` | production only: where photos and documents are stored |
+| `BULKSMS_API_KEY`, `BULKSMS_SENDER_ID` | the BulkSMSBD account that sends the SMS. The API key is secret |
+| `SMS_MODE`, `SMS_ALLOW` | `live` really sends SMS; anything else only logs them. `SMS_ALLOW` can limit live SMS to a few numbers |
 
 Online, these values are typed into the Render and Vercel dashboards instead of a file.
 

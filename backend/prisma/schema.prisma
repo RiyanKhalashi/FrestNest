@@ -105,6 +105,7 @@ model User {
   updatedAt DateTime @updatedAt
 
   notifications Notification[]
+  passwordResets PasswordReset[]
   adminActions  AdminLog[]     @relation("actor")
   listings      Listing[]
   bids          Bid[]
@@ -140,6 +141,20 @@ model Product {
   active       Boolean     @default(true)
   createdAt    DateTime    @default(now())
   listings     Listing[]
+}
+
+/// "Forgot password": a one-time 6-digit code sent by SMS. Only a hash of the code is stored.
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int       @default(0) // wrong codes typed
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, createdAt])
 }
 
 model Notification {

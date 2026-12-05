@@ -98,7 +98,7 @@ If bidding ends with **no bids**, the listing becomes `NO_SALE`. The farmer may 
 
 The listing statuses are:
 
-@code backend/prisma/schema.prisma 196-202 | enum ListingStatus {
+@code backend/prisma/schema.prisma 211-217 | enum ListingStatus {
 
 > [!VIVA]
 > "A farmer creates a listing by POST /api/listings. The server checks the form with zod and then the business rules from rules.ts, such as the minimum bidding time and the safe deadline that leaves 40% shelf life for the dealer. Photos are uploaded with multer. Once a dealer bids or offers, the listing is locked so the farmer cannot change it."
@@ -178,7 +178,7 @@ Dealers see each other only as **"Dealer #1"**, **"Dealer #2"**… (numbered in 
 
 For `OWN` listings, dealers do not bid. They send an **offer**: how much they want, at what price, and how long the farmer has to answer. The routes are in `backend/src/routes/offers.ts`.
 
-@code backend/prisma/schema.prisma 275-283 | enum OfferStatus {
+@code backend/prisma/schema.prisma 290-298 | enum OfferStatus {
 
 ### Sending an offer
 
@@ -286,7 +286,7 @@ When a sale is agreed, a **deal** is created. Now the produce must travel from t
 
 ### The life of a deal
 
-@code backend/prisma/schema.prisma 313-321 | enum DealStatus {
+@code backend/prisma/schema.prisma 328-336 | enum DealStatus {
 
 | Status | What is happening | What moves it on |
 |---|---|---|
@@ -300,9 +300,9 @@ When a sale is agreed, a **deal** is created. Now the produce must travel from t
 
 ### Finding deals to carry
 
-@code backend/src/routes/transport.ts 22-29 | async function myVehicles
+@code backend/src/routes/transport.ts 23-30 | async function myVehicles
 
-@code backend/src/routes/transport.ts 31-59 | transportRouter.get("/deals"
+@code backend/src/routes/transport.ts 32-60 | transportRouter.get("/deals"
 
 A transporter sees only deals that **at least one of their approved vehicles can carry**: the facility fits the need (`facilityFits`) and the capacity is at least the deal's quantity. Small loads (under 300 kg) are shown only to transporters from the pickup upazila or its neighbours. The answer also says how many deals were hidden and why (`hidden.facility`, `hidden.local`), so the page can explain why some deals are not shown. Phone numbers are **not** shown on this board (see 13.7).
 
@@ -310,17 +310,17 @@ A transporter sees only deals that **at least one of their approved vehicles can
 
 ### Sending a transport offer
 
-@code backend/src/routes/transport.ts 69-89 | async function checkOffer
+@code backend/src/routes/transport.ts 70-90 | async function checkOffer
 
 | Check | Line |
 |---|---|
-| The deal is still waiting for transport, and the window is open | 71–72 |
-| The vehicle is mine, approved by an admin, and switched on | 74–76 |
-| The vehicle's facility fits, and it can carry the whole quantity | 77–79 |
-| Small pickups only from nearby transporters | 80 |
-| Pickup is not in the past; delivery is after pickup | 81–82 |
-| Delivery is before the produce would spoil (harvest + shelf life) | 83–84 |
-| The vehicle is not already booked at an overlapping time | 86–87 |
+| The deal is still waiting for transport, and the window is open | 72–73 |
+| The vehicle is mine, approved by an admin, and switched on | 75–77 |
+| The vehicle's facility fits, and it can carry the whole quantity | 78–80 |
+| Small pickups only from nearby transporters | 81 |
+| Pickup is not in the past; delivery is after pickup | 82–83 |
+| Delivery is before the produce would spoil (harvest + shelf life) | 84–85 |
+| The vehicle is not already booked at an overlapping time | 87–88 |
 
 `POST /api/transport/deals/:id/offers` runs these checks, saves the `TransportOffer`, and notifies the dealer and the farmer. One transporter can have one waiting offer per deal.
 
@@ -328,17 +328,18 @@ A transporter sees only deals that **at least one of their approved vehicles can
 
 @shot dealer-transport-offers The dealer's **My Purchases** page: a potato deal waiting for transport with two offers. Each shows the company, vehicle, facility, a season tag ("Cost-saving" for a normal vehicle in winter), the rating, the times and the price, with **Counter** and **Choose**.
 
-@code backend/src/services/dealOps.ts 15-51 | export async function bookTransport
+@code backend/src/services/dealOps.ts 16-53 | export async function bookTransport
 
 `bookTransport` is the heart of transport. It runs when the dealer presses **Choose**, and also when a transporter accepts the dealer's counter-offer. Inside one transaction with the **deal row locked**:
 
-1. **Line 20–24:** the deal and offer must belong to the right people; the deal must still be waiting; the offer must still be pending (and the counter-offer still open, if that is how it was accepted).
-2. **Line 25–26:** check again that the vehicle is not busy at that time (someone might have booked it a second ago).
-3. **Line 27–29:** the chosen offer becomes `ACCEPTED` (at the counter price, if it was a counter; the original price is kept in `originalPrice`).
-4. **Line 30–31:** the other offers on this deal become `NOT_CHOSEN`.
-5. **Line 33–34:** the **same vehicle's** other offers at overlapping times, on other deals, are `WITHDRAWN`, because one truck cannot be in two places at once.
-6. **Line 36–38:** make two different random 4-digit codes, and the deal becomes `TRANSPORT_CONFIRMED`.
-7. **Line 42–49:** after the transaction: notify the farmer (pickup time), the transporters not chosen, and refresh everyone's pages.
+1. **Line 21–25:** the deal and offer must belong to the right people; the deal must still be waiting; the offer must still be pending (and the counter-offer still open, if that is how it was accepted).
+2. **Line 26–27:** check again that the vehicle is not busy at that time (someone might have booked it a second ago).
+3. **Line 28–30:** the chosen offer becomes `ACCEPTED` (at the counter price, if it was a counter; the original price is kept in `originalPrice`).
+4. **Line 31–32:** the other offers on this deal become `NOT_CHOSEN`.
+5. **Line 34–35:** the **same vehicle's** other offers at overlapping times, on other deals, are `WITHDRAWN`, because one truck cannot be in two places at once.
+6. **Line 37–39:** make two different random 4-digit codes, and the deal becomes `TRANSPORT_CONFIRMED`.
+7. **Line 43–50:** after the transaction: notify the farmer (pickup time), the transporters not chosen, and refresh everyone's pages.
+8. **Line 51:** send the pickup code by SMS too (see "The codes also go by SMS" below).
 
 ### Counter-offer to a transporter
 
@@ -356,12 +357,12 @@ The dealer can choose the offer window: **3, 6, 12 or 24 hours**, until the firs
 
 ### Pickup and delivery codes
 
-@code backend/src/routes/transport.ts 175-202 | const codeBody
+@code backend/src/routes/transport.ts 176-204 | const codeBody
 
 This is how FreshNest proves the hand-overs without GPS or paper:
 
-1. When the transport is booked, the **farmer** gets a 4-digit **pickup code** and the **dealer** a 4-digit **delivery code**, each in their own app only.
-2. At the farm, after loading, the farmer tells the driver the pickup code. The driver types it in. A correct code moves the deal to `IN_TRANSIT` (line 196). This proves the farmer handed over the produce.
+1. When the transport is booked, the **farmer** gets a 4-digit **pickup code** and the **dealer** a 4-digit **delivery code**, each in their own app only (and by SMS, see the next section).
+2. At the farm, after loading, the farmer tells the driver the pickup code. The driver types it in. A correct code moves the deal to `IN_TRANSIT` (line 197), and line 201 sends the dealer the delivery code by SMS. This proves the farmer handed over the produce.
 3. At the dealer's place, after checking the produce, the dealer tells the driver the delivery code. The driver types it in (`/deliver`, same pattern). A correct code moves the deal to `COMPLETED`. This proves the dealer received it.
 4. **Only 5 tries** (`MAX_TRIES`): each wrong code adds 1 to `codeAttempts`; after 5 the server answers **429 Too Many Requests**, and only an admin can reset it. With 9,000 possible codes, guessing is hopeless.
 
@@ -385,6 +386,25 @@ The driver never sees the codes; they must get them from the people. That is the
 
 @fig docs/report/diagrams/seq-transport.png The transport journey: offers, choice, pickup code, delivery code (from the report).
 
+### The codes also go by SMS
+
+Many farmers have a basic phone, or no internet in the field. So each code is also sent by SMS, through the same `sendSms` as the password reset (chapter {{g7}}). Each SMS goes to the person who needs a code, or who is not there when something happens:
+
+@code backend/src/services/dealSms.ts 26-48 | /** Transport booked
+
+| When | SMS to | Why this person |
+|---|---|---|
+| transport is booked (`bookTransport`) | whoever loads the produce: the **farmer**, or the first driver in an emergency hand-over | they must give the **pickup code** to the driver |
+| the driver enters the pickup code | the **dealer** | they will need the **delivery code** when the produce arrives |
+| the driver enters the delivery code | the **farmer** | they are not at the dealer's place, so the SMS tells them the deal is complete |
+
+- An example SMS: *"FreshNest: Potato FN-1042 pickup 6 Dec, 9:00 am by Bogura Logistics. Your pickup code: 4826. Give it to the driver only after loading."* It is short plain English, so it fits in one SMS.
+- **`background` (line 16 of the same file):** the SMS is sent in the background. If BulkSMSBD is slow or refuses, the error is only logged: the pickup or the delivery itself has already succeeded and must not fail because of an SMS.
+- The codes stay in the apps as before; the SMS is an extra way to receive them, not the only one.
+
+> [!WHY]
+> **Why not send every message by SMS?** Each SMS costs money, and too many messages are ignored. Three SMS per deal carry exactly what someone needs at that moment; everything else stays in the bell.
+
 ### Cancelling: the rules
 
 @code backend/src/routes/deals.ts 95-119 | dealsRouter.post("/:id/cancel"
@@ -397,7 +417,7 @@ The same rules apply to farmers and dealers, and a written **reason** is always 
 | `TRANSPORT_CONFIRMED` (vehicle booked) | only a **request**: an admin must approve it, because a transporter has already planned the trip |
 | `IN_TRANSIT` (picked up) | **not possible**; problems on the road go through the delivery-failure process |
 
-@code backend/src/services/dealOps.ts 58-68 | export async function cancelDeal
+@code backend/src/services/dealOps.ts 60-70 | export async function cancelDeal
 
 When a deal is cancelled, the produce goes back on sale: for an own-price listing the quantity is added back; a bidding lot becomes `NO_SALE` so the farmer can relist it. Transport offers are closed, and the codes are deleted.
 
@@ -428,12 +448,12 @@ What if the truck breaks down halfway, and the produce is spoiling? FreshNest ha
 
 @shot transporter-failure-form The driver's **Report a delivery failure** form: where the vehicle is (district and upazila, plus an exact place), the reason, the condition of the produce, how many kg are still usable, whether the vehicle can still move slowly, and a **required photo** as proof.
 
-@code backend/src/routes/transport.ts 245-273 | /** Driver: the vehicle is stuck
+@code backend/src/routes/transport.ts 248-276 | /** Driver: the vehicle is stuck
 
-- Only the **booked driver** can report, and only while the deal is `IN_TRANSIT` (line 263).
-- The usable quantity cannot be more than the deal's quantity, and a photo is required (lines 264–265).
-- The report is saved as a `DeliveryFailure`, the photo is stored **privately**, and the deal becomes `FAILURE_REQUESTED` (lines 266–267).
-- Every admin with the `DEALS` permission is notified, with the hours of shelf life left (lines 268–270).
+- Only the **booked driver** can report, and only while the deal is `IN_TRANSIT` (line 266).
+- The usable quantity cannot be more than the deal's quantity, and a photo is required (lines 267–268).
+- The report is saved as a `DeliveryFailure`, the photo is stored **privately**, and the deal becomes `FAILURE_REQUESTED` (lines 269–270).
+- Every admin with the `DEALS` permission is notified, with the hours of shelf life left (lines 271–273).
 
 ### Step 2: an admin decides
 
@@ -454,7 +474,7 @@ If the admin **rejects** the report (with a reason), the deal goes back to `IN_T
 
 ### Step 3: the emergency sale
 
-@code backend/src/services/emergency.ts 11-18 | /** Suggested duration
+@code backend/src/services/emergency.ts 12-19 | /** Suggested duration
 
 | Shelf life left | Suggested bidding time | Suggested price drop |
 |---|---|---|
@@ -465,13 +485,13 @@ If the admin **rejects** the report (with a reason), the deal goes back to `IN_T
 
 A **Buy Now** price at 92% of the original price is also suggested. The farmer can change all of these. On every deal the farmer can also choose in advance "**start automatically**": then, if they do not respond within 30 minutes after the approval, the job loop starts the sale with the suggested values (`emergencyAuto`).
 
-@code backend/src/services/emergency.ts 51-75 | /** Start the emergency sale
+@code backend/src/services/emergency.ts 52-76 | /** Start the emergency sale
 
 The emergency sale is a **new bidding listing** whose pickup place is the **stuck vehicle's upazila**, with the usable quantity and the lower starting price. `isEmergency` and `failureId` link it to the failure.
 
 ### Widening: who is told first
 
-@code backend/src/services/emergency.ts 33-39 | /** Visibility for each tier
+@code backend/src/services/emergency.ts 34-40 | /** Visibility for each tier
 
 The sale starts with the dealers who are **closest to the vehicle** and widens if nobody bids:
 
@@ -481,18 +501,18 @@ The sale starts with the dealers who are **closest to the vehicle** and widens i
 | 2 | all dealers in that district |
 | 3 | that district and its neighbouring districts |
 
-@code backend/src/services/emergency.ts 77-88 | /** Widen to the next tier
+@code backend/src/services/emergency.ts 78-89 | /** Widen to the next tier
 
 `widen` moves to the next tier: automatically after **1 hour without bids** (job loop), or earlier when the farmer asks for it (`POST /api/emergency/listing/:id/widen`). Each time, the newly reached dealers get an "Emergency sale near you" notification.
 
 ### Step 4: who delivers to the new dealer
 
-@code backend/src/services/emergency.ts 95-109 | export async function setupEmergencyDelivery
+@code backend/src/services/emergency.ts 96-110 | export async function setupEmergencyDelivery
 
 When the emergency sale is won, a new deal is created (`source: "EMERGENCY"`), and the delivery depends on the driver's answer "can the vehicle still move?":
 
-- **Yes:** the **same vehicle** drives to the new dealer. The deal starts directly as `IN_TRANSIT` with a new delivery code for the new dealer (lines 102–105).
-- **No:** a new transport stage opens at the stuck place. Local transporters send offers as usual, and the **original driver hands over** the produce using the pickup code, which they can see in their trips (lines 107–108).
+- **Yes:** the **same vehicle** drives to the new dealer. The deal starts directly as `IN_TRANSIT` with a new delivery code for the new dealer (lines 103–106).
+- **No:** a new transport stage opens at the stuck place. Local transporters send offers as usual, and the **original driver hands over** the produce using the pickup code, which they can see in their trips (lines 108–109).
 
 > [!VIVA]
 > "If a vehicle gets stuck, the driver reports where, why, the usable quantity and a photo. An admin approves it; the most urgent report is on top and a case lock prevents two admins deciding at once. Then the farmer starts an emergency bidding sale with a suggested shorter time and lower price, shown first to dealers in the stuck upazila and widened every hour without bids. The same vehicle delivers if it can still move; otherwise a local transporter collects it."

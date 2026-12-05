@@ -4,6 +4,7 @@ import { notify, notifyMany } from "./notify.js";
 import { pingListing, pingMarket, pingTransport, pingUser } from "../lib/realtime.js";
 import { code, newCode, productInfo, vehicleBusy } from "./rules.js";
 import { dealInclude, vehicleLabel } from "./views.js";
+import { smsPickupCode } from "./dealSms.js";
 
 /**
  * Book one transport offer for a deal: the offer is accepted, the other offers close, the same vehicle's
@@ -47,6 +48,7 @@ export async function bookTransport(dealId: string, offerId: string, by: { deale
   if (r.clashes.length) await notify(r.o.transporterId, "Offers withdrawn", `${r.clashes.length} other offer(s) with ${r.o.vehicle.regNo} at overlapping times were withdrawn, because the vehicle is now booked.`, "/transporter/trips");
   for (const id of new Set([full.farmerId, full.dealerId, r.o.transporterId, ...r.others.map((x) => x.transporterId)])) pingUser(id, "deal");
   pingTransport();
+  smsPickupCode(dealId, when); // the pickup code also goes by SMS
   return { ...r, full, name, when, label: `${vehicleLabel(r.o.vehicle)} (${r.o.vehicle.regNo})` };
 }
 

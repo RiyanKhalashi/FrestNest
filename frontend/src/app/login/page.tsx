@@ -36,7 +36,8 @@ export default function LoginPage() {
         <div className="au-f"><label htmlFor="pw">Password</label>
           <div className="au-pw"><input id="pw" type={show ? "text" : "password"} autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             <button type="button" aria-label={show ? "Hide password" : "Show password"} onClick={() => setShow(!show)}><Icon name="eye" /></button></div></div>
-        {error && <div className="note bad" style={{ marginBottom: 14 }}>{error}</div>}
+        <p className="au-forgot"><Link href="/forgot-password">Forgot password?</Link></p>
+        {error &&<div className="note bad" style={{ marginBottom: 14 }}>{error}</div>}
         <button className="au-btn" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
         <p className="au-alt">New to FreshNest? <Link href="/register">Create an account</Link></p>
       </form>

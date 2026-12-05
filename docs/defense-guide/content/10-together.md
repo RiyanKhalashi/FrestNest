@@ -135,7 +135,7 @@ All demo passwords are `freshnest123`.
 > [!KEY]
 > Tell this story with **four words**: **list → bid → carry → confirm**. Then fill in the details: the row lock for bids, the 5-second job loop that picks the winner, `bookTransport` that books the vehicle and makes the codes, and the two codes that prove both hand-overs.
 
-@fig docs/report/diagrams/use-case.png The use case diagram from the report: what each of the four roles can do. ("Reset password by SMS" is designed but not built yet: see chapter {{g39}}.)
+@fig docs/report/diagrams/use-case.png The use case diagram from the report: what each of the four roles can do. ("Reset password by SMS" is explained in chapter {{g7}}.)
 
 @fig docs/report/diagrams/activity-farmer.png The farmer's activity diagram from the report: the same story from the farmer's side.
 

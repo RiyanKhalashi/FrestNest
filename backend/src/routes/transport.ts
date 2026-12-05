@@ -11,6 +11,7 @@ import type { User, Vehicle } from "../generated/prisma/client.js";
 import fs from "node:fs";
 import { failurePhoto, keep } from "../lib/uploads.js";
 import { bookTransport } from "../services/dealOps.js";
+import { smsDeliveryCode, smsDelivered } from "../services/dealSms.js";
 
 export const transportRouter = Router();
 transportRouter.use(requireAuth, requireRole("TRANSPORTER"));
@@ -197,6 +198,7 @@ transportRouter.post("/trips/:id/pickup", async (req, res) => {
   const name = productInfo(d.listing).name;
   await notify(d.dealerId, "Picked up", `${name} ${code(d.code)} was picked up and is on the way. Give the driver your delivery code when it arrives.`, "/dealer/purchases");
   await notify(d.farmerId, "Picked up", `${name} ${code(d.code)} was handed over to the driver.`, "/farmer/sales?l=" + d.listingId);
+  smsDeliveryCode(d.id); // the dealer gets the delivery code by SMS
   pingDeal(d);
   res.json({ ok: true });
 });
@@ -217,6 +219,7 @@ transportRouter.post("/trips/:id/deliver", async (req, res) => {
   const name = productInfo(d.listing).name;
   await notify(d.dealerId, "Delivered", `${name} ${code(d.code)} is delivered. Please rate the farmer and the transporter.`, "/dealer/purchases");
   await notify(d.farmerId, "Deal completed", `${name} ${code(d.code)} reached ${d.dealer.businessName ?? d.dealer.name}. Please rate the dealer and the transporter.`, "/farmer/sales?l=" + d.listingId);
+  smsDelivered(d.id); // and the farmer, who is not there, by SMS
   pingDeal(d);
   res.json({ ok: true });
 });

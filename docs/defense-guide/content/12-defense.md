@@ -33,7 +33,7 @@ A: The rules come from the produce's shelf life: who can see a listing, how long
 
 Q: How big is the project?
 
-A: About 3,100 lines of TypeScript in the server, 6,500 lines in the website and 1,100 lines of CSS; 21 database tables, 13 migrations, about 100 API endpoints and 26 pages, plus an Android app. [{{g20}}, {{g21}}]
+A: About 3,100 lines of TypeScript in the server, 6,500 lines in the website and 1,100 lines of CSS; 22 database tables, 14 migrations, about 100 API endpoints and 26 pages, plus an Android app. [{{g20}}, {{g21}}]
 
 Q: Does it work on a phone?
 
@@ -343,7 +343,11 @@ A: With Capacitor: a small Android app that shows the live website. GitHub Actio
 
 Q: Can users reset a forgotten password?
 
-A: Be honest here: the report describes a reset code by SMS through BulkSMSBD (FR03, Figure 2.8), and the design is ready, but it is **not built yet**. It is the first item of my future work. [{{g39}}]
+A: Yes. **Forgot password?** on the login page sends a 6-digit code by SMS through BulkSMSBD. The code is stored only as a hash, works for 5 minutes and allows 5 wrong tries; a number gets at most one code a minute and three an hour, and the answer never shows whether a number is registered. A correct code sets the new password and signs the user in. [{{g7}}]
+
+Q: What if a farmer has no smartphone or no internet in the field?
+
+A: The pickup code also goes to the farmer by SMS when transport is booked, the dealer gets the delivery code by SMS when the produce is picked up, and the farmer gets an SMS when it is delivered. A basic phone is enough to hand over the produce. [{{g13}}]
 
 Q: Is there online payment?
 
@@ -363,7 +367,7 @@ A: The design is ready for it: indexes, transactions and row locks keep the data
 
 Q: If you had three more months, what would you add?
 
-A: SMS password reset and phone verification, online payment released by the delivery code, push notifications in the app, GPS tracking with maps, and a live weather service for the season advice. [{{g39}}]
+A: A phone number check by SMS at registration, online payment released by the delivery code, push notifications in the app, GPS tracking with maps, and a live weather service for the season advice. [{{g39}}]
 
 ## Glossary {#g41}
 
@@ -501,7 +505,8 @@ A: SMS password reset and phone verification, online payment released by the del
 
 | Feature | Website page | Server code | Main API addresses |
 |---|---|---|---|
-| Register, log in | `/register`, `/login` | `routes/auth.ts`, `lib/auth.ts` | `POST /api/auth/register`, `/login`, `/logout`, `GET /api/auth/me` |
+| Register, log in, forgot password | `/register`, `/login`, `/forgot-password` | `routes/auth.ts`, `lib/auth.ts` | `POST /api/auth/register`, `/login`, `/logout`, `/forgot`, `/reset`, `GET /api/auth/me` |
+| SMS (reset code, pickup and delivery codes) | (no page: SMS to the phone) | `services/sms.ts`, `services/dealSms.ts` | sent by `/api/auth/forgot` and by booking, pickup and delivery |
 | Lists for forms (districts, products) | all forms | `routes/meta.ts` | `GET /api/meta/...` |
 | Create and manage listings | `/farmer/create`, `/farmer/sales` | `routes/listings.ts`, `services/rules.ts` | `POST /api/listings/preview`, `POST /api/listings` |
 | Market, bidding, Buy Now | `/dealer/market` | `routes/market.ts`, `services/views.ts` | `GET /api/market`, `POST /api/market/:id/bid`, `/buy-now` |
