@@ -45,3 +45,5 @@ Short plain-English texts (one SMS each, about 3 SMS per deal). Not sent: SMS fo
 **Book:** `docs/defense-guide` updated (new sections "Forgot password: a code by SMS", "Sending an SMS: sms.ts", "The codes also go by SMS"; limits, security, Q&A and quick reference no longer say SMS is unbuilt).
 
 **Report:** not updated yet; the places to fill are listed above ("Report places to fill after building").
+
+**Render (2026-12-05):** `BULKSMS_API_KEY`, `BULKSMS_SENDER_ID` and `SMS_MODE=log` added to the Render API service (env-var API, one key at a time). Then (same day) set `SMS_MODE=live` + `SMS_ALLOW=<the user's own number>` and redeployed: real SMS go only to the user's phone; every other number is only logged. Widen `SMS_ALLOW` (or empty it) only when the user says so. BulkSMSBD IP whitelisting must be off (Render has no fixed IP).
