@@ -18,3 +18,5 @@ On 2026-11-26 the user said they will soon implement password reset through Bulk
   - **Chapter 5:** a "Forgot password" step in 5.2.1 (after step 5); a screenshot after Figure 5.3, captioned "Figure 5.4: Password reset page" with a one-sentence description, then renumber Figures 5.4–5.27 to 5.5–5.28. Take it by adding a "password-reset" entry to `docs/report/screenshots.mjs` and running `npm run screenshots password-reset`.
 
 See [[fyp-report-writing]] and [[fyp-build-progress]].
+
+**Status 2026-12-05:** `BULKSMS_API_KEY` and `BULKSMS_SENDER_ID` are both set in `backend/.env` (git-ignored). The feature itself is not built yet, and the live server (Render) does not have these settings yet.
