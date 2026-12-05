@@ -47,3 +47,5 @@ Short plain-English texts (one SMS each, about 3 SMS per deal). Not sent: SMS fo
 **Report:** not updated yet; the places to fill are listed above ("Report places to fill after building").
 
 **Render (2026-12-05):** `BULKSMS_API_KEY`, `BULKSMS_SENDER_ID` and `SMS_MODE=log` added to the Render API service (env-var API, one key at a time). Then (same day) set `SMS_MODE=live` + `SMS_ALLOW=<the user's own number>` and redeployed: real SMS go only to the user's phone; every other number is only logged. Widen `SMS_ALLOW` (or empty it) only when the user says so. BulkSMSBD IP whitelisting must be off (Render has no fixed IP).
+
+**First live SMS (2026-12-05):** the first try failed with `1032 IP not whitelisted`; after the user turned IP whitelisting off in BulkSMSBD, the reset code was accepted (202). The API format used in `sms.ts` is confirmed; the user received the code, shown from sender 8809617645677.
