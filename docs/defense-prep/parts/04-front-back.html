@@ -1,0 +1,81 @@
+<h1><span>4</span>Frontend Architecture (Next.js + React)</h1>
+<h2>Folder গঠন</h2>
+<table>
+  <tr><th style="width:30%">Folder</th><th>কী আছে</th></tr>
+  <tr><td><code>src/app/</code></td><td>Route = folder। <code>page.tsx</code> (landing), <code>login</code>, <code>register</code>, <code>forgot-password</code>, আর চার role-এর folder: <code>farmer/</code> (create, sales, profile), <code>dealer/</code> (market, purchases, profile), <code>transporter/</code> (deals, trips, vehicles, profile), <code>admin/</code> (verification, users, cases, failures, products, team, announcements, analytics, business)। মোট 27টা page।</td></tr>
+  <tr><td><code>src/app/&lt;role&gt;/layout.tsx</code></td><td>প্রতিটা role-এর page-কে <code>&lt;Shell role="DEALER"&gt;</code>-এ মোড়ায়।</td></tr>
+  <tr><td><code>src/components/</code></td><td><code>layout/</code> (Shell, Session, Translator), <code>common/</code> (UI: Toast, Modal, FieldErr), <code>marketplace/</code> (ListingForm…), <code>transport/</code>, <code>admin/</code>, <code>account/</code>, <code>landing/</code></td></tr>
+  <tr><td><code>src/lib/</code></td><td><code>api.ts</code> (fetch wrapper), <code>live.ts</code> (socket hooks), <code>i18n</code>, <code>units</code>, <code>format</code> (useNow), <code>nav</code>, <code>types</code>, <code>adminMode</code></td></tr>
+</table>
+
+<h2>মূল ধারণা, FreshNest দিয়ে</h2>
+<table>
+  <tr><th style="width:18%">ধারণা</th><th style="width:40%">মানে</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>Component</b></td><td>একটা function যা UI (JSX) ফেরত দেয়; বারবার ব্যবহারযোগ্য।</td><td><code>BidBox</code>, <code>Modal</code>, <code>FieldErr</code>, <code>DistrictPicker</code>, <code>Shell</code></td></tr>
+  <tr><td><b>Props</b></td><td>Parent থেকে child-এ আসা data (read-only)।</td><td><code>BidBox({ l, onDone, blocked })</code>: listing, কাজ শেষে কী হবে, কেন আটকানো</td></tr>
+  <tr><td><b>State</b></td><td>Component-এর নিজের বদলানো data; বদলালে আবার render।</td><td><code>const [price, setPrice] = useState(...)</code>, <code>busy</code>, <code>buy</code></td></tr>
+  <tr><td><b>useState</b></td><td>State রাখার hook।</td><td>Form field, loading flag, modal খোলা/বন্ধ</td></tr>
+  <tr><td><b>useEffect</b></td><td>Render-এর পরে side effect (API call, timer, subscription)।</td><td>Session: page খুললে <code>/auth/me</code> ডাকে। BidBox: সর্বনিম্ন bid বদলালে price reset। <code>useNow</code>: প্রতি সেকেন্ডে countdown।</td></tr>
+  <tr><td><b>Context</b></td><td>Props না পাঠিয়ে অনেক component-কে একই data দেওয়া।</td><td><code>SessionProvider</code> (user, unread, refresh, setUser) আর <code>ToastProvider</code>; দুটোই <code>Shell</code>-এর ভেতরে বসানো।</td></tr>
+  <tr><td><b>Custom hook</b></td><td>নিজের বানানো, <code>use</code> দিয়ে শুরু, logic বারবার ব্যবহারের জন্য।</td><td><code>useSession</code>, <code>useToast</code>, <code>useNow</code>, <code>useListingLive</code>, <code>useLiveEvent</code>, <code>useAdminMode</code></td></tr>
+  <tr><td><b>Routing</b></td><td>URL অনুযায়ী page।</td><td>File-based: <code>app/transporter/trips/page.tsx</code> = <code>/transporter/trips</code>। Navigation: <code>useRouter().replace()</code>, <code>&lt;Link&gt;</code></td></tr>
+  <tr><td><b>Protected route</b></td><td>Login/role ছাড়া page দেখতে না দেওয়া।</td><td><code>Shell.tsx</code>-এর <code>Frame</code>: user নেই → <code>/login?next=…</code>; ভুল role → নিজের home। <b>আসল পাহারা backend-এ।</b></td></tr>
+  <tr><td><b>Form</b></td><td>Input → state → submit।</td><td>Controlled input (<code>value</code> + <code>onChange</code>)। Server-এর Zod error <code>fields</code> আসে, <code>FieldErr</code> field-এর নিচে দেখায়। Listing form টাইপ করার সাথে সাথে <code>/listings/preview</code> ডেকে shelf life, scope আর deadline দেখায়।</td></tr>
+  <tr><td><b>API integration</b></td><td>Server-এর সাথে কথা।</td><td><code>lib/api.ts</code>: <code>api&lt;T&gt;(path, {method, body})</code>; error হলে <code>ApiError(message, status, fields)</code>; 4 সেকেন্ডে উত্তর না এলে “server জাগছে” notice।</td></tr>
+  <tr><td><b>Toast</b></td><td>ছোট popup message।</td><td><code>const toast = useToast(); toast("Bid placed…")</code></td></tr>
+  <tr><td><b>"use client"</b></td><td>এই component browser-এ চলবে (state/effect/browser API লাগে)।</td><td>52টা file। Dashboard সব client component।</td></tr>
+</table>
+<div class="note"><b>জিজ্ঞেস করলে সৎ উত্তর:</b> “Next.js-এর server-side rendering আমরা কম ব্যবহার করেছি। Login-এর পরের dashboard-গুলো client-side, কারণ সব data user-ভিত্তিক আর live বদলায়। Next.js থেকে নিয়েছি routing, build, font আর <code>/api</code> proxy।”</div>
+
+<h1><span>5</span>Backend Architecture (Node.js + Express)</h1>
+<h2>Middleware-এর ক্রম (<code>backend/src/index.ts</code>)</h2>
+<ol class="steps">
+  <li><code>cors({ origin: WEB_ORIGINS, credentials: true })</code>: শুধু তালিকার website cookie সহ ডাকতে পারে।</li>
+  <li><code>express.json({ limit: "1mb" })</code>: JSON body পড়ে <code>req.body</code>-তে রাখে।</li>
+  <li><code>cookieParser()</code>: cookie পড়ে <code>req.cookies</code>-এ।</li>
+  <li>Static: <code>/uploads/listings</code>, <code>/uploads/avatars</code> (public ছবি)।</li>
+  <li><code>loadUser</code>: cookie-র JWT যাচাই, DB থেকে user, মেয়াদ শেষ suspension তুলে দেয়, <code>lastSeenAt</code> update। <b>কাউকে আটকায় না</b>, শুধু চেনে।</li>
+  <li>Router: <code>/api/auth</code>, <code>/meta</code>, <code>/profile</code>, <code>/listings</code>, <code>/market</code>, <code>/offers</code>, <code>/deals</code>, <code>/notifications</code>, <code>/vehicles</code>, <code>/transport</code>, <code>/emergency</code>, <code>/admin</code>, <code>/reports</code>; আর private file <code>/api/files/docs|ids|failures/:name</code>।</li>
+  <li>404 handler → শেষে <b>error handler</b> (file 5 MB-এর বেশি → 400, ভাঙা JSON → 400, বাকি সব → 500)।</li>
+</ol>
+<p>Server চালু হলে: <code>createServer(app)</code> → <code>startRealtime(server)</code> (Socket.IO) → <code>startJobs()</code> (sweeper) → port <code>PORT</code> (default 4000)। Render-এ start command: <code>prisma migrate deploy &amp;&amp; node dist/index.js</code>।</p>
+
+<h2>Layer: Route → Service → Prisma</h2>
+<table>
+  <tr><th style="width:18%">Layer</th><th>কাজ</th><th style="width:35%">উদাহরণ</th></tr>
+  <tr><td>Route (controller-এর কাজ)</td><td>HTTP পড়া, guard, Zod, service ডাকা, status + JSON ফেরত</td><td><code>routes/transport.ts</code> → <code>POST /trips/:id/pickup</code></td></tr>
+  <tr><td>Service</td><td>Business rule, কয়েক জায়গায় লাগে এমন logic</td><td><code>rules.ts</code> (deadline, scope), <code>dealOps.ts</code> (bookTransport, cancelDeal), <code>emergency.ts</code>, <code>notify.ts</code></td></tr>
+  <tr><td>Data</td><td>Prisma client, transaction, lock</td><td><code>lib/db.ts</code>, <code>prisma/schema.prisma</code></td></tr>
+</table>
+
+<h2>HTTP method আর status code</h2>
+<div class="grid2">
+<table>
+  <tr><th>Method</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>GET</b></td><td>পড়া: <code>/market</code>, <code>/deals</code>, <code>/auth/me</code></td></tr>
+  <tr><td><b>POST</b></td><td>নতুন/কাজ: register, bid, buy-now, pickup, deliver, failure (সবচেয়ে বেশি)</td></tr>
+  <tr><td><b>PUT</b></td><td>পুরো update: <code>PUT /listings/:id</code>, <code>PUT /offers/:id</code></td></tr>
+  <tr><td><b>PATCH</b></td><td>আংশিক update: <code>PATCH /profile</code></td></tr>
+  <tr><td><b>DELETE</b></td><td><code>DELETE /profile/avatar</code>, admin team member</td></tr>
+</table>
+<table>
+  <tr><th>Code</th><th>কখন</th></tr>
+  <tr><td>200 / 201</td><td>ঠিক আছে / নতুন তৈরি (register, failure report)</td></tr>
+  <tr><td>400</td><td>Input ভুল (Zod), bid কম, ভুল code</td></tr>
+  <tr><td>401</td><td>Login নেই, ভুল password</td></tr>
+  <tr><td>403</td><td>Role ভুল, verify হয়নি, banned</td></tr>
+  <tr><td>404</td><td>নেই বা দেখার অনুমতি নেই</td></tr>
+  <tr><td>409</td><td>Conflict: bidding বন্ধ, transport আগেই ঠিক</td></tr>
+  <tr><td>423</td><td>Admin case অন্য admin ধরে আছে (15 মিনিট)</td></tr>
+  <tr><td>429</td><td>অনেক চেষ্টা: 5 বার ভুল code, SMS limit</td></tr>
+  <tr><td>500</td><td>Server-এর অপ্রত্যাশিত ভুল</td></tr>
+</table>
+</div>
+
+<h2>Error handling, JSON আর environment variable</h2>
+<ul>
+  <li><b>JSON:</b> সব response JSON। ভুল হলে একই আকার: <code>{ error: "মানুষের পড়ার মতো বার্তা", fields?: { phone: ["Already registered"] } }</code>। Frontend <code>ApiError</code> বানিয়ে toast বা field-এর নিচে দেখায়।</li>
+  <li><b>Expected error</b> route নিজে <code>res.status(4xx).json(...)</code> দিয়ে ফেরত দেয়। <b>Unexpected error</b> (throw) Express 5 নিজে global error handler-এ পাঠায়, সেখান থেকে 500।</li>
+  <li><b>DB connection:</b> <code>lib/db.ts</code> একবার <code>new PrismaClient({ adapter: new PrismaPg({ connectionString: DATABASE_URL }) })</code> বানায়, সবাই সেটাই ব্যবহার করে (connection pool)।</li>
+  <li><b>Env variable:</b> <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>WEB_ORIGIN</code>, <code>PORT</code>, <code>NODE_ENV</code>, <code>CLOUDINARY_URL</code>, <code>SMS_MODE</code>, <code>SMS_ALLOW</code>, <code>BULKSMS_API_KEY</code>, <code>BULKSMS_SENDER_ID</code>, <code>BULKSMS_URL</code>। Local-এ <code>.env</code>, online-এ Render dashboard-এ। Code-এ কোনো secret লেখা নেই।</li>
+</ul>

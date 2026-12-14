@@ -1,0 +1,26 @@
+<mxfile host="FreshNest report">
+<diagram id="Delivery failure and emergency sale 1" name="Delivery failure and emergency sale 1">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ldr" value="Transport Provider" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="572" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="345" y="18" width="160" height="572" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="665" y="18" width="160" height="572" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1040" y="18" width="160" height="572" as="geometry"/></mxCell>
+<mxCell id="la" value="Admin" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1293" y="18" width="34" height="572" as="geometry"/></mxCell>
+<mxCell id="lf" value="Farmer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1483" y="18" width="34" height="572" as="geometry"/></mxCell>
+<mxCell id="f0" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=26;fontSize=17;fillColor=none;" vertex="1" parent="1"><mxGeometry x="343" y="360" width="1049" height="190" as="geometry"/></mxCell>
+<mxCell id="c1" value="Report: reason, photo, usable kg" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="150" as="sourcePoint"/><mxPoint x="425" y="150" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c2" value="POST /trips/:id/failure" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="425" y="192" as="sourcePoint"/><mxPoint x="745" y="192" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="Save failure, FAILURE_REQUESTED" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="745" y="234" as="sourcePoint"/><mxPoint x="1120" y="234" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="Notify admins" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="745" y="276" as="sourcePoint"/><mxPoint x="1120" y="276" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c5" value="Open Delivery failures" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1310" y="318" as="sourcePoint"/><mxPoint x="425" y="318" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c6" value="[reject]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="405" y="363" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c7" value="Reject + reason" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1310" y="416" as="sourcePoint"/><mxPoint x="425" y="416" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c8" value="POST /failures/:id/reject" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="425" y="458" as="sourcePoint"/><mxPoint x="745" y="458" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c9" value="Back to IN_TRANSIT, notify driver" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="745" y="500" as="sourcePoint"/><mxPoint x="1120" y="500" as="targetPoint"/></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

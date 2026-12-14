@@ -1,0 +1,19 @@
+<mxfile host="FreshNest report">
+<diagram id="Login 1" name="Login 1">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="lu" value="User" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="356" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="265" y="18" width="160" height="356" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="515" y="18" width="160" height="356" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="825" y="18" width="160" height="356" as="geometry"/></mxCell>
+<mxCell id="c1" value="Enter phone &amp;amp; password" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="150" as="sourcePoint"/><mxPoint x="345" y="150" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c2" value="POST /api/auth/login" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="345" y="192" as="sourcePoint"/><mxPoint x="595" y="192" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="Find user by phone" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="595" y="234" as="sourcePoint"/><mxPoint x="905" y="234" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="User row" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="905" y="276" as="sourcePoint"/><mxPoint x="595" y="276" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c5" value="Check password (bcrypt)" style="html=1;align=left;spacingLeft=8;verticalAlign=middle;endArrow=block;endFill=1;rounded=0;fontSize=19;labelPosition=right;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="595" y="318" as="sourcePoint"/><mxPoint x="595" y="344" as="targetPoint"/><Array as="points"><mxPoint x="629" y="318"/><mxPoint x="629" y="344"/></Array></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>FreshNest: সব Diagram সহজ করে</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 14mm 13mm; }
+  @page land { size: A4 landscape; margin: 9mm 10mm 12mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1f2937; }
+  h1 { font-size: 15pt; color: #fff; background: #1b2f57; margin: 0 0 8px; padding: 6px 12px; border-radius: 6px; break-after: avoid; }
+  h2 { font-size: 11.5pt; color: #1b2f57; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 3px 0 5px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 20px; }
+  li { margin: 1px 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.9pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.4pt; line-height: 1.4; break-inside: avoid; }
+  th { background: #1b2f57; color: #fff; text-align: left; padding: 4px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #dfe3ea; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7fb; }
+  .newpage { break-before: page; }
+
+  .land { page: land; }
+  .fig { text-align: center; margin: 2px 0 6px; break-inside: avoid; }
+  .fig img { max-width: 100%; max-height: 118mm; border: 1px solid #dfe3ea; border-radius: 4px; }
+  .land .fig img { max-height: 172mm; }
+  .fig .cap { font-size: 8.6pt; color: #5b677a; margin-top: 2px; }
+  .zoom { font-size: 8.6pt; color: #5b677a; text-align: center; margin-top: -2px; }
+
+  .box { border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; border-left: 6px solid; }
+  .box .h { font-weight: 800; font-size: 10.4pt; margin-bottom: 2px; }
+  .what { background: #eef4fb; border-color: #4a78b5; } .what .h { color: #2c5a95; }
+  .how { background: #f1f2f4; border-color: #8a94a6; } .how .h { color: #3b4454; }
+  .story { background: #fff6e0; border-color: #d99a1c; } .story .h { color: #8a5a00; }
+  .walk { background: #e9f6ee; border-color: #1f7a4d; } .walk .h { color: #17623d; }
+  .say { background: #eaf1fb; border-color: #1b2f57; } .say .h { color: #1b2f57; }
+  .say .en { font-size: 10.2pt; line-height: 1.55; font-style: italic; }
+  .trap { background: #fdecec; border-color: #c0392b; } .trap .h { color: #a62a1e; }
+  .trap .qa { margin: 3px 0; }
+  .trap .qq { font-weight: 700; color: #7a1f16; }
+  .one { background: #1b2f57; color: #fff; border-radius: 6px; padding: 5px 11px; margin: 6px 0 4px; font-weight: 600; break-inside: avoid; }
+  .one b { color: #ffd59a; }
+  .one code { background: rgba(255,255,255,.16); color: #ffd59a; }
+  .cover { text-align: center; padding: 26px 0 8px; }
+  .cover .big { font-size: 24pt; font-weight: 800; color: #1b2f57; line-height: 1.25; }
+  .cover .mid { font-size: 12.5pt; color: #b55514; font-weight: 600; margin: 8px 0 14px; }
+  .legend { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; font-size: 8.6pt; margin: 8px 0 10px; }
+  .legend div { border-radius: 5px; padding: 4px 5px; border-left: 5px solid; text-align: center; font-weight: 600; }
+  .sym td:first-child { font-weight: 700; white-space: nowrap; }
+  .pill { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 8.8pt; font-weight: 700; color: #fff; background: #ec7c30; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<div class="cover">
+  <div class="big">FreshNest Presentation-এর<br>সব Diagram সহজ করে</div>
+  <div class="mid">Gantt · Use Case · Activity (৪টা) · Sequence (৮টা) · Class · ER</div>
+</div>
+
+<p>প্রতিটা diagram একই ক্রমে বোঝানো হয়েছে। প্রথমে diagram-টা নিজে, তারপর রঙিন বাক্সগুলো:</p>
+<div class="legend">
+  <div class="what" style="background:#eef4fb;border-color:#4a78b5">এটা কী</div>
+  <div style="background:#f1f2f4;border-color:#8a94a6">কীভাবে পড়বে</div>
+  <div style="background:#fff6e0;border-color:#d99a1c">গল্পে বোঝো</div>
+  <div style="background:#e9f6ee;border-color:#1f7a4d">ধাপে ধাপে</div>
+  <div style="background:#eaf1fb;border-color:#1b2f57">Board-কে বলো</div>
+  <div style="background:#fdecec;border-color:#c0392b">ফাঁদ প্রশ্ন</div>
+  <div style="background:#1b2f57;border-color:#ec7c30;color:#fff">এক লাইনে</div>
+</div>
+
+<table>
+  <tr><th style="width:6%">#</th><th style="width:26%">Diagram</th><th style="width:12%">Slide</th><th>এক কথায় কী দেখায়</th></tr>
+  <tr><td>০</td><td>UML-এর ABC + symbol</td><td>–</td><td>সব diagram-এর symbol একসাথে</td></tr>
+  <tr><td>১</td><td>Gantt chart</td><td>9</td><td>কোন কাজ কখন হয়েছে</td></tr>
+  <tr><td>২</td><td>Use case</td><td>19</td><td>কে (actor) কী (use case) করতে পারে</td></tr>
+  <tr><td>৩</td><td>Activity × ৪</td><td>20–23</td><td>প্রতিটা role-এর কাজ কোন ধাপে, কোন সিদ্ধান্তে এগোয়</td></tr>
+  <tr><td>৪</td><td>Sequence × ৮</td><td>24–31</td><td>একটা feature-এ কে কাকে কোন ক্রমে message পাঠায়</td></tr>
+  <tr><td>৫</td><td>Class</td><td>32</td><td>system-এর গঠন: class, data, কাজ, সম্পর্ক</td></tr>
+  <tr><td>৬</td><td>ER</td><td>33</td><td>database-এর ২২টা table, column আর key</td></tr>
+  <tr><td>৭</td><td>পার্থক্য + সাধারণ প্রশ্ন</td><td>–</td><td>কোন diagram কোনটা থেকে আলাদা</td></tr>
+  <tr><td>৮</td><td>Cheat sheet</td><td>–</td><td>viva-র আগে ১ পাতায় সব</td></tr>
+</table>
+
+<div class="box story"><div class="h">💡 Slide-এ diagram আসলে ৩ ধাপে বলো</div>
+<ol>
+  <li><b>এটা কোন diagram, কী দেখায়</b> ("This is the … diagram. It shows …")</li>
+  <li><b>কীভাবে পড়তে হয়</b> (lane, তীর, symbol কী বোঝায়)</li>
+  <li><b>একটা ছোট পথ ধরে দেখাও</b> (আঙুল দিয়ে শুরু থেকে শেষ পর্যন্ত)</li>
+</ol>
+<p>৩০–৬০ সেকেন্ডের বেশি না। প্রতিটা বাক্সের পুরোটা না পড়ে মূল পথটা বলো; examiner জিজ্ঞেস করলে বাকিটা বলবে। নিচের নীল "Board-কে বলো" বাক্সগুলো ঠিক এই মাপে লেখা।</p></div>
+
+<!-- ============================================================ 0. UML BASICS -->
+<h1 class="newpage">০. আগে বুঝে নাও: UML আর diagram-এর পরিবার</h1>
+
+<div class="box what"><div class="h">🔷 UML কী?</div>
+<p><b>UML (Unified Modeling Language)</b> হলো software-এর নকশা আঁকার একটা standard "ভাষা"। সারা দুনিয়ার developer একই symbol বোঝে, তাই diagram দেখেই সবাই বুঝতে পারে system কী করে। UML diagram দুই রকম:</p>
+<ul>
+  <li><b>Behavioral (আচরণ, dynamic):</b> system কী করে, কীভাবে চলে → <b>Use case, Activity, Sequence</b></li>
+  <li><b>Structural (গঠন, static):</b> system কী দিয়ে তৈরি → <b>Class</b></li>
+</ul>
+<p><b>ER diagram UML-এর অংশ না</b>; এটা database design-এর diagram (আমরা crow's foot notation ব্যবহার করেছি)। <b>Gantt chart</b> project management-এর diagram।</p></div>
+
+<table>
+  <tr><th>Diagram</th><th>কোন প্রশ্নের উত্তর দেয়</th><th>ধরন</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>Use case</b></td><td>কে (actor) কী (use case) করতে পারে?</td><td>Behavioral</td><td>১টা: ৪ actor, ৩৬ use case, ৩ include + ৩ extend</td></tr>
+  <tr><td><b>Activity</b></td><td>একটা কাজ কোন ধাপে, কোন সিদ্ধান্তে এগোয়?</td><td>Behavioral</td><td>৪টা, প্রতি role-এ ১টা</td></tr>
+  <tr><td><b>Sequence</b></td><td>একটা feature-এ কে কাকে কোন ক্রমে কী message পাঠায়?</td><td>Behavioral</td><td>৮টা, প্রতিটা এক slide-এ</td></tr>
+  <tr><td><b>Class</b></td><td>কোন class, কী data, কী কাজ, কার সাথে কী সম্পর্ক?</td><td>Structural</td><td>১টা: ১৪ class</td></tr>
+  <tr><td><b>ER</b></td><td>database-এ কোন table, কোন column, কোন key?</td><td>Database</td><td>১টা: ২২ table</td></tr>
+  <tr><td><b>Gantt</b></td><td>কোন কাজ কবে শুরু, কবে শেষ?</td><td>Project plan</td><td>১টা: ৮ phase, ৮ milestone</td></tr>
+</table>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: একটা বিয়েবাড়ির আয়োজন</div>
+<ul>
+  <li><b>Use case</b> = কে কী করবে তার তালিকা: বাবুর্চি রান্না করবে, ডেকোরেটর সাজাবে, অতিথি খাবে। শুধু "কী", "কীভাবে" না।</li>
+  <li><b>Activity</b> = রান্নার রেসিপি: চাল ধোও → পানি ফুটলে দাও → সিদ্ধ হয়েছে? না হলে আরো ৫ মিনিট। ধাপ আর সিদ্ধান্ত।</li>
+  <li><b>Sequence</b> = ফোনকলের log: মা বাবুর্চিকে ফোন দিলেন → বাবুর্চি বাজারে লোক পাঠালেন → বাজার থেকে উত্তর "মাছ নেই"। কে কাকে, কোন ক্রমে।</li>
+  <li><b>Class</b> = প্রতিটা ভূমিকার "পরিচয়পত্র": কার কী তথ্য আছে আর কে কী কাজ পারে, কে কার সাথে যুক্ত।</li>
+  <li><b>ER</b> = ভাঁড়ার ঘরের তাক আর লেবেল: কোন তাকে কী রাখা, কোন জিনিস কোন জিনিসের সাথে জোড়া।</li>
+  <li><b>Gantt</b> = আয়োজনের ক্যালেন্ডার: কোন কাজ কবে।</li>
+</ul></div>
+
+<h2>সব symbol এক টেবিলে</h2>
+<table class="sym">
+  <tr><th>Symbol</th><th>নাম</th><th>মানে</th><th>কোথায়</th></tr>
+  <tr><td>লাঠি-মানুষ</td><td>Actor</td><td>system-এর বাইরের কেউ, যে system ব্যবহার করে</td><td>Use case, Sequence</td></tr>
+  <tr><td>ডিম্বাকার (oval)</td><td>Use case</td><td>system-এর একটা কাজ বা সেবা</td><td>Use case</td></tr>
+  <tr><td>বড় আয়তক্ষেত্র</td><td>System boundary</td><td>ভেতরে যা আছে তা FreshNest করে</td><td>Use case</td></tr>
+  <tr><td>- - «include» - -&gt;</td><td>Include</td><td>একটা use case সবসময় আরেকটাকে চালায়</td><td>Use case</td></tr>
+  <tr><td>- - «extend» - -&gt;</td><td>Extend</td><td>ঐচ্ছিক কাজ, শুধু শর্ত মিললে হয় (তীর extension থেকে base-এর দিকে)</td><td>Use case</td></tr>
+  <tr><td>● ভরাট বৃত্ত</td><td>Initial node</td><td>শুরু</td><td>Activity</td></tr>
+  <tr><td>◉ বৃত্তের ভেতর বৃত্ত</td><td>Final node</td><td>শেষ</td><td>Activity</td></tr>
+  <tr><td>গোল কোনার বাক্স</td><td>Action</td><td>একটা কাজ</td><td>Activity</td></tr>
+  <tr><td>◇ হীরা</td><td>Decision</td><td>প্রশ্ন; Yes/No পথে ভাগ হয়</td><td>Activity</td></tr>
+  <tr><td>কলাম (lane)</td><td>Swimlane</td><td>কাজটা কে করে (বাম = মানুষ, ডান = FreshNest)</td><td>Activity</td></tr>
+  <tr><td>বাক্স + নিচে ড্যাশ লাইন</td><td>Lifeline</td><td>একজন participant; সময় নিচের দিকে চলে</td><td>Sequence</td></tr>
+  <tr><td>──► ভরাট মাথা</td><td>Message</td><td>request বা কাজের আদেশ</td><td>Sequence</td></tr>
+  <tr><td>- - -&gt; খোলা মাথা</td><td>Reply</td><td>উত্তর ফেরত</td><td>Sequence</td></tr>
+  <tr><td>নিজের দিকে ফেরা তীর</td><td>Self message</td><td>নিজের ভেতরের কাজ (যেমন password check)</td><td>Sequence</td></tr>
+  <tr><td>alt ফ্রেম + [guard]</td><td>Alternative</td><td>if / else: শর্ত অনুযায়ী একটা পথ চলে</td><td>Sequence</td></tr>
+  <tr><td>৩ ভাগের বাক্স</td><td>Class</td><td>নাম / attribute / operation</td><td>Class</td></tr>
+  <tr><td>- আর +</td><td>Visibility</td><td>- = private, + = public</td><td>Class</td></tr>
+  <tr><td>△ ফাঁপা ত্রিভুজ তীর</td><td>Generalization</td><td>"is-a": inheritance</td><td>Class</td></tr>
+  <tr><td>লাইন + 1, 0..1, 0..*</td><td>Association + multiplicity</td><td>সম্পর্ক, আর কয়টা</td><td>Class</td></tr>
+  <tr><td>PK / FK / UK</td><td>Keys</td><td>Primary / Foreign / Unique key</td><td>ER</td></tr>
+  <tr><td>|| দুই দাগ</td><td>Exactly one</td><td>ঠিক একটা</td><td>ER</td></tr>
+  <tr><td>o| বৃত্ত + দাগ</td><td>Zero or one</td><td>শূন্য বা একটা</td><td>ER</td></tr>
+  <tr><td>কাকের পা (তিন আঙুল)</td><td>Many</td><td>অনেক</td><td>ER</td></tr>
+  <tr><td>ড্যাশ লাইন</td><td>Many-to-many</td><td>দুই দিকেই অনেক (join table)</td><td>ER</td></tr>
+</table>
+
+<!-- ============================================================ 1. GANTT -->
+<h1 class="newpage">১. Gantt Chart <span class="pill">Slide 9: Project Scheduling</span></h1>
+<div class="fig"><img src="../report/diagrams/gantt-chart.png"></div>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>Gantt chart হলো সময়ের ছক। বাম দিকে কাজের তালিকা (৮টা phase), উপরে মাস (March থেকে November 2026)। প্রতিটা ধূসর <b>bar</b> দেখায় কাজটা কবে শুরু, কবে শেষ। নিচের ◆ হীরাগুলো <b>milestone</b>: গুরুত্বপূর্ণ দিন, যখন একটা বড় অংশ শেষ হয়েছে।</p></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<p>Bar গুলো সিঁড়ির মতো নেমেছে: একটা phase শেষ হলে পরেরটা শুরু। এটাই আমাদের <b>incremental</b> পদ্ধতি: আগে requirement আর prototype, তারপর marketplace, তারপর transport আর admin; প্রতিটা অংশ test করে তবেই পরেরটা। শেষে Deployment আর Report একটু overlap করেছে: app online করার সময়ই report লেখা শুরু।</p>
+<table>
+  <tr><th>Phase</th><th>কখন</th><th>Milestone</th></tr>
+  <tr><td>1. Planning</td><td>March–April</td><td>M1: Proposal accepted (23 Mar)</td></tr>
+  <tr><td>2. Requirement analysis</td><td>May–early July</td><td>M2: Requirements complete (12 Jul)</td></tr>
+  <tr><td>3. Mid-defense</td><td>July</td><td>M3: Mid-defense (22 Jul)</td></tr>
+  <tr><td>4. Design and prototype</td><td>late July–August</td><td>M4: Design and prototype (31 Aug)</td></tr>
+  <tr><td>5. Marketplace development</td><td>September–early October</td><td>M5: Marketplace working (10 Oct)</td></tr>
+  <tr><td>6. Transport and admin development</td><td>October–early November</td><td>M6: All features (10 Nov)</td></tr>
+  <tr><td>7. Deployment and Android app</td><td>November</td><td>M7: Live system and APK (26 Nov)</td></tr>
+  <tr><td>8. Report</td><td>late November</td><td>M8: Report submitted (30 Nov)</td></tr>
+</table></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is our Gantt chart. The rows are the eight phases and the columns are the months from March to November 2026. Each bar shows when a phase ran, and the diamonds are milestones. We followed an incremental method: requirements and a clickable prototype first, then the marketplace, then transport and admin, and each part was tested before the next. The system went live with the Android app on 26 November, and the report was submitted on 30 November."</div></div>
+
+<div class="box trap"><div class="h">⚠️ Examiner যা জিজ্ঞেস করতে পারে</div>
+<div class="qa"><span class="qq">Q: Why incremental and not waterfall?</span><br>Requirements grew step by step with supervisor feedback. Building in increments let us test each part (first the marketplace, then transport) before adding the next, and show a working system early. Waterfall needs all requirements fixed at the start.</div>
+<div class="qa"><span class="qq">Q: What is a milestone?</span><br>A point in time, with no duration, that marks a finished deliverable; for example M5: the marketplace works from listing to deal.</div>
+<div class="qa"><span class="qq">Q: Why does the report overlap deployment?</span><br>To save time: the report was started while the system was going online, because the testing chapter needed the live system.</div></div>
+
+<div class="one">Gantt = কোন কাজ কখন। <b>bar</b> = সময়কাল, <b>◆</b> = milestone, পদ্ধতি = <b>incremental</b>।</div>
+
+<!-- ============================================================ 2. USE CASE -->
+<div class="land">
+<h1>২. Use Case Diagram <span class="pill">Slide 19</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/use-case.png"></div>
+<div class="zoom">PDF-এ zoom করলে সব লেখা পরিষ্কার পড়া যায়।</div>
+</div>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>Use case diagram দেখায় system-টা <b>বাইরে থেকে</b> কেমন: কে (<b>actor</b>) system ব্যবহার করে আর তারা কী কী করতে পারে (<b>use case</b>)। এটা "কী" বলে, "কীভাবে" বলে না। এটা functional requirement-এর ছবি: slide-এর ৪০টা FR এই use case গুলো থেকেই এসেছে।</p></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<ul>
+  <li><b>বড় বাক্স "FreshNest"</b> = system boundary। ভেতরের ডিম্বাকারগুলো use case, বাইরের লাঠি-মানুষ actor।</li>
+  <li><b>Actor থেকে use case-এ সরল লাইন</b> = association: "এই actor এই কাজটা করে"। এই লাইনে তীর লাগে না।</li>
+  <li><b>ড্যাশ তীর «include»</b> = base use case <b>সবসময়</b> আরেকটাকে চালায়; তীর base থেকে included use case-এর দিকে।</li>
+  <li><b>ড্যাশ তীর «extend»</b> = <b>ঐচ্ছিক</b> কাজ, শুধু একটা শর্ত মিললে হয়; তীর <b>উল্টো দিকে</b>: extension থেকে base use case-এর দিকে। (UML-এ "exclude" বলে কিছু নেই; include-এর জোড়া হলো extend।)</li>
+  <li><b>বাম দিকে</b> Farmer (উপরে), Dealer (নিচে); <b>ডান দিকে</b> Transport Provider (উপরে), Admin (নিচে)। প্রত্যেকের নিজের use case তার নিজের পাশে।</li>
+  <li><b>মাঝখানের ৭টা</b> চার role-এরই আছে, তাই চারজনের সাথেই লাইন। <b>"Cancel deal"</b> শুধু Farmer আর Dealer-এর। লাইনগুলো X-এর মতো পার হয়েছে, কারণ চার কোনা থেকে মাঝে এসেছে।</li>
+</ul></div>
+
+<table>
+  <tr><th style="width:20%">Actor</th><th>নিজের use case</th></tr>
+  <tr><td><b>Farmer</b> (৪)</td><td>Create listing, Answer dealer offers, Give pickup code, Start emergency sale</td></tr>
+  <tr><td><b>Dealer</b> (৫)</td><td>Browse market, Place bid or Buy Now, Send offer, Choose or counter transport, Give delivery code</td></tr>
+  <tr><td><b>Transport Provider</b> (৬)</td><td>Manage vehicles, Find deals, Send transport offer, Answer counter-offer, Confirm pickup and delivery, Report delivery failure</td></tr>
+  <tr><td><b>Admin</b> (৭)</td><td>Verify users and vehicles, Decide cancellation requests, Handle reports, Approve delivery failure, Manage products and settings, Send announcements, View analytics</td></tr>
+  <tr><td><b>চার role-ই</b> (৭)</td><td>Register, Log in, Reset password by SMS, Manage profile, View notifications, Rate and review, Report a user</td></tr>
+  <tr><td><b>Farmer + Dealer</b> (১)</td><td>Cancel deal</td></tr>
+  <tr><td><b>«include»</b> (৩)</td><td>Create listing → Suggest scope and deadline · Send transport offer → Check vehicle fits the load · Choose or counter transport → Make handover codes</td></tr>
+  <tr><td><b>«extend»</b> (৩)</td><td>Send counter-offer → Answer dealer offers <i>(farmer অন্য দাম চাইলে)</i> · Accept farmer's counter → Send offer <i>(farmer counter দিলে)</i> · Ask for re-upload → Verify users and vehicles <i>(কাগজ পরিষ্কার না হলে)</i></td></tr>
+  <tr><td colspan="2"><b>মোট: ৪ actor, ৩৬ use case</b> (২২ নিজের + ৭ সবার + ১ cancel + ৩ included + ৩ extension)</td></tr>
+</table>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: গ্রামের হাট</div>
+<p>হাটের চারদিকের দেয়াল = system boundary। দেয়ালের বাইরে মানুষ: কৃষক, পাইকার, ট্রাকওয়ালা, আর হাটের ইজারাদার (admin)। প্রত্যেকে হাটে যা যা করতে পারে, সেটাই তার use case। হাটে ঢোকার টিকিট (Register, Log in) সবাইকেই কাটতে হয়, তাই ওগুলো মাঝখানে, সবার সাথে যুক্ত।</p>
+<p><b>Include vs extend, হোটেলের গল্পে:</b> ভাত অর্ডার করলে ডাল <b>সবসময়</b> সাথে আসে = <b>include</b>। আর ডিম ভাজি আসে <b>শুধু যদি চাও</b> = <b>extend</b>। FreshNest-এ: listing বানালে scope suggestion সবসময় আসে (include); কিন্তু farmer counter-offer পাঠায় শুধু যদি dealer-এর দাম পছন্দ না হয় (extend)।</p></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the use case diagram. The box is the FreshNest system boundary. There are four actors: Farmer and Dealer on the left, Transport Provider and Admin on the right. The seven use cases in the middle, such as Register, Log in and Rate and review, belong to all four roles, and Cancel deal belongs to the farmer and the dealer. Each role's own use cases are on its side. The dashed include arrows mean one use case always runs another; for example, Create listing always includes Suggest scope and deadline. The extend arrows are optional steps that happen only under a condition; for example, Send counter-offer extends Answer dealer offers, only when the farmer wants a different price."</div></div>
+
+<div class="box trap"><div class="h">⚠️ Examiner যা জিজ্ঞেস করতে পারে</div>
+<div class="qa"><span class="qq">Q: Who closes bidding at the deadline? No actor does that here.</span><br>A background job inside the server runs every five seconds: it closes bidding at the deadline, expires offers and widens emergency sales. It is part of the system, not a user, so it is not an actor in the use case diagram. You can see it as the Timer in the open bidding sequence diagram.</div>
+<div class="qa"><span class="qq">Q: What is the difference between «include» and «extend»?</span><br>Include is mandatory: the base use case always runs the included one (Create listing always gets a scope and deadline suggestion). Extend is optional: it adds behaviour only under a condition, and its arrow points from the extension to the base use case. We used both: three includes and three extends, such as Ask for re-upload, which extends Verify users and vehicles only when the documents are not clear.</div>
+<div class="qa"><span class="qq">Q: Why does the extend arrow point the other way?</span><br>Because the base use case works on its own and does not know about the extension; the extension adds itself to the base when its condition is true. With include, the base needs the included use case, so the arrow goes from the base.</div>
+<div class="qa"><span class="qq">Q: Why do the actor lines have no arrowheads?</span><br>In UML an actor and a use case are linked by an association, which is a plain line. Arrows are only used for include and extend.</div>
+<div class="qa"><span class="qq">Q: Why not one "User" actor with generalization?</span><br>That is also correct UML. We linked the shared use cases to all four roles so the reader sees at once that every role can, for example, reset the password.</div>
+<div class="qa"><span class="qq">Q: The diagram does not show order. Where is the order?</span><br>Right, a use case diagram only shows what can be done. The order is in the activity and sequence diagrams; for example, Report delivery failure, then Approve delivery failure, then Start emergency sale.</div></div>
+
+<div class="one">Use case = কে কী করতে পারে। <b>৪ actor, ৩৬ use case</b>, মাঝের ৭টা সবার, <b>৩টা «include»</b> (সবসময়), <b>৩টা «extend»</b> (শুধু শর্তে)।</div>
+
+<!-- ============================================================ 3. ACTIVITY -->
+<h1 class="newpage">৩. Activity Diagram: কীভাবে পড়বে <span class="pill">Slide 20–23</span></h1>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>Activity diagram হলো একটা কাজের <b>flowchart</b>: শুরু থেকে শেষ পর্যন্ত কাজ কোন ধাপে, কোন সিদ্ধান্তে এগোয়। আমরা প্রতিটা role-এর জন্য একটা করে বানিয়েছি (৪টা), যাতে একজন user-এর পুরো যাত্রা এক পাতায় দেখা যায়। প্রতিটা diagram দুই <b>swimlane</b>-এ ভাগ: <b>বাম কলামে role</b> (মানুষটা যা করে), <b>ডান কলামে FreshNest</b> (system নিজে যা করে)।</p></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<ul>
+  <li><b>●</b> থেকে শুরু, <b>◉</b> এ শেষ। মাঝখানে তীর ধরে এগোও।</li>
+  <li><b>গোল কোনার বাক্স</b> = action (একটা কাজ)।</li>
+  <li><b>◇ decision</b>: এখান থেকে বের হওয়া প্রতিটা পথে guard লেখা থাকে (Yes / No, Open bidding / Own price)। একবারে একটা পথই চলে।</li>
+  <li><b>পিছনের দিকে ফেরা তীর = loop</b> (যেমন কাগজ পরিষ্কার না হলে আবার upload)।</li>
+  <li>তীর এক lane থেকে আরেক lane-এ গেলে <b>দায়িত্ব হাতবদল</b> হলো: মানুষ থেকে system-এ, বা system থেকে মানুষে।</li>
+</ul></div>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: rice cooker-এর রেসিপি</div>
+<p>"চাল ধোও (তুমি) → cooker-এ দাও (তুমি) → cooker রান্না করে (machine) → সিদ্ধ হয়েছে? না → আরো ৫ মিনিট (loop); হ্যাঁ → cooker warm mode-এ যায় (machine) → তুমি পরিবেশন করো"। বাম কলামে তুমি, ডান কলামে machine। আমাদের diagram-এ machine হলো FreshNest।</p></div>
+
+<div class="box trap"><div class="h">⚠️ চারটা activity diagram নিয়ে সাধারণ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: What is a swimlane?</span><br>A column that shows who is responsible for each action: here the role on the left and the FreshNest system on the right.</div>
+<div class="qa"><span class="qq">Q: How is an activity diagram different from a flowchart?</span><br>The idea is similar, but the activity diagram is standard UML: it has swimlanes, standard start and end nodes, and can show parallel work with fork and join bars.</div>
+<div class="qa"><span class="qq">Q: Why is there no fork or join?</span><br>Each flow here is one path with decisions; no user does two steps in parallel, so we did not need fork and join.</div>
+<div class="qa"><span class="qq">Q: Why does the farmer need no verification, but the dealer and transporter do?</span><br>Many farmers have no trade licence, and asking for documents would keep them out. Dealers and transport providers handle other people's money and produce, so the admin checks their NID and trade licence or driving licence. A farmer's trust comes from ratings and reports.</div>
+<div class="qa"><span class="qq">Q: What is the difference between an activity and a sequence diagram?</span><br>An activity diagram shows the order of steps and decisions in a whole process. A sequence diagram shows the messages between the parts (user, web app, server, database) in time order for one function.</div></div>
+
+<div class="one">Activity = রেসিপি: <b>ধাপ + সিদ্ধান্ত</b>। বাম lane মানুষ, ডান lane FreshNest। ◇ = প্রশ্ন, পিছনে ফেরা তীর = <b>loop</b>।</div>
+
+<!-- ---------- Farmer -->
+<div class="land">
+<h1>৩.১ Activity Diagram: Farmer <span class="pill">Slide 20</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/activity-farmer.png"></div>
+</div>
+
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Farmer phone number দিয়ে <b>register</b> করে → FreshNest <b>সাথে সাথে account খুলে দেয়</b> (farmer-এর verification লাগে না)।</li>
+  <li>Farmer <b>listing তৈরি</b> করে → system product-এর shelf life দেখে <b>scope</b> (কতদূর পর্যন্ত বিক্রি নিরাপদ: UPAZILA / DISTRICT / NATION) আর <b>নিরাপদ deadline suggest</b> করে।</li>
+  <li><b>◇ Selling mode?</b>
+    <ul>
+      <li><b>Own price</b> → farmer একজন dealer-এর offer accept করে → deal তৈরি।</li>
+      <li><b>Open bidding</b> → system deadline পর্যন্ত bidding চালায় → <b>◇ Any bids?</b> Yes → deal তৈরি; No → farmer নতুন দাম বা mode দিয়ে <b>relist</b> করে → আবার Selling mode-এ ফেরে (loop)।</li>
+    </ul></li>
+  <li>Deal-এর পর farmer driver-কে <b>pickup code</b> দেয় → deal in transit।</li>
+  <li><b>◇ Delivery failed?</b> No → deal completed। Yes → farmer <b>emergency sale</b> সেট করে (কত সময়, কত দাম কমবে) → system <b>গাড়ির কাছের dealer-দের</b> কাছে বিক্রি করে → deal completed।</li>
+  <li>Farmer dealer আর transporter-কে <b>rating</b> দেয় → শেষ।</li>
+</ol></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the farmer's activity diagram. The left lane is what the farmer does, the right lane is what FreshNest does. The farmer registers and the account opens at once, because farmers need no verification. When the farmer creates a listing, the system suggests a scope and a safe deadline from the product's shelf life. Then the farmer chooses the selling mode: with their own price, they accept a dealer's offer; with open bidding, the system runs the auction until the deadline, and if there are no bids the farmer can relist. After the deal, the farmer gives the pickup code to the driver. If the delivery fails, the farmer starts an emergency sale to dealers near the vehicle. At the end the farmer rates the dealer and the transporter."</div></div>
+
+<!-- ---------- Dealer -->
+<div class="land">
+<h1>৩.২ Activity Diagram: Dealer <span class="pill">Slide 21</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/activity-dealer.png"></div>
+</div>
+
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Dealer business name দিয়ে <b>register</b> করে → account <b>PENDING</b> থাকে।</li>
+  <li><b>NID আর trade licence upload</b> → <b>◇ Documents approved?</b> (admin দেখে) No → পরিষ্কার কাগজ আবার upload (loop); Yes → market খুলে যায়।</li>
+  <li>System dealer-এর <b>এলাকার listing দেখায়, কাছেরটা আগে</b>।</li>
+  <li><b>◇ Selling mode?</b> Open bidding → <b>পুরো lot-এ bid</b> অথবা <b>Buy Now</b>; Own price → <b>quantity, দাম আর reply time</b> দিয়ে offer পাঠায়।</li>
+  <li>System: সবচেয়ে বেশি bid জেতে, বা farmer offer accept করে → <b>◇ Deal made?</b> No → আবার market-এ (loop); Yes → deal তৈরি।</li>
+  <li>Dealer একটা <b>transport offer বেছে নেয়</b>, বা একবার <b>কম দাম (counter-price)</b> পাঠায় → system <b>গাড়ি book</b> করে আর <b>handover code</b> (pickup + delivery) বানায়।</li>
+  <li>মাল পৌঁছালে dealer driver-কে <b>delivery code</b> দেয় → system deal <b>completed</b> করে → dealer farmer-কে rating দেয় → শেষ।</li>
+</ol></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the dealer's activity diagram. A dealer registers with a business name, and the account stays pending until the admin approves the NID and trade licence; if they are not clear, the dealer uploads them again. Then the market shows listings in the dealer's area, nearest first. On an open-bidding listing the dealer bids on the whole lot or uses Buy Now; on a fixed-price listing the dealer sends a quantity, price and reply time. When a deal is made, the dealer chooses a transport offer or sends one counter-price, and the system books the vehicle and makes the handover codes. When the produce arrives, the dealer gives the delivery code, the deal is completed, and the dealer rates the farmer."</div></div>
+
+<!-- ---------- Transport provider -->
+<div class="land">
+<h1>৩.৩ Activity Diagram: Transport Provider <span class="pill">Slide 22</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/activity-transporter.png"></div>
+</div>
+
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Company name দিয়ে <b>register</b> → <b>PENDING</b> → <b>NID আর driving licence</b> upload → <b>◇ approved?</b> No → আবার upload (loop); Yes → account <b>active</b>।</li>
+  <li>Registration paper সহ <b>গাড়ি যোগ</b> করে → <b>◇ Vehicle approved?</b> No → গাড়ির তথ্য ঠিক করে (loop); Yes → পরের ধাপ।</li>
+  <li>System <b>শুধু সেই deal দেখায় যেগুলো তার গাড়িতে ধরবে</b> (capacity, আর facility যেমন refrigerated), সাথে <b>season tag</b> (যেমন বর্ষা বা গরমে সাধারণ গাড়িতে ঝুঁকি; শুধু সতর্ক করে, আটকায় না)।</li>
+  <li><b>একটা গাড়ির জন্য offer</b> পাঠায় → <b>◇ Offer accepted?</b> No → আবার deal খোঁজে; Yes → system গাড়ি book করে, farmer আর dealer-কে code পাঠায়।</li>
+  <li>Farmer-এর <b>pickup code</b> দেয় → <b>◇ correct?</b> No → আবার চেষ্টা (<b>সর্বোচ্চ ৫ বার</b>); Yes → <b>in transit</b>।</li>
+  <li><b>◇ Vehicle stuck?</b> Yes → <b>delivery failure report</b> করে → এই flow শেষ (এরপর admin আর farmer-এর diagram-এ চলে); No → dealer-এর <b>delivery code</b> দেয় → deal <b>completed</b> → শেষ।</li>
+</ol>
+<p><b>খেয়াল করো:</b> এই diagram-এ <b>দুইটা ◉ end node</b>: একটা স্বাভাবিক delivery-র পর, একটা failure report-এর পর।</p></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the transport provider's activity diagram. Like the dealer, the account stays pending until the admin approves the documents, and each vehicle must also be approved with its registration paper. The system only shows deals that fit the provider's vehicles, with season tags as warnings. The provider sends an offer for one vehicle; if the dealer accepts, the vehicle is booked and the codes go to the farmer and the dealer. At pickup the driver enters the farmer's code, with at most five tries. If the vehicle gets stuck on the road, the driver reports a delivery failure; otherwise the driver enters the dealer's delivery code and the deal is completed. That is why there are two end nodes."</div></div>
+
+<!-- ---------- Admin -->
+<div class="land">
+<h1>৩.৪ Activity Diagram: Admin <span class="pill">Slide 23</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/activity-admin.png"></div>
+</div>
+
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Admin panel-এ <b>log in</b> → <b>◇ Admin account?</b> No → <b>access refused</b> → শেষ (role check); Yes → <b>overview আর অপেক্ষমাণ queue</b> দেখায়।</li>
+  <li>একজন dealer, transporter বা গাড়ি <b>review</b> → <b>◇ Documents clear?</b> No → কারণসহ <b>reject</b> বা <b>re-upload</b> চাওয়া; Yes → <b>approve</b> → system status update করে আর user-কে notify করে।</li>
+  <li><b>Delivery failure review</b> → <b>◇ Approve the failure?</b> No → reject, driver চালিয়ে যায়; Yes → approve, emergency sale শুরু করা যায় → system deal update করে আর সবাইকে notify করে।</li>
+  <li><b>Cancellation request আর report</b>-এর সিদ্ধান্ত → system সিদ্ধান্ত record করে; দরকার হলে <b>warning বা suspend</b>।</li>
+  <li><b>Analytics</b> দেখে আর <b>announcement</b> পাঠায় → log out → শেষ।</li>
+</ol></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the admin's activity diagram. After login the system checks the role, and anyone who is not an admin is refused. The admin sees the overview and the waiting queues, reviews dealers, transport providers and vehicles, and approves them, or rejects them or asks for a re-upload with a reason. The admin also reviews delivery failures: rejecting sends the driver back on the road, approving lets the emergency sale start. Then the admin decides cancellation requests and reports; the system records each decision and can warn or suspend the user. Finally the admin checks analytics and sends announcements."</div></div>
+
+<!-- ============================================================ 4. SEQUENCE -->
+<h1 class="newpage">৪. Sequence Diagram: কীভাবে পড়বে <span class="pill">Slide 24–31</span></h1>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>Sequence diagram একটা feature-এর ভেতরের <b>"কথোপকথন"</b> দেখায়: কে কাকে, কোন ক্রমে, কী message পাঠায়। <b>সময় উপর থেকে নিচে চলে।</b> আমরা ৮টা মূল feature-এর জন্য বানিয়েছি, প্রতিটা এক slide-এ।</p>
+<table>
+  <tr><th style="width:32%">Participant (উপরের বাক্স)</th><th>আসলে কী</th></tr>
+  <tr><td>লাঠি-মানুষ (User, Dealer, Farmer, Transport Provider, Admin)</td><td>মানুষটা</td></tr>
+  <tr><td><b>Web App</b></td><td>Browser-এ চলা Next.js frontend (Vercel-এ)</td></tr>
+  <tr><td><b>Server</b></td><td>Express API, Node.js-এ (Render-এ)</td></tr>
+  <tr><td><b>Database</b></td><td>PostgreSQL (Neon-এ), Prisma দিয়ে access</td></tr>
+  <tr><td><b>BulkSMSBD</b></td><td>বাইরের SMS service</td></tr>
+  <tr><td><b>Timer (every 5 s)</b></td><td>Server-এর ভেতরের background job, যে প্রতি ৫ সেকেন্ডে deadline পার হওয়া কাজ শেষ করে</td></tr>
+</table></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<ul>
+  <li>প্রতিটা participant-এর নিচের <b>ড্যাশ লাইন = lifeline</b>।</li>
+  <li><b>সোজা লাইন, ভরাট তীর</b> = message বা request (যেমন "Send login request", কোডে যেটা <code>POST /api/auth/login</code>)।</li>
+  <li><b>ড্যাশ লাইন, খোলা তীর</b> = reply, উত্তর ফেরত (যেমন "Login successful", কোডে <code>200 OK</code>)।</li>
+  <li><b>Lifeline-এর ওপর সরু সাদা লম্বা বাক্স = activation bar</b> (UML নাম: execution specification): ওই অংশ <b>এই সময়টায় কাজে ব্যস্ত</b>। Request আসলে বাক্স শুরু, উত্তর ফেরত গেলে শেষ। Actor (মানুষ)-এর কোনো bar নেই।</li>
+  <li><b>"save notice for …"</b> = server database-এ একটা <b>notification (bell notice)</b> save করে। ওই মানুষটা app খুললে bell-এ দেখে; online থাকলে সাথে সাথে live-ও দেখে (Socket.IO)। তাই তীর database-এ শেষ হয়, মানুষের কাছে না।</li>
+  <li><b>তীরের লেখা সহজ English-এ</b>, যাতে সবাই পড়তে পারে। প্রতিটা তীরের পেছনের আসল API route নিচের "ধাপে ধাপে" অংশে দেওয়া আছে।</li>
+  <li><b>নিজের দিকে ফেরা তীর</b> = self message: নিজের ভেতরের কাজ (যেমন bcrypt দিয়ে password check)।</li>
+  <li><b>alt ফ্রেম</b> = if / else। উপরের কোণে <b>[guard]</b> লেখা শর্ত; ড্যাশ লাইন দিয়ে আলাদা করা পথ; একবারে শুধু একটা পথ চলে।</li>
+  <li><b>HTTP status code:</b> <code>200</code> OK · <code>201</code> Created · <code>400</code> ভুল input বা ভুল code · <code>401</code> login নেই বা ভুল password · <code>403</code> role-এর অনুমতি নেই · <code>409</code> Conflict: input ঠিক, কিন্তু বর্তমান অবস্থার সাথে মেলে না (আগেই বিক্রি, phone আগেই registered)।</li>
+</ul></div>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: সেই রেস্টুরেন্ট</div>
+<p>Customer (actor) waiter-কে (Web App) order দেয় → waiter রান্নাঘরে (Server) নিয়ে যায় → বাবুর্চি ভাঁড়ার (Database) থেকে জিনিস আনে → খাবার উল্টো পথে ফেরে। Sequence diagram এই আদান-প্রদানের লিখিত রেকর্ড; Timer হলো রান্নাঘরের ঘড়ি।</p></div>
+
+<div class="box trap"><div class="h">⚠️ সব sequence diagram নিয়ে সাধারণ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: What are the thin boxes on the lifelines?</span><br>They are activation bars, called execution specifications in UML 2.5. A bar shows the time a part of the system is busy with a message: it starts when the request arrives and ends when the reply goes back. Actors have no bar.</div>
+<div class="qa"><span class="qq">Q: Why do the arrows use plain words and not API routes?</span><br>So that anyone can read the slide. Each arrow is a real call in the code: for example "Send login request" is POST /api/auth/login, and "Wrong phone or password" is a 401 reply.</div>
+<div class="qa"><span class="qq">Q: What is the difference between a message and a reply?</span><br>A solid line with a filled arrow is a call that waits for an answer; a dashed line with an open arrow is the answer coming back.</div>
+<div class="qa"><span class="qq">Q: "Save notice for user": why does the arrow end at the database and not at the user?</span><br>Because that is what the code does: notify() saves a notification row in the database, and the user sees it in the notification bell when they open the app. If the user is online, it is also pushed live with Socket.IO. The user may be offline, so the notice has to wait in the database.</div>
+<div class="qa"><span class="qq">Q: Why do some database messages have no reply arrow?</span><br>Reply arrows are optional in UML. We draw a reply whenever the database answers a question that the next step uses, for example "Yes or no" before the alt box. A save simply succeeds, so drawing "OK" after every save would only add clutter.</div>
+<div class="qa"><span class="qq">Q: What do alt, opt and loop mean?</span><br>alt is if/else, one of several paths; opt is an if without else, it happens or not; loop repeats. We used alt.</div>
+<div class="qa"><span class="qq">Q: Why does the Timer talk directly to the database?</span><br>The timer is not a separate service. It is a background job inside the server process that uses Prisma directly, so no HTTP call is needed.</div></div>
+
+<div class="one">Sequence = ফোনকলের log: <b>উপর থেকে নিচে সময়</b>। সোজা তীর = request, ড্যাশ তীর = reply, <b>alt = if/else</b>।</div>
+
+<!-- ---------- Login -->
+<h1 class="newpage">৪.১ Sequence: Login <span class="pill">Slide 24</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-login.png" style="max-height:95mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>User phone আর password দেয় → Web App পাঠায় <code>POST /api/auth/login</code>।</li>
+  <li>Server database-এ <b>phone দিয়ে user খোঁজে</b> → user row ফেরত আসে।</li>
+  <li>Server নিজে <b>bcrypt দিয়ে password check</b> করে (self message)।</li>
+  <li><b>alt [wrong phone or password]</b> → <code>401</code> → পর্দায় error। <b>[correct]</b> → server <b>৭ দিনের session token (JWT)</b> sign করে → <code>200 OK</code> + <b>httpOnly session cookie</b> → Web App role অনুযায়ী dashboard খোলে।</li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the login sequence. The user enters the phone and password, and the web app sends POST /api/auth/login to the server. The server finds the user by phone in the database and checks the password with bcrypt. If it is wrong, it returns 401 and the page shows an error. If it is correct, the server signs a session token valid for seven days, returns it in an httpOnly cookie, and the web app opens the dashboard for the user's role."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why is the password checked in the server and not in the database?</span><br>The database stores only the bcrypt hash. bcrypt.compare runs in the server: it hashes the typed password with the stored salt and compares the two hashes.</div>
+<div class="qa"><span class="qq">Q: Why the same error for a wrong phone and a wrong password?</span><br>So an attacker cannot find out which phone numbers are registered.</div>
+<div class="qa"><span class="qq">Q: What is inside the cookie?</span><br>A JWT with only the user id and the expiry, signed with the server's secret. It is httpOnly, so JavaScript on the page cannot read it.</div></div>
+
+<!-- ---------- Registration -->
+<h1 class="newpage">৪.২ Sequence: Registration and Verification <span class="pill">Slide 25</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-registration.png" style="max-height:132mm"><div class="cap">উপরের অংশ: dealer register করে আর কাগজ upload করে · নিচের অংশ: admin যাচাই করে</div></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<p><b>উপরের অংশ (Dealer):</b></p>
+<ol>
+  <li>Dealer form পূরণ করে → <code>POST /api/auth/register</code> → server database-এ দেখে <b>phone আগে ব্যবহার হয়েছে কিনা</b> → database উত্তর দেয় <b>"Yes or no"</b>।</li>
+  <li><b>alt [phone already registered]</b> → <code>409</code> error। <b>[new phone]</b> → user save, status <b>PENDING</b> → <code>201</code> + session cookie → "Waiting for verification"।</li>
+  <li>Dealer <b>NID আর trade licence upload</b> করে → <code>POST /api/profile/docs</code> → server <b>private document</b> হিসেবে save করে।</li>
+</ol>
+<p><b>নিচের অংশ (Admin):</b></p>
+<ol start="4">
+  <li>Admin Verification page খোলে → <code>GET /api/admin/verification</code> → server database থেকে pending user খোঁজে → database ফেরত দেয় <b>"Waiting accounts"</b> → server user আর তাদের document পাঠায় → admin list দেখে।</li>
+  <li><b>alt [approve]</b> → <code>POST /verification/user/:id</code> → status <b>ACTIVE</b>, admin log-এ লেখা, user-কে notify। <b>[reject or ask for re-upload]</b> → কারণসহ → status <b>REJECTED</b> বা <b>REUPLOAD</b>, notify।</li>
+</ol>
+<p><b>Farmer হলে:</b> শুধু প্রথম অংশ, আর status সরাসরি ACTIVE।</p></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is registration and verification. First the dealer fills in the form and the server checks if the phone number is already used; if so it returns 409, otherwise it saves the user as PENDING and signs them in. The dealer then uploads the NID and trade licence, which are stored privately. Then the admin opens the Verification page, the server loads the pending users with their documents, and the admin approves, which makes the account ACTIVE, or rejects or asks for a re-upload with a reason. Every decision is logged and the user is notified."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why 409 and not 400?</span><br>400 means the input itself is wrong. 409 Conflict means the input is valid but clashes with existing data: the phone number is already registered.</div>
+<div class="qa"><span class="qq">Q: Why are the documents private?</span><br>NID and licences are personal data. Only the owner and the admins can see them; they are not public links.</div>
+<div class="qa"><span class="qq">Q: Why log the admin's decision?</span><br>Accountability: the AdminLog table records which admin approved or rejected whom, and why.</div></div>
+
+<!-- ---------- Password reset -->
+<h1 class="newpage">৪.৩ Sequence: Password Reset by SMS <span class="pill">Slide 26</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-password-reset.png" style="max-height:110mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>User "Forgot password"-এ phone দেয় → server user খোঁজে।</li>
+  <li>Server একটা <b>one-time code</b> বানায়, সেটার <b>hash</b> করে → hash আর <b>মেয়াদ (expiry)</b> database-এ save করে। আসল code কোথাও save হয় না।</li>
+  <li>Server <b>BulkSMSBD</b>-কে SMS পাঠাতে বলে → user-এর ফোনে code আসে → Web App "Code sent" দেখায়।</li>
+  <li>User code আর নতুন password দেয় → server code মেলায় আর <b>চেষ্টার সংখ্যা গোনে</b>।</li>
+  <li><b>alt [wrong or expired code]</b> → <code>400</code>। <b>[correct code]</b> → নতুন password-এর hash save → "Password changed" → আবার log in।</li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is password reset by SMS. The user enters the phone number. The server creates a one-time code, stores only its hash with an expiry time, and sends the code by SMS through BulkSMSBD. The user then enters the code and a new password. The server checks the code and counts the tries: a wrong or expired code returns 400, and a correct one saves the new password hash, so the user can log in again."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why hash the reset code?</span><br>If the database ever leaks, nobody can use the stored codes; the same idea as hashing passwords.</div>
+<div class="qa"><span class="qq">Q: Why count the tries and use an expiry?</span><br>A short number code could be guessed by trying many times. Limiting the tries and the time stops brute force.</div>
+<div class="qa"><span class="qq">Q: Why is BulkSMSBD a separate participant?</span><br>It is an outside service; our server calls its API to send the SMS, and the SMS goes straight to the user's phone.</div></div>
+
+<!-- ---------- Bidding -->
+<h1 class="newpage">৪.৪ Sequence: Open Bidding to Deal <span class="pill">Slide 27</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-bidding.png" style="max-height:80mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Dealer bid price দেয় → <code>POST /api/market/:id/bid</code>।</li>
+  <li>Server database-এ <b>listing lock</b> করে (<code>SELECT … FOR UPDATE</code>, একটা transaction-এর ভেতরে) আর সর্বোচ্চ bid পড়ে।</li>
+  <li><b>alt [too low or bidding closed]</b> → <code>400</code>/<code>409</code> → সর্বনিম্ন bid দেখায় (সর্বোচ্চ bid + minimum increment, default ০.৫ টাকা/kg; কোনো bid না থাকলে base price)। <b>[valid bid]</b> → bid save, farmer-কে notify → OK + <b>live update</b> → নতুন সর্বোচ্চ bid সবার পর্দায় (Socket.IO)।</li>
+  <li>পরের অংশ <b>Timer</b>-এর: প্রতি ৫ সেকেন্ডে জিজ্ঞেস করে deadline পার হওয়া listing আছে কিনা → থাকলে lock করে সর্বোচ্চ bid নেয়।</li>
+  <li><b>alt [has bids]</b> → <b>SOLD</b>, deal তৈরি, বিজয়ী + farmer + বাকিদের notify, Socket.IO live update। <b>[no bids]</b> → <b>NO_SALE</b>, farmer-কে জানায় (সে relist করতে পারে)।</li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is open bidding. When a dealer places a bid, the server locks the listing row in a transaction and reads the highest bid. A bid that is too low, or on a closed listing, is refused with 400 or 409, and the page shows the minimum bid. A valid bid is saved, the farmer is notified, and every open page sees the new highest bid live through Socket.IO. The second part is the timer, a background job that runs every five seconds. It finds listings past their deadline, locks each one and takes the highest bid: if there are bids, it marks the listing sold and creates the deal; if not, it marks it no sale and tells the farmer."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why lock the listing?</span><br>To stop a race condition: two dealers can bid at the same moment. FOR UPDATE makes the second request wait until the first one finishes, so each one reads the correct highest bid. The same lock protects Buy Now and the timer, so a listing can never be sold twice. Test TC-08 checks this: two Buy Now requests at once give 200 and 409.</div>
+<div class="qa"><span class="qq">Q: Why is the bid for the whole lot?</span><br>To keep bidding simple for farmers: one winner takes the whole lot. Buying part of the quantity is what the fixed-price offer mode is for.</div></div>
+
+<!-- ---------- Offer -->
+<h1 class="newpage">৪.৫ Sequence: Fixed-Price Offer to Deal <span class="pill">Slide 28</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-offer.png" style="max-height:112mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Dealer <b>quantity, দাম আর reply time</b> দেয় → <code>POST /api/offers/listing/:id</code> → server দেখে <b>বাকি quantity আছে কিনা</b> আর <b>minimum order</b> মানা হয়েছে কিনা → offer save, farmer-কে notify।</li>
+  <li>Farmer offer খোলে → <b>alt-এ দুই পথ</b>:
+    <ul>
+      <li><b>[farmer accepts]</b> → <code>POST /api/offers/:id/accept</code> → <b>deal তৈরি</b>, listing-এর বাকি quantity কমে।</li>
+      <li><b>[farmer counters once]</b> → counter-offer → status <b>COUNTERED</b>, dealer-কে notify → dealer counter accept করলে → deal তৈরি।</li>
+    </ul></li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the fixed-price offer. The dealer sends a quantity, a price and a reply time. The server checks that enough quantity is left and that the minimum order is met, saves the offer and notifies the farmer. The farmer has two paths: accept, which creates a deal and reduces the remaining quantity; or counter once, and if the dealer accepts the counter, the deal is created."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: What if the farmer never answers?</span><br>Every offer has a reply time. If the farmer does not answer in time, the background timer marks the offer expired automatically. We left that path off the slide to keep it simple.</div>
+<div class="qa"><span class="qq">Q: Why only one counter-offer?</span><br>To stop endless bargaining. One round keeps the sale fast, which matters for perishable produce.</div>
+<div class="qa"><span class="qq">Q: Can one listing give many deals?</span><br>Yes. In fixed-price mode several dealers can each buy part of the quantity; that is why Listing to Deal is one-to-many.</div></div>
+
+<!-- ---------- Transport -->
+<h1 class="newpage">৪.৬ Sequence: Transport Booking <span class="pill">Slide 29</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-transport.png" style="max-height:118mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Transport provider <b>গাড়ি, দাম আর pickup time</b> দিয়ে offer পাঠায় → server check করে: গাড়ির <b>capacity</b> যথেষ্ট কিনা, <b>facility</b> মেলে কিনা (যেমন refrigerated), ওই সময়ে গাড়ি <b>ফাঁকা</b> কিনা।</li>
+  <li><b>alt [does not fit or is busy]</b> → <code>409</code> + কারণ। <b>[fits]</b> → offer save, dealer-কে notify।</li>
+  <li>Dealer offer গুলো তুলনা করে → <b>alt</b>:
+    <ul>
+      <li><b>[choose an offer]</b> → server <b>deal lock</b> করে, গাড়ি <b>book</b> করে, <b>বাকি offer বন্ধ</b> করে → <b>pickup আর delivery code</b> বানায় → "Transport confirmed"।</li>
+      <li><b>[send one counter-price]</b> → কম দাম পাঠায় → counter <b>২ ঘণ্টা</b> অপেক্ষা করে, transporter-কে notify → transporter accept করলে counter দামে book, code তৈরি।</li>
+    </ul></li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is transport booking. A transport provider offers one vehicle with a price and a pickup time. The server checks the vehicle's capacity, its facility such as refrigeration, and that it is free at that time; if not, it returns 409 with the reason. The dealer compares the offers. Choosing one makes the server lock the deal, book the vehicle, close the other offers and make the pickup and delivery codes. Or the dealer sends one lower counter-price, which waits two hours, and if the provider accepts, the vehicle is booked at that price."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why lock the deal here?</span><br>So that two transport offers cannot be accepted for the same deal at the same moment; only one vehicle gets booked.</div>
+<div class="qa"><span class="qq">Q: Why check if the vehicle is free?</span><br>One vehicle cannot be in two places at once; the server refuses an offer that overlaps another booked trip.</div></div>
+
+<!-- ---------- Handover -->
+<h1 class="newpage">৪.৭ Sequence: Pickup and Delivery <span class="pill">Slide 30</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-handover.png" style="max-height:98mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Farmer driver-কে মুখে <b>pickup code</b> বলে → driver code দেয় → <code>POST /trips/:id/pickup</code> → server deal, code আর চেষ্টার সংখ্যা পড়ে।</li>
+  <li><b>alt [wrong code]</b> → চেষ্টা গোনে (<b>সর্বোচ্চ ৫</b>) → <code>400</code> → বাকি চেষ্টা দেখায়। <b>[correct code]</b> → <b>IN_TRANSIT</b>, farmer আর dealer দুজনকে notify।</li>
+  <li>গন্তব্যে dealer driver-কে <b>delivery code</b> বলে → driver দেয় → <code>POST /trips/:id/deliver</code> → <b>alt [wrong]</b> → <code>400</code>; <b>[correct]</b> → <b>COMPLETED</b>, সবাইকে notify → trip শেষ।</li>
+</ol></div>
+<div class="box story"><div class="h">🟡 গল্পে বোঝো</div>
+<p>অনলাইনে কেনা জিনিস হাতে পেলে delivery-ম্যানকে OTP বলো, মনে আছে? এখানেও তাই। Farmer-এর code প্রমাণ করে driver সত্যিই মাল তুলেছে; dealer-এর code প্রমাণ করে মাল সত্যিই পৌঁছেছে। পরে কেউ "পাইনি" বললে record আছে।</p></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the pickup and delivery handover. The farmer tells the driver the pickup code, and the driver enters it. A wrong code is counted, with at most five tries; the right code moves the deal to in transit and notifies both sides. At the destination the dealer gives the delivery code, and when the driver enters it correctly the deal is completed. The two codes prove who handed over the produce and when."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why codes and not just a "Picked up" button?</span><br>A button can be pressed without the other person. Only the farmer (or the dealer) knows the code, so entering it proves the handover happened in front of them.</div>
+<div class="qa"><span class="qq">Q: Why at most five tries?</span><br>To stop the driver from guessing the code by trial and error.</div></div>
+
+<!-- ---------- Failure -->
+<h1 class="newpage">৪.৮ Sequence: Delivery Failure and Emergency Sale <span class="pill">Slide 31</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/seq-failure.png" style="max-height:84mm"></div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>পথে গাড়ি আটকে গেলে driver report করে: <b>কারণ, ছবি, কত kg এখনো ভালো</b> → <code>POST /trips/:id/failure</code> → server failure save করে, deal <b>FAILURE_REQUESTED</b>, admin-দের notify।</li>
+  <li>Admin "Delivery failures" খোলে → <b>alt</b>:
+    <ul>
+      <li><b>[reject]</b> → কারণসহ → deal আবার <b>IN_TRANSIT</b>, driver-কে জানায় (চালিয়ে যাও)।</li>
+      <li><b>[approve]</b> → deal <b>FAILED</b>, farmer আর dealer-কে notify → farmer emergency sale-এর <b>সময় আর দাম কমানো</b> ঠিক করে → <code>POST /emergency/deal/:id/start</code> → <b>আটকে থাকা গাড়ির upazila-তে</b> emergency listing → Timer: <b>১ ঘণ্টায় bid না এলে এলাকা বড় করে</b> → Timer: সময় শেষে <b>সর্বোচ্চ bid জেতে, নতুন deal</b>।</li>
+    </ul></li>
+</ol></div>
+<div class="box story"><div class="h">🟡 গল্পে বোঝো</div>
+<p>পথে ট্রাক নষ্ট হলে আম পচতে শুরু করবে। আসল dealer-এর কাছে আর সময়মতো পৌঁছানো যাবে না। তাই ট্রাক যেখানে আটকে আছে, তার কাছের dealer-দের কাছে একটু কম দামে দ্রুত বিক্রি: নষ্ট হওয়ার আগেই। কৃষক কিছু টাকা কম পায়, কিন্তু সব হারায় না। এটাই আমাদের post-harvest loss কমানোর উত্তর।</p></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the delivery failure and emergency sale. If the vehicle gets stuck, the driver reports the reason, a photo and how many kilograms are still usable; the deal becomes failure requested and the admins are notified. An admin either rejects it, and the trip continues, or approves it; then the deal fails and the farmer sets the duration and price drop for an emergency sale. It opens in the upazila where the vehicle is stuck. If there are no bids within one hour, the timer widens the area, and when the time ends the highest bid wins and a new deal is created."</div></div>
+<div class="box trap"><div class="h">⚠️ ফাঁদ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Why does an admin have to approve the failure?</span><br>To stop misuse: a driver could fake a breakdown to escape a trip. The reason and photo let the admin check first.</div>
+<div class="qa"><span class="qq">Q: Why sell in the upazila where the vehicle is stuck?</span><br>The produce is perishable. Nearby dealers can collect it fastest, so less of it is wasted.</div></div>
+
+<!-- ============================================================ 5. CLASS -->
+<div class="land">
+<h1>৫. Class Diagram <span class="pill">Slide 32</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/class-diagram.png"></div>
+</div>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>Class diagram হলো system-এর <b>নকশা (blueprint)</b>: কোন কোন class আছে, প্রতিটার কী data (<b>attribute</b>) আর কী কাজ (<b>operation</b>), আর class গুলোর মধ্যে <b>সম্পর্ক</b> কী। এটা structural diagram: সময় বা ক্রম দেখায় না, গঠন দেখায়। আমাদের <b>১৪টা class</b>: attribute এসেছে Prisma schema থেকে, operation এসেছে API route আর service থেকে।</p></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<ul>
+  <li><b>বাক্সের ৩ ভাগ:</b> উপরে নাম (নীল), মাঝে attribute (<code>- name: Type</code>), নিচে operation (<code>+ name()</code>)।</li>
+  <li><b><code>-</code> = private</b> (বাইরে থেকে সরাসরি ছোঁয়া যায় না), <b><code>+</code> = public</b> (বাইরে থেকে ডাকা যায়)।</li>
+  <li><b>△ ফাঁপা ত্রিভুজ তীর (User-এর দিকে)</b> = generalization বা inheritance: Farmer, Dealer, TransportProvider, Admin সবাই <b>"is a" User</b>। User-এর সব attribute আর operation (login, resetPassword…) তারা পায়, সাথে নিজেদের extra।</li>
+  <li><b>সাধারণ লাইন</b> = association। লাইনের পাশে ইটালিক শব্দ (creates, places, sends, owns, decides, writes, about) সম্পর্কের নাম।</li>
+  <li><b>লাইনের দুই মাথার সংখ্যা = multiplicity:</b> <code>1</code> = ঠিক একটা, <code>0..1</code> = শূন্য বা একটা, <code>0..*</code> = শূন্য বা অনেক।</li>
+  <li>লাইন অন্য লাইনের উপর দিয়ে গেলে ছোট <b>বাঁক (jump arc)</b>: মানে শুধু পার হয়েছে, যুক্ত না।</li>
+  <li><b>Layout:</b> উপরে User; মাঝের সারিতে ৪ role + Product + Review; <b>নিচের সারিতে ব্যবসার ধারা বাম থেকে ডানে</b>: Listing → Bid / Offer → Deal → TransportOffer → Vehicle → DeliveryFailure, ঠিক বাস্তবের ক্রমে।</li>
+</ul></div>
+
+<table>
+  <tr><th style="width:40%">সম্পর্ক</th><th>এভাবে পড়ো</th></tr>
+  <tr><td>Farmer <b>1</b> —creates— <b>0..*</b> Listing</td><td>একজন farmer শূন্য বা অনেক listing বানায়; প্রতিটা listing ঠিক একজন farmer-এর</td></tr>
+  <tr><td>Dealer <b>1</b> —places— <b>0..*</b> Bid</td><td>একজন dealer অনেক bid দিতে পারে</td></tr>
+  <tr><td>Dealer <b>1</b> —sends— <b>0..*</b> Offer</td><td>একজন dealer অনেক offer পাঠাতে পারে</td></tr>
+  <tr><td>Listing <b>1</b> — <b>0..*</b> Bid / Offer / Deal</td><td>একটা listing-এ অনেক bid, অনেক offer, আর অনেক deal (fixed-price-এ কয়েকজন dealer অংশ কিনতে পারে)</td></tr>
+  <tr><td>Product <b>0..1</b> — <b>0..*</b> Listing</td><td>listing তালিকার product হতে পারে, নাও হতে পারে (farmer নিজের নাম লিখলে)</td></tr>
+  <tr><td>Offer <b>0..1</b> — <b>0..1</b> Deal</td><td>একটা offer থেকে বড়জোর একটা deal; bidding-এর deal-এর কোনো offer নেই</td></tr>
+  <tr><td>Deal <b>1</b> — <b>0..*</b> TransportOffer</td><td>একটা deal-এ অনেক transport offer আসে</td></tr>
+  <tr><td>TransportOffer <b>0..*</b> — <b>1</b> Vehicle</td><td>প্রতিটা transport offer ঠিক একটা গাড়ির জন্য</td></tr>
+  <tr><td>TransportProvider <b>1</b> —owns / sends— <b>0..*</b></td><td>একজন provider-এর অনেক গাড়ি, অনেক transport offer</td></tr>
+  <tr><td>Deal <b>1</b> — <b>0..*</b> DeliveryFailure</td><td>একটা deal-এ failure report হতে পারে</td></tr>
+  <tr><td>Admin <b>0..1</b> —decides— <b>0..*</b> DeliveryFailure</td><td>একটা failure-এর সিদ্ধান্ত বড়জোর একজন admin নেয় (সিদ্ধান্তের আগে কেউ না, তাই 0)</td></tr>
+  <tr><td>User <b>1</b> —writes— <b>0..*</b> Review —about— <b>1</b> Deal</td><td>review সবসময় একটা deal নিয়ে: শুধু সত্যিকারের লেনদেনের পরেই rating দেওয়া যায়</td></tr>
+</table>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: গাড়ির ছাঁচ</div>
+<p>সব গাড়িতেই চাকা, ইঞ্জিন, স্টিয়ারিং আছে; সব গাড়িই চলে আর থামে। এটা "গাড়ি" নামের <b>ছাঁচ</b> (parent class)। ট্রাক সেই ছাঁচ থেকে বানানো, শুধু বাড়তি মালের ডালা যোগ করা (child class)। ঠিক তেমনি User হলো ছাঁচ: সবার নাম, ফোন, password আছে, সবাই login করে। Farmer সেই ছাঁচ থেকে, সাথে village; Dealer-এর সাথে businessName আর placeBid()।</p></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the class diagram, the domain model of FreshNest. User is the parent class with the common data, such as phone, password hash, role and status, and common operations like login and reset password. Farmer, Dealer, Transport Provider and Admin inherit from User, shown by the hollow triangle. The bottom row follows the business flow from left to right: a farmer creates a Listing, dealers place Bids or send Offers, a Deal is made, transport providers send TransportOffers for their Vehicles, and a DeliveryFailure can be reported on a deal and decided by an admin. The numbers on the lines are multiplicities; for example, one listing can have many bids, and one offer leads to at most one deal."</div></div>
+
+<div class="box trap"><div class="h">⚠️ Examiner যা জিজ্ঞেস করতে পারে</div>
+<div class="qa"><span class="qq">Q: The class diagram has five user classes, but the ER diagram has one User table. Why?</span><br>The class diagram is the logical model. In the database we used single-table inheritance: one User table with a role column, and the role-specific columns, like village, businessName or isSuperAdmin, are simply empty for other roles. One table keeps login simple, and every Bid, Deal or Review just points to one user id.</div>
+<div class="qa"><span class="qq">Q: What is the difference between association, aggregation and composition?</span><br>Association is a plain link. Aggregation (hollow diamond) is whole and part where the part can live alone, like a provider and its vehicles. Composition (filled diamond) means the part dies with the whole, like the bids of a listing. We drew plain associations to keep it simple; Listing to Bid could be drawn as composition.</div>
+<div class="qa"><span class="qq">Q: Where are these operations in the code?</span><br>They map to API routes and services: placeBid() is POST /api/market/:id/bid, confirmPickup(code) is POST /trips/:id/pickup, and closeBidding() is done by the background timer.</div>
+<div class="qa"><span class="qq">Q: What are Role, UserStatus and DealStatus?</span><br>Enums: a fixed list of allowed values. Role is FARMER, DEALER, TRANSPORTER or ADMIN. A deal goes AWAITING_TRANSPORT → TRANSPORT_CONFIRMED → IN_TRANSIT → COMPLETED, or FAILURE_REQUESTED → FAILED, or CANCELLED.</div>
+<div class="qa"><span class="qq">Q: Why private attributes and public operations?</span><br>Encapsulation: data changes only through operations that check the rules; for example, a deal can only be completed with the right delivery code.</div></div>
+
+<div class="one">Class = blueprint। <b>△ = is-a</b> (inheritance), লাইন = সম্পর্ক, <b>1 / 0..1 / 0..*</b> = কয়টা। নিচের সারি = Listing থেকে DeliveryFailure, ব্যবসার ধারা।</div>
+
+<!-- ============================================================ 6. ER -->
+<div class="land">
+<h1>৬. ER Diagram <span class="pill">Slide 33</span></h1>
+<div class="fig"><img src="../presentation/diagrams-full/er-diagram.png"></div>
+</div>
+
+<div class="box what"><div class="h">🔷 এটা কী</div>
+<p>ER (Entity–Relationship) diagram দেখায় <b>database আসলে কীভাবে সাজানো</b>: ২২টা table (entity), প্রতিটার column আর type, কোন column key, আর table গুলো কীভাবে যুক্ত (relationship)। এটা সরাসরি আমাদের <b>Prisma schema থেকে আঁকা</b>, তাই code-এর সাথে পুরো মেলে। Database: PostgreSQL।</p></div>
+
+<div class="box how"><div class="h">👀 কীভাবে পড়বে</div>
+<ul>
+  <li>প্রতিটা বাক্স একটা <b>table</b>; নীল মাথায় নাম; প্রতি সারিতে column নাম আর type (text, int, decimal, bool, timestamp, json, বা enum যেমন Role)।</li>
+  <li>বাম পাশে key: <b>PK</b> = primary key, প্রতিটা row-এর অনন্য পরিচয় (id)। <b>FK</b> = foreign key, অন্য table-এর PK-কে নির্দেশ করে (যেমন <code>Bid.listingId → Listing.id</code>)। <b>UK</b> = unique, একই মান দুবার হতে পারে না (যেমন <code>User.phone</code>, <code>Vehicle.regNo</code>)।</li>
+  <li><b>লাইনের মাথার চিহ্ন (crow's foot):</b> <code>||</code> = ঠিক একটা · <code>o|</code> = শূন্য বা একটা · <b>কাকের পা</b> = অনেক।</li>
+  <li><b>ড্যাশ লাইন = many-to-many</b> (Prisma একটা লুকানো join table বানায়): Listing ↔ District / Upazila (farmer যে জেলা বা উপজেলা target করে), আর District / Upazila-র নিজের সাথে "neighbours" সম্পর্ক।</li>
+  <li>লাইন অনেক, তাই একটা একটা করে পড়ো: <b>FK column থেকে লাইন ধরে PK-তে যাও</b>।</li>
+</ul></div>
+
+<table>
+  <tr><th style="width:12%">কলাম</th><th style="width:44%">Table</th><th>কাজ</th></tr>
+  <tr><td>১ (বাম)</td><td>District, Upazila, Product, Setting, Company, CaseLock</td><td>জায়গা, product তালিকা, settings, sponsor company, admin-এর case lock</td></tr>
+  <tr><td>২</td><td>User, PasswordReset, Notification</td><td>সব user (৪ role এক table-এ), reset code, notification</td></tr>
+  <tr><td>৩</td><td>VerificationDoc, AdminLog, Announcement, Report</td><td>কাগজপত্র, admin-এর কাজের log, ঘোষণা, user report</td></tr>
+  <tr><td>৪</td><td>Listing, Bid</td><td>বিক্রির listing আর নিলামের দর</td></tr>
+  <tr><td>৫</td><td>Offer, Review, CancelRequest</td><td>fixed-price offer, rating, cancel অনুরোধ</td></tr>
+  <tr><td>৬</td><td>Deal, Vehicle</td><td>চুক্তি আর গাড়ি</td></tr>
+  <tr><td>৭ (ডান)</td><td>TransportOffer, DeliveryFailure</td><td>পরিবহনের offer আর পথের failure</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:30%">সম্পর্ক</th><th style="width:30%">FK কোথায়</th><th>ধরন</th></tr>
+  <tr><td>User → Listing</td><td>Listing.farmerId</td><td>1 : many</td></tr>
+  <tr><td>Listing → Bid / Offer / Deal</td><td>Bid.listingId, Offer.listingId, Deal.listingId</td><td>1 : many</td></tr>
+  <tr><td>Offer → Deal</td><td>Deal.offerId (<b>FK + UK</b>)</td><td>1 : 0..1 (UK, তাই একটা offer থেকে একটাই deal)</td></tr>
+  <tr><td>Deal → TransportOffer</td><td>TransportOffer.dealId</td><td>1 : many</td></tr>
+  <tr><td>Vehicle → TransportOffer</td><td>TransportOffer.vehicleId</td><td>1 : many</td></tr>
+  <tr><td>User → Vehicle</td><td>Vehicle.ownerId</td><td>1 : many</td></tr>
+  <tr><td>Deal → DeliveryFailure</td><td>DeliveryFailure.dealId</td><td>1 : many</td></tr>
+  <tr><td>DeliveryFailure → Listing</td><td>Listing.failureId (<b>FK + UK</b>)</td><td>1 : 0..1 (একটা failure থেকে একটাই emergency listing)</td></tr>
+  <tr><td>User → Review (দুবার)</td><td>Review.fromId, Review.toId</td><td>কে দিল, কাকে দিল</td></tr>
+  <tr><td>District → Upazila</td><td>Upazila.districtId</td><td>1 : many</td></tr>
+  <tr><td>Listing ↔ District / Upazila</td><td>লুকানো join table (ড্যাশ লাইন)</td><td>many : many</td></tr>
+</table>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: গুদামের খাতা</div>
+<p>প্রতিটা table একটা আলাদা খাতা; প্রতিটা পাতার একটা নম্বর (<b>PK</b>)। Bid-এর খাতায় লেখা থাকে "listing নম্বর FN-1058" (<b>FK</b>): পুরো listing আবার লেখা হয় না, শুধু নম্বর। তাই একই তথ্য দুই জায়গায় লিখতে হয় না, আর এক জায়গায় বদলালেই সব জায়গায় ঠিক থাকে। এটাই <b>normalization</b>। আর ভুল নম্বর লিখলে database মানে না (<b>referential integrity</b>)।</p></div>
+
+<div class="box say"><div class="h">🎤 Board-কে বলো</div><div class="en">
+"This is the ER diagram of our PostgreSQL database. It was drawn from the Prisma schema, so it matches the code exactly. It has 22 tables. PK marks the primary key, FK a foreign key and UK a unique column, like the user's phone. The lines use crow's foot notation: two bars mean exactly one, a circle means optional, and the crow's foot means many. The core chain runs from the middle to the right: a User creates Listings; a Listing has many Bids, Offers and Deals; a Deal has many TransportOffers, each for one Vehicle, and can have a DeliveryFailure, which can create one emergency Listing. The dashed lines are many-to-many links, such as the districts a listing targets."</div></div>
+
+<div class="box trap"><div class="h">⚠️ Examiner যা জিজ্ঞেস করতে পারে</div>
+<div class="qa"><span class="qq">Q: Is your database normalized?</span><br>Yes, mostly to third normal form: each fact is stored once and linked by foreign keys; a bid stores only the listingId. A few copies are on purpose: a Deal stores the agreed price, because the listing price can change later, so that is history, not duplication; and a Deal stores farmerId and dealerId for fast access checks.</div>
+<div class="qa"><span class="qq">Q: Why are some ids text and some int?</span><br>Users, listings and deals use text ids (cuid), which cannot be guessed. Districts, upazilas and products are fixed reference data loaded from a list, so they use simple int ids. Listings and deals also have a short int code for people to read, like FN-1058.</div>
+<div class="qa"><span class="qq">Q: How is a many-to-many relationship stored?</span><br>With a join table that holds two foreign keys. Prisma creates it for us, for example between Listing and District.</div>
+<div class="qa"><span class="qq">Q: What does a foreign key protect?</span><br>Referential integrity: the database refuses, for example, a bid for a listing that does not exist.</div>
+<div class="qa"><span class="qq">Q: Why is the phone unique?</span><br>The phone number is the login id. Two accounts with one phone would break login and password reset.</div>
+<div class="qa"><span class="qq">Q: What are Setting and CaseLock for?</span><br>Setting stores admin settings as key and JSON value. CaseLock makes sure only one admin works on a case at a time; the lock is released after 15 minutes of no activity.</div></div>
+
+<div class="one">ER = database-এর খাতা: <b>২২ table</b>, PK = পরিচয়, FK = অন্য table-এর দিকে নির্দেশ, UK = দ্বিতীয়বার হবে না, <b>কাকের পা = অনেক</b>, ড্যাশ = many-to-many।</div>
+
+<!-- ============================================================ 7. DIFFERENCES -->
+<h1 class="newpage">৭. এক নজরে পার্থক্য <span class="pill">সবচেয়ে বেশি জিজ্ঞেস করা হয়</span></h1>
+
+<table>
+  <tr><th style="width:24%">জোড়া</th><th>পার্থক্য</th></tr>
+  <tr><td><b>Use case vs Activity</b></td><td>Use case = <b>কী</b> করা যায় (তালিকা, ক্রম নেই)। Activity = <b>কীভাবে</b> হয় (ধাপ, সিদ্ধান্ত, ক্রম)।</td></tr>
+  <tr><td><b>Activity vs Sequence</b></td><td>Activity = একটা role-এর পুরো কাজের ধারা। Sequence = একটা feature-এ অংশগুলোর (user, web app, server, database) মধ্যে message, সময়ের ক্রমে, API সহ।</td></tr>
+  <tr><td><b>Class vs ER</b></td><td>Class = program-এর design: method আছে, inheritance আছে। ER = database storage: table, column type, PK/FK আছে, method নেই।</td></tr>
+  <tr><td><b>Use case vs FR</b></td><td>FR হলো লেখা বাক্য ("The system shall…"); use case diagram তার ছবি।</td></tr>
+  <tr><td><b>Static vs Dynamic</b></td><td>Class, ER = static (গঠন, সময় নেই)। Use case, Activity, Sequence = dynamic (আচরণ)।</td></tr>
+</table>
+
+<div class="box story"><div class="h">🟡 একটা feature, পাঁচটা diagram: "Open bidding"</div>
+<p>একই জিনিস পাঁচ দিক থেকে দেখলে পার্থক্যটা পরিষ্কার হয়:</p>
+<table>
+  <tr><th style="width:18%">Diagram</th><th>Open bidding সেখানে কীভাবে দেখায়</th></tr>
+  <tr><td>Use case</td><td>Dealer ── "Place bid or Buy Now"</td></tr>
+  <tr><td>Activity (Dealer)</td><td>◇ Selling mode? → Open bidding → Bid on the whole lot → Highest bid wins → ◇ Deal made?</td></tr>
+  <tr><td>Sequence</td><td>Dealer → Web App → <code>POST /api/market/:id/bid</code> → Server → lock listing → Database → alt [too low] / [valid bid]</td></tr>
+  <tr><td>Class</td><td>Dealer <b>1</b> —places— <b>0..*</b> Bid; Listing <b>1</b> — <b>0..*</b> Bid; Dealer + placeBid()</td></tr>
+  <tr><td>ER</td><td>Bid table: PK id, FK listingId, FK dealerId, pricePerKg decimal, createdAt timestamp</td></tr>
+</table>
+<p>মানে পাঁচটা diagram <b>একই system-কে পাঁচ দিক থেকে</b> দেখায়: কে কী করে → কোন ধাপে → কে কাকে message দেয় → program-এ কী class → database-এ কী table।</p></div>
+
+<div class="box trap"><div class="h">⚠️ Diagram নিয়ে সাধারণ প্রশ্ন</div>
+<div class="qa"><span class="qq">Q: Which tool did you use for the diagrams?</span><br>draw.io (diagrams.net). The ER and class diagrams were built from our Prisma schema, so they match the real database.</div>
+<div class="qa"><span class="qq">Q: Which diagrams did you make first?</span><br>The use case and activity diagrams came first, in requirement analysis. The ER diagram came in the design phase. The sequence and class diagrams were finalised from the working code, so they show the real API routes.</div>
+<div class="qa"><span class="qq">Q: Why four activity diagrams?</span><br>One per role, so each user's whole journey fits on one page and is easy to follow.</div>
+<div class="qa"><span class="qq">Q: Why sequence diagrams for only eight functions?</span><br>They cover the core flows: login, registration, password reset, bidding, offer, transport, handover and failure. The other features follow the same request, check, save and reply pattern.</div>
+<div class="qa"><span class="qq">Q: Can you show this diagram in the running system?</span><br>Yes. For example, the bidding sequence is what happens when a dealer bids on the live site; the listing updates for everyone without a refresh.</div></div>
+
+<!-- ============================================================ 8. CHEAT SHEET -->
+<h1 class="newpage">৮. শেষ মুহূর্তের cheat sheet</h1>
+<table>
+  <tr><th style="width:8%">Slide</th><th style="width:18%">Diagram</th><th>১ লাইনে বলো</th></tr>
+  <tr><td>9</td><td>Gantt</td><td>Eight phases, March to November 2026, incremental, eight milestones; live with the APK on 26 November.</td></tr>
+  <tr><td>19</td><td>Use case</td><td>Four actors, 36 use cases, seven shared in the middle, three includes (always) and three extends (only under a condition).</td></tr>
+  <tr><td>20</td><td>Activity: Farmer</td><td>Register (no verification) → listing with suggested scope → bidding or own price → pickup code → emergency sale if failed → rate.</td></tr>
+  <tr><td>21</td><td>Activity: Dealer</td><td>Pending until documents approved → market nearest first → bid or offer → choose or counter transport → delivery code → rate.</td></tr>
+  <tr><td>22</td><td>Activity: Transport</td><td>Documents and each vehicle approved → only fitting deals → offer → pickup code (5 tries) → delivery code, or failure report. Two end nodes.</td></tr>
+  <tr><td>23</td><td>Activity: Admin</td><td>Role check → verify → delivery failures → cancellations and reports → analytics and announcements.</td></tr>
+  <tr><td>24</td><td>Login</td><td>Find by phone → bcrypt check → JWT for 7 days in an httpOnly cookie → 401 if wrong.</td></tr>
+  <tr><td>25</td><td>Registration</td><td>409 if phone used → PENDING → private documents → admin approves (ACTIVE) or rejects / asks re-upload; logged.</td></tr>
+  <tr><td>26</td><td>Password reset</td><td>Hashed one-time code with expiry → SMS by BulkSMSBD → tries counted → new password hash.</td></tr>
+  <tr><td>27</td><td>Bidding</td><td>Row lock FOR UPDATE → minimum bid check → Socket.IO live → timer every 5 s: SOLD + deal, or NO_SALE.</td></tr>
+  <tr><td>28</td><td>Offer</td><td>Quantity and minimum check → farmer accepts or counters once.</td></tr>
+  <tr><td>29</td><td>Transport</td><td>Capacity, facility, free time → 409 if not → dealer chooses (lock, book, codes) or one counter (2 hours).</td></tr>
+  <tr><td>30</td><td>Handover</td><td>Pickup code → IN_TRANSIT; delivery code → COMPLETED; at most 5 tries.</td></tr>
+  <tr><td>31</td><td>Failure</td><td>Driver reports → admin approves → farmer sets emergency sale in the stuck upazila → widen after 1 hour → new deal.</td></tr>
+  <tr><td>32</td><td>Class</td><td>14 classes; User is the parent of 4 roles; Listing → Bid/Offer → Deal → TransportOffer → Vehicle → DeliveryFailure.</td></tr>
+  <tr><td>33</td><td>ER</td><td>22 PostgreSQL tables from Prisma; PK/FK/UK; crow's foot; dashed = many-to-many; one User table with a role column.</td></tr>
+</table>
+
+<table>
+  <tr><th>Symbol মনে রাখো</th><th>মানে</th></tr>
+  <tr><td>● / ◉ / ◇ / lane</td><td>শুরু / শেষ / সিদ্ধান্ত / কে করে (Activity)</td></tr>
+  <tr><td>──► / - - -&gt; / alt [guard]</td><td>request / reply / if-else (Sequence)</td></tr>
+  <tr><td>«include» / «extend»</td><td>সবসময় চলে / শুধু শর্তে চলে, তীর উল্টো দিকে (Use case)</td></tr>
+  <tr><td>△ / 1, 0..1, 0..* / − +</td><td>inheritance / কয়টা / private, public (Class)</td></tr>
+  <tr><td>PK / FK / UK / কাকের পা / ড্যাশ</td><td>পরিচয় / অন্য table-এ নির্দেশ / একবারই / অনেক / many-to-many (ER)</td></tr>
+</table>
+
+<div class="one">প্রতিটা diagram-এ: <b>এটা কী → কীভাবে পড়তে হয় → একটা পথ দেখাও</b>। আত্মবিশ্বাস নিয়ে আঙুল দিয়ে পথ ধরে বলো। Good luck! 🌱</div>
+
+</body>
+</html>

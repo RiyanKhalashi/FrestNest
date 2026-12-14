@@ -1,0 +1,80 @@
+<div class="cover">
+  <div class="big">FreshNest<br>Defense Preparation</div>
+  <div class="mid">পুরো Technical বোঝাপড়া, বাংলায়, আসল কোড দেখে</div>
+  <div class="meta">Defense: ১৩ ডিসেম্বর ২০২৬ · Next.js + Express + PostgreSQL (Prisma) · live: freshnest-bd.vercel.app</div>
+</div>
+
+<div class="note" style="margin-top:14mm"><b>এই গাইড কীভাবে বানানো:</b> তোমার বন্ধুর prompt-এর 14টা section FreshNest-এর জন্য সাজানো হয়েছে। প্রতিটা কথা FreshNest-এর source code খুলে মিলিয়ে লেখা (file path সহ)। যেটা FreshNest-এ <b>নেই</b>, সেটা পরিষ্কার করে “নেই” লেখা আছে। এভাবে examiner-এর সামনে ভুল কিছু বলার ঝুঁকি থাকে না।</div>
+
+<h2>আজ রাতে কীভাবে পড়বে</h2>
+<ol>
+  <li><b>প্রথমে ৩০ মিনিট:</b> Section 0 (ভুল ধারণা), Section 1 (এক পাতায় প্রজেক্ট), শেষের Revision Sheet।</li>
+  <li><b>তারপর ১ ঘণ্টা:</b> Section 3 (architecture + একটা request-এর পুরো যাত্রা), Section 8 (business workflow + delivery failure)।</li>
+  <li><b>তারপর:</b> Q&amp;A-এর সবুজ “বলো” লাইনগুলো জোরে বলে practice করো। প্রতিটা উত্তর শেষে FreshNest-এর একটা উদাহরণ দাও।</li>
+  <li><b>শেষে:</b> Top 20 tricky প্রশ্ন আর Section 12 (না জানলে কী বলবে)।</li>
+</ol>
+
+<h2>সূচিপত্র</h2>
+<div class="toc">
+  <div><span>0</span>বন্ধুর prompt বনাম FreshNest (ভুল ধারণা ঠিক করা)</div>
+  <div><span>1</span>এক পাতায় FreshNest</div>
+  <div><span>2</span>প্রতিটা Technology: কী, কেন, কোথায়</div>
+  <div><span>3</span>System Architecture + Request-এর যাত্রা</div>
+  <div><span>4</span>Frontend Architecture (Next.js + React)</div>
+  <div><span>5</span>Backend Architecture (Node + Express)</div>
+  <div><span>6</span>Database ও ERD</div>
+  <div><span>7</span>Authentication, Authorization ও Security</div>
+  <div><span>8</span>Business Workflow + Delivery Failure</div>
+  <div><span>9</span>Computer Science-এর মূল ধারণা</div>
+  <div><span>10</span>সবচেয়ে জরুরি 20টা file (code সহ)</div>
+  <div><span>11</span>Examiner-এর 88টা প্রশ্ন ও উত্তর</div>
+  <div><span>12</span>না জানলে কীভাবে উত্তর দেবে</div>
+  <div><span>13</span>Final Pack: Top 30, Top 20 tricky, Revision Sheet</div>
+  <div><span>14</span>Mock defense কীভাবে হবে</div>
+</div>
+
+<h1 class="newpage"><span>0</span>বন্ধুর prompt বনাম FreshNest-এর আসল কোড</h1>
+<p>Prompt-টা অন্য একটা প্রজেক্টের জন্য লেখা। নিচের জিনিসগুলো FreshNest-এ <b>নেই বা অন্যভাবে আছে</b>। Examiner এগুলো জিজ্ঞেস করলে ডান কলামের মতো বলবে।</p>
+<table>
+  <tr><th style="width:22%">Prompt-এ যা লেখা</th><th style="width:38%">FreshNest-এ আসলে যা আছে</th><th>জিজ্ঞেস করলে যা বলবে</th></tr>
+  <tr><td>React + <b>Vite</b></td><td><b>Next.js 16</b> (App Router) + React 19। Vite নেই, Next.js নিজেই dev server আর build চালায়।</td><td>“React-এর উপরে Next.js framework নিয়েছি, কারণ এতে file-based routing, build, font optimization আর API proxy (rewrites) একসাথে পাওয়া যায়।”</td></tr>
+  <tr><td><b>MySQL</b></td><td><b>PostgreSQL 18</b> (নিজের PC-তে) আর <b>Neon PostgreSQL</b> (online, Singapore)। Prisma ORM দিয়ে ব্যবহার।</td><td>“PostgreSQL নিয়েছি কারণ এতে transaction আর row lock (<code>SELECT … FOR UPDATE</code>) শক্তিশালী, bidding-এ দুইজন একসাথে bid করলেও ভুল হয় না।”</td></tr>
+  <tr><td><b>AuthProvider</b></td><td><code>SessionProvider</code> + <code>useSession()</code> hook (<code>components/layout/Session.tsx</code>)</td><td>“Login করা user-এর তথ্য React Context-এ রাখি, নাম SessionProvider।”</td></tr>
+  <tr><td><b>AppDataProvider</b></td><td><b>নেই।</b> প্রতিটা page নিজের data নিজে <code>api()</code> দিয়ে আনে। Global context মাত্র দুটো: Session আর Toast।</td><td>“সব data একটা global store-এ রাখিনি; প্রতিটা page দরকার মতো API থেকে আনে, তাই data সবসময় fresh থাকে।”</td></tr>
+  <tr><td><b>DEMO_MODE_ENABLED</b></td><td><b>নেই।</b> Demo-র জন্য আছে seed data আর Admin-এর “simple mode” (কম page দেখায়)।</td><td>“আলাদা demo mode নেই; আসল database-এ seed data দিয়ে demo করি।”</td></tr>
+  <tr><td><b>React Router</b></td><td><b>নেই।</b> Next.js-এর file-based routing: <code>app/dealer/market/page.tsx</code> মানেই <code>/dealer/market</code>।</td><td>“Folder-ই route। আলাদা router library লাগে না।”</td></tr>
+  <tr><td><b>Controllers</b> (MVC)</td><td>আলাদা <code>controllers/</code> folder নেই। <code>routes/*.ts</code>-এর handler function-ই controller-এর কাজ করে; business rule থাকে <code>services/*.ts</code>-এ; Model হলো Prisma schema।</td><td>“Pattern-টা হলো Routes → Services → Prisma। MVC-র সাথে মেলালে route handler = Controller, Prisma = Model, Next.js = View।”</td></tr>
+  <tr><td>Failure-এর পর <b>farmer নতুন deal বানায়</b>, dealer <b>offer</b> দেয়</td><td>Farmer নতুন deal বানায় না। Farmer <b>emergency sale</b> শুরু করে (কত ঘণ্টা, কত % দাম কমবে)। Dealer-রা <b>bid</b> করে; সময় শেষে সবচেয়ে বড় bid নিজে থেকেই <code>EMERGENCY</code> deal হয়।</td><td>Section 8-এর failure flow দেখো।</td></tr>
+  <tr><td>Delivery <b>tracking</b></td><td>GPS বা live map <b>নেই</b>। Tracking হয় deal-এর status (<code>TRANSPORT_CONFIRMED → IN_TRANSIT → COMPLETED</code>), pickup/delivery code আর realtime notification দিয়ে।</td><td>“GPS future work। এখন code দিয়ে প্রমাণ হয় মাল তোলা আর পৌঁছানো হয়েছে।”</td></tr>
+  <tr><td>Payment</td><td>Online payment gateway <b>নেই</b>। টাকার লেনদেন platform-এর বাইরে হয়।</td><td>“bKash/SSLCommerz integration future work।”</td></tr>
+  <tr><td>Redux / Axios / Tailwind</td><td>কোনোটাই নেই। State: React hooks + Context। HTTP: browser-এর <code>fetch</code> (<code>lib/api.ts</code>)। Style: নিজের লেখা CSS (<code>base.css</code>)।</td><td>“Frontend-এর runtime dependency মাত্র চারটা: next, react, react-dom, socket.io-client।”</td></tr>
+  <tr><td>Job queue (pg-boss)</td><td>Plan-এ ছিল, কিন্তু build করা হয়েছে একটা সহজ <b>sweeper</b>: প্রতি কয়েক সেকেন্ডে চলা <code>setInterval</code> (<code>jobs/sweeper.ts</code>)।</td><td>“সব state DB-তে থাকে, প্রতিটা step idempotent, তাই আলাদা queue library লাগেনি।”</td></tr>
+</table>
+
+<h1 class="newpage"><span>1</span>এক পাতায় FreshNest</h1>
+<div class="grid2">
+  <div class="card"><div class="t">কী</div>বাংলাদেশের জন্য একটা online agricultural marketplace। <b>Farmer</b> তাজা পণ্য সরাসরি verified <b>Dealer</b>-এর কাছে বিক্রি করে, verified <b>Transport Provider</b> পৌঁছে দেয়, <b>Admin</b> সবকিছু দেখাশোনা করে।</div>
+  <div class="card"><div class="t">কোন সমস্যা</div>মধ্যস্বত্বভোগীর কারণে কৃষক কম দাম পায়; পচনশীল পণ্য সময়মতো না গেলে নষ্ট হয়; ঠিক গাড়ি (ঠান্ডা/বাতাস চলাচল) পাওয়া কঠিন; কে বিশ্বাসযোগ্য বোঝা যায় না; রাস্তায় গাড়ি আটকে গেলে মাল নষ্ট।</div>
+  <div class="card"><div class="t">কীভাবে সমাধান</div>
+    <div>• Shelf life দেখে bidding-এর শেষ সময় আর কতদূর দেখা যাবে (scope) suggest করে</div>
+    <div>• Open bidding / নিজের দাম + dealer offer / Buy now</div>
+    <div>• Deal হলে transporter-রা গাড়ি সহ offer দেয়, dealer বেছে নেয়</div>
+    <div>• 4 অঙ্কের pickup আর delivery code দিয়ে হাতবদলের প্রমাণ</div>
+    <div>• গাড়ি আটকালে admin approve করে, তারপর কাছের dealer-দের কাছে emergency sale</div>
+    <div>• Rating, report, admin verification</div></div>
+  <div class="card"><div class="t">Technology এক লাইনে</div>Frontend: <b>Next.js 16 + React 19 + TypeScript</b> (Vercel)<br>Backend: <b>Node.js + Express 5 + TypeScript</b> (Render)<br>Database: <b>PostgreSQL</b> + <b>Prisma 7</b> (Neon)<br>Realtime: <b>Socket.IO</b> · Files: <b>Cloudinary</b> · SMS: <b>BulkSMSBD</b><br>Auth: <b>bcrypt</b> + <b>JWT</b> (httpOnly cookie) · Validation: <b>Zod</b><br>Mobile: <b>Capacitor</b> Android APK (GitHub Actions)<br>Test: <b>Vitest</b>, <b>Postman/Newman</b>, <b>Selenium</b></div>
+</div>
+<h2>যে সংখ্যাগুলো মুখস্থ রাখবে</h2>
+<table>
+  <tr><th>বিষয়</th><th>সংখ্যা</th><th>বিষয়</th><th>সংখ্যা</th></tr>
+  <tr><td>Role</td><td>4 (Farmer, Dealer, Transporter, Admin)</td><td>Functional requirement</td><td>40 FR</td></tr>
+  <tr><td>Database table</td><td>রিপোর্টে 21; code-এ এখন 22 (PasswordReset যোগ হয়েছে)</td><td>Location data</td><td>64 district, 495 upazila</td></tr>
+  <tr><td>Vitest</td><td>রিপোর্টে 81 (20 unit + 61 API); code-এ এখন 87</td><td>Postman</td><td>42 request, 119 assertion</td></tr>
+  <tr><td>Selenium</td><td>রিপোর্টে 7 flow; code-এ এখন 8</td><td>Coverage</td><td>~79% line (backend)</td></tr>
+  <tr><td>Bidding সর্বনিম্ন সময়</td><td>12 ঘণ্টা (district/upazila), 24 ঘণ্টা (nationwide)</td><td>Transport offer window</td><td>12 ঘণ্টা (admin বদলাতে পারে)</td></tr>
+  <tr><td>Pickup/delivery code</td><td>4 অঙ্ক, 5 বার ভুল হলে lock</td><td>Session</td><td>JWT, 7 দিন, httpOnly cookie</td></tr>
+  <tr><td>Password reset code</td><td>6 অঙ্ক, 5 মিনিট, 5 চেষ্টা</td><td>Admin case lock</td><td>15 মিনিট</td></tr>
+  <tr><td>Failure-এ admin সাড়া না দিলে</td><td>30 মিনিটে urgent alert</td><td>Emergency sale-এ bid না এলে</td><td>1 ঘণ্টা পর পরের tier-এ ছড়ায়</td></tr>
+  <tr><td>Unit</td><td>1 mon = 40 kg, 1 ton = 1000 kg (ভেতরে সব kg-তে রাখা)</td><td>Bid-এর minimum বাড়তি</td><td>৳0.50/kg (default)</td></tr>
+</table>
+<div class="ok"><b>৩০ সেকেন্ডের পরিচিতি (English-এ মুখস্থ):</b> “FreshNest is an online agricultural marketplace for Bangladesh. Farmers sell fresh produce directly to verified dealers, by open bidding or at their own price. Verified transport providers then offer their vehicles, and pickup and delivery are confirmed with one-time codes. The system uses shelf life to set safe deadlines and visibility, and if a vehicle breaks down, an admin approves an emergency sale to nearby dealers so the produce is not wasted. It is built with Next.js, Express, PostgreSQL with Prisma, and Socket.IO, and it is live on Vercel, Render and Neon.”</div>

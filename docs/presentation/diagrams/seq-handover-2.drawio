@@ -1,0 +1,28 @@
+<mxfile host="FreshNest report">
+<diagram id="Pickup and delivery 2" name="Pickup and delivery 2">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ldr" value="Transport Provider" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="608" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="265" y="18" width="160" height="608" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="505" y="18" width="160" height="608" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="785" y="18" width="160" height="608" as="geometry"/></mxCell>
+<mxCell id="lf" value="Farmer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1038" y="18" width="34" height="608" as="geometry"/></mxCell>
+<mxCell id="ld" value="Dealer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1228" y="18" width="34" height="608" as="geometry"/></mxCell>
+<mxCell id="f0" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=26;fontSize=17;fillColor=none;" vertex="1" parent="1"><mxGeometry x="8" y="318" width="939" height="268" as="geometry"/></mxCell>
+<mxCell id="s1" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="8" y="416" as="sourcePoint"/><mxPoint x="947" y="416" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c1" value="Tells the delivery code" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1245" y="150" as="sourcePoint"/><mxPoint x="90" y="150" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c2" value="Enter the delivery code" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="192" as="sourcePoint"/><mxPoint x="345" y="192" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="POST /trips/:id/deliver" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="345" y="234" as="sourcePoint"/><mxPoint x="585" y="234" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="Check code and tries" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="585" y="276" as="sourcePoint"/><mxPoint x="865" y="276" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c5" value="[wrong code]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="70" y="321" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c6" value="400 wrong code" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="585" y="374" as="sourcePoint"/><mxPoint x="345" y="374" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c7" value="[correct code]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="16" y="424" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c8" value="COMPLETED, notify all" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="585" y="452" as="sourcePoint"/><mxPoint x="865" y="452" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c9" value="Deal completed" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="585" y="494" as="sourcePoint"/><mxPoint x="345" y="494" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c10" value="Trip finished" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="345" y="536" as="sourcePoint"/><mxPoint x="90" y="536" as="targetPoint"/></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

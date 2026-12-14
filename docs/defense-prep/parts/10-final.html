@@ -1,0 +1,95 @@
+<h1><span>12</span>না জানলে কীভাবে উত্তর দেবে (bluff না করে)</h1>
+<ol class="steps">
+  <li><b>প্রশ্নটা নিজের ভাষায় আবার বলো:</b> “আপনি জানতে চাইছেন, দুইজন একসাথে কিনলে কী হয়, তাই তো?” এতে ভাবার সময় পাও, আর ভুল বোঝা এড়ানো যায়।</li>
+  <li><b>যা জানো সেখান থেকে শুরু করো:</b> “এই অংশটা FreshNest-এ এভাবে আছে…”, তারপর সীমা পর্যন্ত যাও।</li>
+  <li><b>সীমা স্বীকার করো:</b> “এই নির্দিষ্ট জিনিসটা আমি আমাদের প্রজেক্টে ব্যবহার করিনি, তাই নিশ্চিত করে বলতে পারব না। আমার ধারণা হলো …”</li>
+  <li><b>প্রজেক্টের দিকে ফেরো:</b> “আমাদের ক্ষেত্রে একই সমস্যা আমরা … দিয়ে সমাধান করেছি।”</li>
+  <li><b>Future work বলে শেষ করো (যদি মানানসই হয়):</b> “এটা যোগ করলে system আরও ভালো হবে, future work-এ রেখেছি।”</li>
+</ol>
+<div class="grid2">
+  <div class="ok"><b>ভালো বাক্য:</b><br>• “I am not fully sure, but my understanding is …”<br>• “We did not implement that; in FreshNest we handled it by …”<br>• “That is a good point; it is a limitation, and we listed it as future work.”<br>• “Let me show it in the code / in the app.”</div>
+  <div class="no"><b>যা করবে না:</b><br>• বানিয়ে বলা (“হ্যাঁ, payment আছে” — নেই)<br>• অন্য প্রজেক্টের কথা নিজের বলে চালানো (Vite, MySQL, AuthProvider)<br>• Examiner-এর সাথে তর্ক<br>• লম্বা অপ্রাসঙ্গিক উত্তর; 30–60 সেকেন্ডে শেষ করে থামো</div>
+</div>
+<div class="note"><b>Demo-তে কিছু কাজ না করলে:</b> শান্ত থাকো। “Free server ঘুমিয়ে ছিল, কয়েক সেকেন্ড লাগবে” (Render)। অথবা local-এ চালানো app দেখাও, বা video/screenshot। আগে থেকেই একবার site খুলে server জাগিয়ে রাখো।</div>
+
+<h1><span>13</span>Final Pack</h1>
+<h2>Top 30: অবশ্যই জানতে হবে (Q নম্বর দেখো)</h2>
+<div class="two">
+<ol>
+  <li>FreshNest কী, কোন সমস্যা (Q1)</li>
+  <li>নতুনত্ব (Q2)</li>
+  <li>চার role, farmer verify নয় কেন (Q3, Q4)</li>
+  <li>Scope: কী আছে, কী নেই (Q5)</li>
+  <li>Stack আর প্রতিটা কেন (Section 2, Q9–Q13)</li>
+  <li>Architecture diagram বলা (Section 3)</li>
+  <li>একটা request-এর পুরো যাত্রা: bid (Section 3)</li>
+  <li>Component, props, state (Q18)</li>
+  <li>useEffect, Context (Q19, Q20)</li>
+  <li>Routing, protected route (Q21, Q22)</li>
+  <li>Middleware আর তার ক্রম (Q29)</li>
+  <li>REST, HTTP method, status code (Q30–Q32)</li>
+  <li>Error handling (Q33)</li>
+  <li>কয়টা table, প্রধান কোনগুলো (Q39)</li>
+  <li>PK, FK, relationship (Q40, Q41)</li>
+  <li>Normalization (Q42)</li>
+  <li>Transaction আর race condition (Q43, Q44)</li>
+  <li>Authentication বনাম authorization (Q50)</li>
+  <li>Password hashing (Q51)</li>
+  <li>JWT, cookie (Q52, Q53)</li>
+  <li>SQL injection (Q55)</li>
+  <li>Bidding (Q62)</li>
+  <li>Scope/visibility (Q67)</li>
+  <li>Freshness calculation (Q68)</li>
+  <li>Transport offer আর counter (Q71)</li>
+  <li>Pickup/delivery code (Q58, Q73)</li>
+  <li>Delivery failure flow (Q74)</li>
+  <li>Sweeper (Q79)</li>
+  <li>Testing (Q82, Q83)</li>
+  <li>Limitation, future work (Q87)</li>
+</ol>
+</div>
+
+<h2>Top 20 tricky প্রশ্ন (ছোট উত্তরসহ)</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:40%">প্রশ্ন</th><th>উত্তর</th></tr>
+  <tr><td>1</td><td>Frontend-এ role check থাকলে backend-এ আবার কেন?</td><td>Frontend যে কেউ বদলাতে বা bypass করতে পারে; নিরাপত্তা সবসময় server-এ।</td></tr>
+  <tr><td>2</td><td>JWT stateless হলে প্রতিবার DB-তে যাও কেন?</td><td>Ban/suspend সাথে সাথে কার্যকর করতে; ইচ্ছাকৃত trade-off।</td></tr>
+  <tr><td>3</td><td>দুই dealer একই মিলিসেকেন্ডে কিনলে?</td><td>Row lock; একজনই পায়, অন্যজন 409।</td></tr>
+  <tr><td>4</td><td>Server ঠিক bidding শেষের সময় বন্ধ থাকলে?</td><td>চালু হলেই sweeper সময় পেরোনো সব listing ধরে deal বানায়।</td></tr>
+  <tr><td>5</td><td>Sweeper দুবার একসাথে চললে?</td><td><code>running</code> flag, আর lock + status check (idempotent)।</td></tr>
+  <tr><td>6</td><td>অন্যের deal id জানলে দেখতে পারবে?</td><td>না; query-তে নিজের id শর্ত, না মিললে 404।</td></tr>
+  <tr><td>7</td><td>Socket দিয়ে কেউ অন্যের bid দেখতে পারবে?</td><td>Socket শুধু “changed” বলে; data API থেকে permission সহ।</td></tr>
+  <tr><td>8</td><td>Driver farmer-এর code ছাড়াই IN_TRANSIT করতে পারবে?</td><td>না; ভুল code 400, 5 বারে 429 lock।</td></tr>
+  <tr><td>9</td><td>Float-এ দাম রাখোনি কেন?</td><td>Rounding ভুল; Decimal(10,2)।</td></tr>
+  <tr><td>10</td><td>Deal-এ দাম আবার রাখা কি normalization ভাঙে না?</td><td>ইচ্ছাকৃত: ইতিহাসের snapshot, পরে বদলানো যাবে না।</td></tr>
+  <tr><td>11</td><td>Prisma raw SQL-এ injection হবে না?</td><td>Tagged template parameterized; Unsafe version ব্যবহার করিনি।</td></tr>
+  <tr><td>12</td><td>Render ঘুমালে bidding কি থেমে যায়?</td><td>কেউ না ঢুকলে server ঘুমাতে পারে; জাগলেই sweeper পিছিয়ে থাকা কাজ করে। Production-এ paid always-on instance লাগবে।</td></tr>
+  <tr><td>13</td><td>Next.js নিলে SSR কোথায়?</td><td>Dashboard client-side; Next.js থেকে routing, build, proxy নিয়েছি (সৎ উত্তর)।</td></tr>
+  <tr><td>14</td><td>21 না 22 table?</td><td>রিপোর্টে 21; SMS reset-এর জন্য পরে PasswordReset যোগ হয়ে 22।</td></tr>
+  <tr><td>15</td><td>Test 81 না 87?</td><td>রিপোর্ট লেখার সময় 81; SMS feature-এর পর 87।</td></tr>
+  <tr><td>16</td><td>Farmer ভুয়া হলে?</td><td>Report, rating, admin warning/suspend/ban; cancel গোনা হয়।</td></tr>
+  <tr><td>17</td><td>Failure report ভুয়া হলে?</td><td>ছবি বাধ্যতামূলক, admin approve না করলে কিছু হয় না; reject করা যায়, transporter-এর failure গোনা থাকে।</td></tr>
+  <tr><td>18</td><td>Emergency sale-এ কেউ bid না করলে?</td><td>প্রতি ঘণ্টায় পরের tier (উপজেলা → জেলা → প্রতিবেশী জেলা); farmer নিজেও widen করতে পারে।</td></tr>
+  <tr><td>19</td><td>Payment কীভাবে হয়?</td><td>Platform-এর বাইরে; online payment future work।</td></tr>
+  <tr><td>20</td><td>এটা কি সত্যিই বাস্তবে চলবে?</td><td>Live deployed, তিন স্তরে tested; বাস্তবে চালাতে paid hosting, payment আর মাঠ-পর্যায়ের pilot লাগবে।</td></tr>
+</table>
+
+<h1 class="newpage"><span>✓</span>Last-minute Revision Sheet (এক পাতা)</h1>
+<div class="grid2">
+  <div class="card"><div class="t">Stack</div>Next.js 16 + React 19 + TS (Vercel) · Express 5 + Node + TS (Render) · PostgreSQL + Prisma 7 (Neon) · Socket.IO · Zod · bcrypt · JWT cookie <code>fn_session</code> 7d · Multer + Cloudinary · BulkSMSBD · Capacitor APK · Vitest/Postman/Selenium</div>
+  <div class="card"><div class="t">Architecture</div>Browser → Vercel (Next.js, <code>/api</code> rewrite) → Render (cors → json → cookie → loadUser → router → guard → Zod → service → Prisma) → Neon। Socket সরাসরি Render-এ (2 মিনিটের ticket)। Sweeper প্রতি 5 s।</div>
+  <div class="card"><div class="t">Guards</div><code>requireAuth</code> 401 · <code>requireRole</code> 403 · <code>requireActive</code> 403 (PENDING/REJECTED/SUSPENDED) · <code>requirePermission</code> (VERIFY, DEALS, REPORTS, ANNOUNCE, ANALYTICS) · <code>requireSuperAdmin</code></div>
+  <div class="card"><div class="t">Status codes</div>200/201 ঠিক · 400 input · 401 login নেই · 403 অনুমতি নেই · 404 নেই/অন্যের · 409 conflict · 423 case lock · 429 অনেক চেষ্টা · 500 server</div>
+  <div class="card"><div class="t">Deal status</div>AWAITING_TRANSPORT → TRANSPORT_CONFIRMED → IN_TRANSIT → COMPLETED; পাশে FAILURE_REQUESTED → FAILED; CANCELLED। Source: BID, BUY_NOW, OFFER, EMERGENCY।</div>
+  <div class="card"><div class="t">Freshness</div>latestSafe = harvest + shelf × 60% − (12 h + travel 3/6/24 h) · min = now + 12 h (nation 24) · scope: &gt;14 দিন + normal → NATION, ≤2 → UPAZILA, বাকি DISTRICT</div>
+  <div class="card"><div class="t">Transport</div>12 h offer window · facility ≥ দরকার · dealer accept বা 1টা counter (2 h) · booking-এ clash offer WITHDRAWN · 4 অঙ্কের pickup ও delivery code, 5 ভুলে lock</div>
+  <div class="card"><div class="t">Failure</div>Driver report (ছবি) → admin approve (30 মিনিটে alert, case lock) → deal FAILED → farmer emergency sale (suggest: ≤1 দিন 1 h/35%, ≤2 দিন 3 h/25%, ≤4 দিন 6 h/15%, বেশি 12 h/10%) → tier 1→2→3 প্রতি 1 h → EMERGENCY deal → same vehicle বা local transport</div>
+  <div class="card"><div class="t">Database</div>22 table (রিপোর্টে 21) · cuid PK · phone unique · Decimal দাম · index · cascade · M:N: প্রতিবেশী জেলা, target জেলা · transaction + <code>FOR UPDATE</code></div>
+  <div class="card"><div class="t">Security</div>bcrypt 10 · httpOnly + sameSite lax + secure · CORS whitelist · Zod · Prisma parameterized · private file check · SMS reset (6 অঙ্ক, 5 মিনিট, 5 চেষ্টা, 3/ঘণ্টা) · নেই: login rate limit, helmet, 2FA</div>
+  <div class="card"><div class="t">সংখ্যা</div>40 FR · 64 জেলা, 495 উপজেলা · Vitest 81 (এখন 87) · Postman 42/119 · Selenium 7 (এখন 8) · ~79% coverage · 40 TC · 1 mon = 40 kg · ৳1,500/উপজেলা/মাস</div>
+  <div class="card"><div class="t">নেই (সৎভাবে)</div>Vite, MySQL, Redux, React Router, AuthProvider, AppDataProvider, DEMO_MODE, controllers folder, payment, GPS, weather API, push notification, anti-sniping</div>
+</div>
+
+<h1><span>14</span>Mock Defense কীভাবে হবে</h1>
+<p>এই PDF পড়ার পর chat-এ “mock defense শুরু করো” লিখলে আমি examiner হয়ে <b>একবারে একটা প্রশ্ন</b> করব। তুমি উত্তর দেবে (বাংলা বা English), আমি বলব কোনটা ঠিক, কী বাদ পড়েছে, আর ভালো উত্তরটা কেমন হতো। সহজ থেকে কঠিন: প্রজেক্ট → stack → architecture → database → security → business logic → tricky। শেষে কোন অংশে দুর্বল সেটা বলে দেব, সেগুলো আবার পড়বে।</p>
+<div class="ok"><b>শেষ কথা:</b> তুমি নিজে এই system-এর প্রতিটা সিদ্ধান্ত নিয়েছ। আত্মবিশ্বাস নিয়ে বলো, উদাহরণ দাও FreshNest থেকে, আর না জানলে সৎভাবে বলো। শুভকামনা!</div>

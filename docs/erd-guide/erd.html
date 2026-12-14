@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>FreshNest ER Diagram: একদম শুরু থেকে</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 14mm 13mm; }
+  @page land { size: A4 landscape; margin: 9mm 10mm 12mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 10.4pt; line-height: 1.55; color: #1f2937; }
+  h1 { font-size: 15pt; color: #fff; background: #1b2f57; margin: 0 0 8px; padding: 6px 12px; border-radius: 6px; break-after: avoid; }
+  h2 { font-size: 11.8pt; color: #1b2f57; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 3px 0 6px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.5pt; line-height: 1.42; break-inside: avoid; }
+  th { background: #1b2f57; color: #fff; text-align: left; padding: 4px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #dfe3ea; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7fb; }
+  .newpage { break-before: page; }
+  .land { page: land; }
+  .fig { text-align: center; margin: 6px 0 4px; break-inside: avoid; }
+  .fig svg { max-width: 100%; height: auto; }
+  .fig .cap { font-size: 8.8pt; color: #5b677a; margin-top: 2px; }
+  .fig img { max-width: 100%; max-height: 150mm; border: 1px solid #dfe3ea; border-radius: 4px; }
+
+  .box { border-radius: 6px; padding: 6px 10px; margin: 7px 0; break-inside: avoid; border-left: 6px solid; }
+  .box .h { font-weight: 800; font-size: 10.6pt; margin-bottom: 2px; }
+  .what { background: #eef4fb; border-color: #4a78b5; } .what .h { color: #2c5a95; }
+  .how { background: #f1f2f4; border-color: #8a94a6; } .how .h { color: #3b4454; }
+  .story { background: #fff6e0; border-color: #d99a1c; } .story .h { color: #8a5a00; }
+  .walk { background: #e9f6ee; border-color: #1f7a4d; } .walk .h { color: #17623d; }
+  .say { background: #eaf1fb; border-color: #1b2f57; } .say .h { color: #1b2f57; }
+  .say .en { font-size: 10.2pt; line-height: 1.55; font-style: italic; }
+  .trap { background: #fdecec; border-color: #c0392b; } .trap .h { color: #a62a1e; }
+  .trap .qa, .qa { margin: 4px 0; }
+  .qq { font-weight: 700; color: #7a1f16; }
+  .one { background: #1b2f57; color: #fff; border-radius: 6px; padding: 5px 11px; margin: 7px 0 4px; font-weight: 600; break-inside: avoid; }
+  .one b { color: #ffd59a; }
+  .cover { text-align: center; padding: 30px 0 10px; }
+  .cover .big { font-size: 25pt; font-weight: 800; color: #1b2f57; line-height: 1.25; }
+  .cover .mid { font-size: 12.5pt; color: #b55514; font-weight: 600; margin: 8px 0 16px; }
+  .pill { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 8.8pt; font-weight: 700; color: #fff; background: #ec7c30; margin-left: 4px; }
+  .sample { width: auto; display: inline-table; margin: 4px 10px 8px 0; font-size: 9.4pt; }
+  .sample th { background: #dae8fc; color: #1f2937; text-align: center; }
+  .sample td { text-align: left; }
+  .fk { background: #fff3c4 !important; }
+  .samples { text-align: center; }
+  .symtab td { vertical-align: middle; }
+  .big3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 6px 0; }
+  .big3 > div { border: 1px solid #dfe3ea; border-radius: 6px; padding: 6px 8px; break-inside: avoid; }
+  .big3 .t { font-weight: 800; color: #1b2f57; }
+  .mapgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; font-size: 8.4pt; margin-top: 4px; }
+  .mapgrid div { border: 1px solid #c9d3e3; border-radius: 5px; padding: 3px 5px; background: #f5f7fb; }
+  .mapgrid b { color: #1b2f57; }
+  .cheat td:first-child { font-weight: 700; white-space: nowrap; }
+  [data-sym] svg { vertical-align: middle; }
+  .rel, .per { font-size: 9pt; }
+  .rel [data-sym] svg { width: 72px; height: 18px; }
+  .what [data-sym] svg { width: 60px; height: 15px; }
+  .kd { font-size: 8pt; color: #5b677a; }
+  .top10 { font-size: 8.6pt; line-height: 1.34; }
+  .top10 td { padding: 3px 6px; }
+  .top10 td.n { font-weight: 800; color: #b55514; font-size: 11pt; }
+  .top10 td.en { font-style: italic; color: #1b2f57; }
+  .top10 tr { break-inside: avoid; }
+  .top10 [data-sym] svg { width: 72px; height: 18px; }
+  .rel code { font-size: 8.2pt; }
+  .qa-page { font-size: 9.6pt; line-height: 1.4; }
+  .qa-page .qa { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<div class="cover">
+  <div class="big">FreshNest ER Diagram<br>একদম শুরু থেকে</div>
+  <div class="mid">Slide 33 · ২২টা table · ৩৯টা সম্পর্কের line (৩৫টা solid + ৪টা dashed)</div>
+</div>
+
+<div class="box what"><div class="h">🔷 এই PDF কার জন্য</div>
+<p>যে ER diagram আগে কখনো পড়েনি, তার জন্য। কিছু জানা লাগবে না। ছোট ছোট ধাপে এগোবে: আগে <b>table</b>, তারপর <b>চাবি (key)</b>, তারপর <b>সম্পর্ক</b>, তারপর <b>line-এর চিহ্ন</b>, শেষে FreshNest-এর আসল diagram। প্রতিটা ধাপে ছোট ছবি আছে, যেটা slide-এর বড় diagram-এর মতো একই চিহ্নে আঁকা।</p></div>
+
+<table>
+  <tr><th style="width:7%">#</th><th style="width:40%">অধ্যায়</th><th>কী শিখবে</th></tr>
+  <tr><td>১</td><td>ER diagram কী</td><td>diagram-টা আসলে কী দেখায়, এক গল্পে</td></tr>
+  <tr><td>২</td><td>Table, row, column, data type</td><td>একটা বাক্স (table) পড়া</td></tr>
+  <tr><td>৩</td><td>তিনটা চাবি: PK, FK, UK</td><td>table-গুলো কীভাবে একে অপরকে চেনে</td></tr>
+  <tr><td>৪</td><td>সম্পর্কের ৩ রকম: 1:1, 1:N, M:N</td><td>"কয়টার সাথে কয়টা"</td></tr>
+  <tr><td>৫</td><td>Crow's foot চিহ্ন পড়া</td><td>line-এর মাথার চিহ্ন দেখে সম্পর্ক বলা + ৩টা সহজ নিয়ম</td></tr>
+  <tr><td>৬</td><td>৫টা বিশেষ pattern</td><td>examiner যেগুলো বেশি ধরে</td></tr>
+  <tr><td>৭</td><td>FreshNest-এর সব সম্পর্ক, এলাকা ধরে</td><td>৩৯টা line, ৭টা এলাকায় ভাগ করে</td></tr>
+  <tr><td>৮</td><td>একটা বিক্রির জীবন</td><td>একটা আসল বিক্রিতে কোন table-এ কী লেখা হয়</td></tr>
+  <tr><td>৯</td><td>পুরো diagram (slide 33)</td><td>বড় ছবিতে কোথায় কী + board-কে কী বলবে + present করার সেরা ১০টা relation</td></tr>
+  <tr><td>১০</td><td>Viva প্রশ্ন-উত্তর</td><td>সম্ভাব্য প্রশ্ন আর English উত্তর</td></tr>
+  <tr><td>১১</td><td>Cheat sheet</td><td>viva-র আগে ১ পাতায় সব</td></tr>
+  <tr><td>১২</td><td>সব relation এক তালিকায়</td><td>৩৯টা relation: কোন table কার সাথে, কী রকম + প্রতিটা table কার সাথে যুক্ত</td></tr>
+</table>
+
+<div class="box story"><div class="h">💡 কীভাবে পড়বে</div>
+<p>১ থেকে ৬ ক্রমে পড়ো, লাফ দিয়ো না: প্রতিটা অধ্যায় আগেরটার উপর দাঁড়িয়ে। রঙিন বাক্সগুলোর মানে: <b>নীল</b> = এটা কী, <b>হলুদ</b> = গল্পে বোঝো, <b>সবুজ</b> = ধাপে ধাপে, <b>গাঢ় নীল</b> = board-কে English-এ বলো, <b>লাল</b> = ফাঁদ প্রশ্ন। ছবিতে <span style="background:#fff3c4;padding:0 4px">হলুদ ঘর</span> মানে ওটা FK (অধ্যায় ৩-এ বুঝবে)।</p></div>
+
+<!-- ============================================================ 1 -->
+<h1 class="newpage">১. ER diagram কী?</h1>
+
+<div class="box what"><div class="h">🔷 এক কথায়</div>
+<p><b>ER diagram (Entity–Relationship diagram)</b> দেখায় <b>database-এ কী কী data রাখা আছে, আর সেগুলো একটা আরেকটার সাথে কীভাবে জোড়া</b>। এটা database-এর নকশা (blueprint)।</p>
+<ul>
+  <li><b>Entity</b> = একটা "জিনিস" যার তথ্য রাখি। Database-এ প্রতিটা entity একটা <b>table</b>। যেমন User, Listing, Deal।</li>
+  <li><b>Relationship</b> = দুইটা table-এর মধ্যে সম্পর্ক। Diagram-এ এটা একটা <b>line</b>। যেমন "একজন farmer অনেকগুলো listing দেয়"।</li>
+</ul></div>
+
+<div class="box story"><div class="h">🟡 গল্পে বোঝো: আড়তের খাতা</div>
+<p>ধরো একটা বড় আড়ত। মালিক কাগজের খাতায় সব লিখে রাখেন, আর প্রতিটা বিষয়ের জন্য আলাদা খাতা:</p>
+<ul>
+  <li><b>"লোকের খাতা":</b> কে কে আছে (কৃষক, পাইকার, গাড়িওয়ালা)। প্রতিটা লোকের একটা নম্বর।</li>
+  <li><b>"মালের খাতা":</b> কোন কৃষক কোন মাল বিক্রি করতে দিয়েছে। এখানে কৃষকের পুরো নাম-ঠিকানা আবার লেখা হয় না, শুধু <b>লোকের খাতার নম্বর</b> লেখা হয়।</li>
+  <li><b>"বিক্রির খাতা":</b> কোন মাল কে কিনল। এখানেও শুধু নম্বর: মালের নম্বর, কৃষকের নম্বর, পাইকারের নম্বর।</li>
+</ul>
+<p>FreshNest-এর database ঠিক এরকম: <b>খাতা = table</b>, <b>খাতার একটা লাইন = row</b>, <b>লাইনের একটা ঘর = column</b>, আর <b>অন্য খাতার নম্বর লিখে রাখা = সম্পর্ক</b>। ER diagram হলো সব খাতার একটা মানচিত্র: কোন খাতায় কোন ঘর আছে, আর কোন খাতা কোন খাতার নম্বর লিখে রাখে।</p></div>
+
+<div class="big3">
+  <div><div class="t">বাক্স = table</div>FreshNest-এ ২২টা। উপরে নীল অংশে নাম, নিচে column-এর তালিকা।</div>
+  <div><div class="t">line = সম্পর্ক</div>৩৯টা। ৩৫টা সাধারণ (solid), ৪টা ড্যাশ দেওয়া (dashed)।</div>
+  <div><div class="t">line-এর মাথা = কয়টা</div>"একটা", "একটা বা শূন্য", "অনেক"। অধ্যায় ৫-এ।</div>
+</div>
+
+<div class="box how"><div class="h">👀 Class diagram-এর সাথে পার্থক্য (প্রায়ই জিজ্ঞেস করে)</div>
+<ul>
+  <li><b>Class diagram</b> = <b>code</b>-এর নকশা: class, তার data আর কাজ (method)।</li>
+  <li><b>ER diagram</b> = <b>database</b>-এর নকশা: table, column, key আর table-গুলোর জোড়া। এখানে কোনো method নেই।</li>
+  <li>ER diagram <b>UML-এর অংশ না</b>। আমরা <b>crow's foot notation</b> ব্যবহার করেছি (line-এর মাথায় কাকের পায়ের মতো চিহ্ন)।</li>
+</ul></div>
+
+<div class="one">ER diagram = database-এর মানচিত্র: <b>বাক্স = table</b>, <b>line = সম্পর্ক</b>, <b>line-এর মাথা = কয়টা</b>।</div>
+
+<!-- ============================================================ 2 -->
+<h1 class="newpage">২. Table, row, column আর data type</h1>
+
+<div class="box what"><div class="h">🔷 একটা table = একটা Excel sheet</div>
+<p>নিচে District আর Upazila table-এর কয়েকটা row উদাহরণ হিসেবে দেখানো হলো (id সংখ্যাগুলো উদাহরণ)। <b>উপরের লাইন = column-এর নাম</b>, <b>প্রতিটা লাইন = একটা row</b> (একটা জিনিস)।</p></div>
+
+<div class="samples">
+<table class="sample"><tr><th colspan="3">District</th></tr>
+  <tr><td><b>id</b></td><td><b>name</b></td><td><b>nameBn</b></td></tr>
+  <tr><td>1</td><td>Dhaka</td><td>ঢাকা</td></tr>
+  <tr><td>2</td><td>Rajshahi</td><td>রাজশাহী</td></tr></table>
+<table class="sample"><tr><th colspan="4">Upazila</th></tr>
+  <tr><td><b>id</b></td><td><b>name</b></td><td><b>nameBn</b></td><td><b>districtId</b></td></tr>
+  <tr><td>10</td><td>Savar</td><td>সাভার</td><td class="fk">1</td></tr>
+  <tr><td>11</td><td>Dhamrai</td><td>ধামরাই</td><td class="fk">1</td></tr>
+  <tr><td>20</td><td>Paba</td><td>পবা</td><td class="fk">2</td></tr></table>
+</div>
+
+<p>ER diagram-এ কিন্তু <b>row দেখানো হয় না</b>, শুধু table-এর <b>গঠন</b>: কোন কোন column আছে আর প্রতিটার <b>data type</b>। একই District table diagram-এ এরকম দেখায়:</p>
+<div class="fig"><div data-er="onlyDistrict"></div><div class="cap">বাম পাশে key (PK/UK), মাঝে column-এর নাম, ডানে data type। Slide-এর বাক্সে ডান পাশে type লেখা থাকে; এই PDF-এর ছোট ছবিতে জায়গা বাঁচাতে type বাদ।</div></div>
+
+<h2>Diagram-এ যে data type-গুলো দেখবে</h2>
+<table>
+  <tr><th style="width:20%">Type</th><th style="width:38%">মানে</th><th>FreshNest-এ উদাহরণ</th></tr>
+  <tr><td><code>text</code></td><td>লেখা (যেকোনো দৈর্ঘ্যের)</td><td>User.name, Listing.description</td></tr>
+  <tr><td><code>int</code></td><td>পূর্ণ সংখ্যা</td><td>Listing.quantityKg, Review.stars</td></tr>
+  <tr><td><code>decimal</code></td><td>দশমিক সংখ্যা, টাকার জন্য</td><td>Listing.pricePerKg, Bid.pricePerKg</td></tr>
+  <tr><td><code>bool</code></td><td>হ্যাঁ / না (true / false)</td><td>Notification.read, Vehicle.active</td></tr>
+  <tr><td><code>timestamp</code></td><td>তারিখ + সময়</td><td>Listing.bidEndsAt, Deal.createdAt</td></tr>
+  <tr><td><code>json</code></td><td>যেকোনো গঠনের data একসাথে</td><td>Setting.value</td></tr>
+  <tr><td><code>text[]</code>, <code>int[]</code></td><td>একটা ঘরে অনেকগুলো মানের তালিকা</td><td>Listing.photos, Company.upazilaIds</td></tr>
+  <tr><td><code>Role</code>, <code>DealStatus</code> …</td><td><b>enum</b>: আগে থেকে ঠিক করা কয়েকটা মানের একটা</td><td>User.role = FARMER / DEALER / TRANSPORTER / ADMIN</td></tr>
+</table>
+
+<div class="box how"><div class="h">👀 id দুই রকম কেন?</div>
+<ul>
+  <li><b>District, Upazila, Product</b>-এর id হলো <code>int</code> (1, 2, 3 …)। এগুলো আগে থেকে ঠিক করা তালিকা (জেলা, উপজেলা, পণ্য), ছোট সংখ্যাই যথেষ্ট।</li>
+  <li>বাকি সব table-এর id হলো <code>text</code>: <b>cuid</b> নামের একটা এলোমেলো unique লেখা (যেমন <code>clx9a0k3…</code>)। User যা তৈরি করে (listing, deal …) সেগুলোর id অনুমান করা যায় না।</li>
+  <li>মানুষের পড়ার জন্য Listing আর Deal-এর আলাদা একটা ছোট সংখ্যা আছে: <b><code>code</code></b> (যেমন listing <b>FN-1001</b>)।</li>
+</ul></div>
+
+<div class="one">Table = Excel sheet। Diagram দেখায় শুধু <b>column আর type</b>, ভেতরের row না।</div>
+
+<!-- ============================================================ 3 -->
+<h1 class="newpage">৩. তিনটা চাবি: PK, FK, UK</h1>
+
+<div class="box what"><div class="h">🔷 বাক্সের বাম পাশের ছোট লেখাগুলো</div>
+<table>
+  <tr><th style="width:12%">চাবি</th><th style="width:28%">পুরো নাম</th><th>মানে</th></tr>
+  <tr><td><b>PK</b></td><td>Primary Key</td><td>প্রতিটা row-এর <b>নিজের পরিচয় নম্বর</b>। দুইটা row-এর PK কখনো এক হয় না। জাতীয় পরিচয়পত্রের নম্বরের মতো।</td></tr>
+  <tr><td><b>FK</b></td><td>Foreign Key</td><td><b>অন্য table-এর PK এখানে লিখে রাখা</b>। এটাই দুইটা table জোড়া দেয়। <b>প্রতিটা solid line মানে একটা FK।</b></td></tr>
+  <tr><td><b>UK</b></td><td>Unique Key</td><td>এই column-এ <b>একই মান দুইবার থাকতে পারবে না</b>। যেমন একই phone নম্বরে দুইটা account হবে না।</td></tr>
+  <tr><td><b>FK, UK</b></td><td>দুটোই</td><td>FK, কিন্তু unique। ফলে সম্পর্কটা হয় <b>এক-এর সাথে এক (1:1)</b>। অধ্যায় ৬-এ।</td></tr>
+</table></div>
+
+<h2>FK কীভাবে কাজ করে: আগের উদাহরণ আবার দেখো</h2>
+<div class="samples">
+<table class="sample"><tr><th colspan="2">District</th></tr>
+  <tr><td><b>id (PK)</b></td><td><b>name</b></td></tr>
+  <tr><td>1</td><td>Dhaka</td></tr>
+  <tr><td>2</td><td>Rajshahi</td></tr></table>
+<table class="sample"><tr><th colspan="3">Upazila</th></tr>
+  <tr><td><b>id (PK)</b></td><td><b>name</b></td><td class="fk"><b>districtId (FK)</b></td></tr>
+  <tr><td>10</td><td>Savar</td><td class="fk">1 → Dhaka</td></tr>
+  <tr><td>11</td><td>Dhamrai</td><td class="fk">1 → Dhaka</td></tr>
+  <tr><td>20</td><td>Paba</td><td class="fk">2 → Rajshahi</td></tr></table>
+</div>
+<div class="box walk"><div class="h">✅ ধাপে ধাপে</div>
+<ol>
+  <li>Upazila-র <code>districtId</code> ঘরে District-এর <b>id</b> লেখা থাকে। Savar-এর ঘরে 1, মানে Savar আছে District 1-এ (Dhaka)।</li>
+  <li>District-এর নাম Upazila table-এ আবার লেখা হয় না, শুধু নম্বর। নাম বদলালে এক জায়গায় বদলালেই হয়।</li>
+  <li>Database নিজে পাহারা দেয়: যে district নেই (যেমন 99), সেই নম্বর <code>districtId</code>-তে লেখা যাবে না। একে বলে <b>referential integrity</b>।</li>
+  <li>Diagram-এ এই জোড়াটা হলো District থেকে Upazila-তে একটা line। <b>FK যে table-এ আছে (Upazila), line সেই table-এর FK-তে গিয়ে লাগে।</b></li>
+</ol></div>
+<div class="fig"><div data-er="sample"></div><div class="cap">হলুদ ঘর = FK। Line-টা District-এর id থেকে Upazila-র districtId-তে। মাথার চিহ্নগুলোর মানে অধ্যায় ৫-এ।</div></div>
+
+<h2>FreshNest-এর UK-গুলো</h2>
+<p><code>User.phone</code> (এক phone-এ এক account) · <code>Listing.code</code>, <code>Deal.code</code> (মানুষের পড়ার নম্বর) · <code>Vehicle.regNo</code> (একই গাড়ি দুইবার register না) · <code>District.name</code>, <code>Product.nameEn</code>, <code>Company.name</code> · আর দুইটা FK যেগুলো UK-ও: <code>Deal.offerId</code>, <code>Listing.failureId</code>।</p>
+
+<div class="one"><b>PK</b> = নিজের নম্বর · <b>FK</b> = অন্য table-এর নম্বর (প্রতিটা line একটা FK) · <b>UK</b> = একই মান দুইবার না।</div>
+
+<!-- ============================================================ 4 -->
+<h1 class="newpage">৪. সম্পর্কের ৩ রকম: 1:1, 1:N, M:N</h1>
+
+<div class="box what"><div class="h">🔷 Cardinality = "একটার সাথে কয়টা"</div>
+<p>দুইটা table জোড়া থাকলে প্রশ্নটা হলো: <b>এক পাশের একটা row-এর সাথে অন্য পাশের কয়টা row?</b> উত্তর তিন রকম হতে পারে।</p></div>
+
+<table>
+  <tr><th style="width:17%">রকম</th><th style="width:38%">রোজকার উদাহরণ</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>1 : N</b><br>(এক-অনেক)</td><td>এক মায়ের অনেক সন্তান; প্রতিটা সন্তানের মা একজনই।</td><td>এক district-এ অনেক upazila; প্রতিটা upazila এক district-এ। <b>FreshNest-এর বেশিরভাগ সম্পর্ক এই রকম।</b></td></tr>
+  <tr><td><b>1 : 1</b><br>(এক-এক)</td><td>একজন মানুষের একটাই NID কার্ড; একটা কার্ড একজনেরই।</td><td>একটা offer থেকে বড়জোর একটা deal; সেই deal-এর offer ওই একটাই।</td></tr>
+  <tr><td><b>M : N</b><br>(অনেক-অনেক)</td><td>একজন ছাত্র অনেক course নেয়; একটা course-এ অনেক ছাত্র।</td><td>একটা listing অনেক district-কে দেখানো যায়; একটা district-এ অনেক listing দেখা যায়।</td></tr>
+</table>
+
+<h2>1 : N, District আর Upazila</h2>
+<div class="fig"><div data-er="sample"></div></div>
+<h2>1 : 1, Offer আর Deal</h2>
+<div class="fig"><div data-er="rel11"></div></div>
+<h2>M : N, Listing আর District (dashed line)</h2>
+<div class="fig"><div data-er="relMN"></div></div>
+
+<div class="box how"><div class="h">👀 আরেকটা জিনিস: বাধ্যতামূলক (mandatory) না ঐচ্ছিক (optional)?</div>
+<p>"কয়টা"-র সাথে আরেকটা প্রশ্ন: <b>সম্পর্কটা থাকতেই হবে, নাকি খালি থাকতে পারে?</b></p>
+<ul>
+  <li>প্রতিটা Upazila-র একটা District <b>থাকতেই হবে</b> → mandatory (FK খালি রাখা যাবে না)।</li>
+  <li>একজন User-এর district <b>না-ও থাকতে পারে</b> (admin-এর district লাগে না) → optional (FK খালি থাকতে পারে, schema-তে <code>?</code> চিহ্ন)।</li>
+</ul></div>
+
+<div class="one">সম্পর্ক ৩ রকম: <b>1:N</b> (সবচেয়ে বেশি), <b>1:1</b>, <b>M:N</b>। সাথে প্রশ্ন: <b>থাকতেই হবে, নাকি খালি থাকতে পারে?</b></div>
+
+<!-- ============================================================ 5 -->
+<h1 class="newpage">৫. Crow's foot চিহ্ন পড়া</h1>
+
+<div class="box what"><div class="h">🔷 Line-এর দুই মাথায় চিহ্ন</div>
+<p>Line-এর প্রতিটা মাথায় একটা চিহ্ন থাকে। চিহ্নটা বলে <b>ওই পাশের table-এর কয়টা row</b>। মাত্র ৪টা চিহ্ন শিখলেই পুরো diagram পড়া যায়:</p></div>
+
+<table class="symtab">
+  <tr><th style="width:24%">চিহ্ন (বাম পাশে table)</th><th style="width:18%">নাম</th><th style="width:22%">মানে</th><th>FreshNest-এ উদাহরণ</th></tr>
+  <tr><td><span data-sym="one"></span></td><td><b>দুইটা দাগ ‖</b><br>exactly one</td><td><b>ঠিক একটা</b>, থাকতেই হবে</td><td>প্রতিটা Upazila-র <b>ঠিক একটা</b> District</td></tr>
+  <tr><td><span data-sym="zeroOne"></span></td><td><b>গোল + দাগ o|</b><br>zero or one</td><td><b>একটা বা একটাও না</b></td><td>একজন User-এর district <b>থাকতে পারে, না-ও পারে</b></td></tr>
+  <tr><td><span data-sym="many"></span></td><td><b>কাকের পা</b><br>many</td><td><b>অনেক</b> (০, ১ বা তার বেশি)</td><td>একটা District-এ <b>অনেক</b> Upazila</td></tr>
+  <tr><td><span data-sym="mm"></span></td><td><b>ড্যাশ line, দুই মাথায় কাকের পা</b></td><td><b>অনেক-অনেক (M:N)</b></td><td>Listing ⋯ District (কোন কোন district listing দেখবে)</td></tr>
+</table>
+
+<div class="box walk"><div class="h">✅ একটা line পড়ার ৩ ধাপ</div>
+<ol>
+  <li><b>একটা table থেকে শুরু করো</b> আর বলো "একটা …"। যেমন "<b>একটা District</b>-এ …"</li>
+  <li><b>Line ধরে অন্য মাথায় যাও</b>, <b>ওই মাথার চিহ্ন</b> দেখো। Upazila-র পাশে কাকের পা → "… <b>অনেক Upazila</b>।"</li>
+  <li><b>এবার উল্টো দিক থেকে পড়ো।</b> "<b>একটা Upazila</b> …" → District-এর পাশে ‖ → "… <b>ঠিক একটা District</b>-এ থাকে।"</li>
+</ol>
+<p><b>মনে রাখো:</b> চিহ্নটা সবসময় <b>যে table-এর পাশে আছে, সেই table-এর সংখ্যা</b> বলে।</p></div>
+<div class="fig"><div data-er="sample"></div><div class="cap">District-এর পাশে ‖ = "ঠিক একটা District" · Upazila-র পাশে কাকের পা = "অনেক Upazila"</div></div>
+
+<div class="box story"><div class="h">🟡 ৩টা সহজ নিয়ম (diagram না দেখেও বলতে পারবে)</div>
+<ol>
+  <li><b>FK যে table-এ, সেই পাশে কাকের পা (many)।</b> অন্য পাশে দাগ। (Upazila-তে districtId → Upazila-র পাশে কাকের পা)</li>
+  <li><b>FK থাকতেই হবে (required) → অন্য পাশে ‖</b> <span data-sym="rq"></span> Upazila.districtId<br><b>FK খালি থাকতে পারে (optional) → অন্য পাশে o|</b> <span data-sym="op"></span> User.districtId</li>
+  <li><b>FK-টা UK-ও হলে → কাকের পা-র বদলে o|, মানে 1:1</b> <span data-sym="opuk"></span> Deal.offerId</li>
+</ol></div>
+
+<div class="one">চিহ্ন বলে <b>পাশের table-এর সংখ্যা</b>: ‖ = ঠিক একটা · o| = একটা বা শূন্য · কাকের পা = অনেক · dashed = অনেক-অনেক।</div>
+
+<!-- ============================================================ 6 -->
+<h1 class="newpage">৬. ৫টা বিশেষ pattern</h1>
+<p>FreshNest-এর বেশিরভাগ line সাধারণ 1:N। কিন্তু ৫টা জিনিস আলাদা, আর examiner এগুলোই বেশি ধরে।</p>
+
+<h2>(ক) 1 : 1, FK যেটা UK-ও</h2>
+<div class="fig"><div data-er="p11"></div></div>
+<ul>
+  <li><b>Offer ↔ Deal:</b> Deal-এর <code>offerId</code> unique, তাই <b>একটা offer থেকে বড়জোর একটা deal</b>। Bidding থেকে আসা deal-এর offer নেই, তাই ঘরটা খালি (optional)। দুই পাশেই o|।</li>
+  <li><b>DeliveryFailure ↔ Listing:</b> admin failure approve করলে একটা <b>emergency listing</b> তৈরি হয়, যার <code>failureId</code>-তে ওই failure। Unique, তাই <b>একটা failure থেকে বড়জোর একটা emergency listing</b>। সাধারণ listing-এ ঘরটা খালি।</li>
+</ul>
+
+<h2>(খ) একই table দুইবার: ভূমিকা (role) আলাদা</h2>
+<div class="fig"><div data-er="p2"></div></div>
+<p>Farmer আর dealer দুজনেই User table-এর row। তাই Deal থেকে User-এ <b>দুইটা line</b>: একটা <code>farmerId</code>, একটা <code>dealerId</code>। একই table-এ দুইটা FK গেলে Prisma-তে প্রতিটা সম্পর্কের একটা নাম দিতে হয় (<code>farmerDeals</code>, <code>dealerDeals</code>)। একইভাবে Review-তে <code>fromId</code> / <code>toId</code> আর Report-এ <code>byId</code> / <code>againstId</code>, দুটোই User।</p>
+
+<h2>(গ) M : N, আসলে লুকানো একটা মাঝের table</h2>
+<div class="fig"><div data-er="relMN"></div><div class="cap">Diagram-এ যেভাবে আঁকা: ড্যাশ line, দুই মাথায় কাকের পা</div></div>
+<div class="fig"><div data-er="p3"></div><div class="cap">Database-এ আসলে যা আছে: Prisma নিজে <code>_ListingDistricts</code> নামে একটা table বানায়, যার দুইটা column: A = district-এর id, B = listing-এর id (Prisma নাম দুটো বর্ণমালা ক্রমে বসায়: District আগে, Listing পরে)</div></div>
+<p>Relational database সরাসরি M:N রাখতে পারে না। তাই মাঝে একটা <b>join table</b> লাগে: প্রতিটা row মানে "এই listing এই district-এ দেখাবে"। এই join table-এ নিজের কোনো data নেই, তাই diagram-এ আলাদা বাক্স না এঁকে <b>dashed line</b> দেওয়া হয়েছে।</p>
+
+<h2>(ঘ) নিজের সাথে নিজের সম্পর্ক (self relation)</h2>
+<div class="fig"><div data-er="p4"></div></div>
+<p>পাশাপাশি জেলা: একটা district-এর <b>অনেক প্রতিবেশী district</b>, আর তারাও district। তাই line District থেকে বেরিয়ে <b>আবার District-এই</b> ফেরে (M:N, dashed)। Upazila-রও ঠিক একই রকম প্রতিবেশী সম্পর্ক আছে। "আশেপাশে খোঁজো" (wider area) feature এটা ব্যবহার করে।</p>
+
+<h2>(ঙ) M : N যেটাকে মাঝের table দিয়ে ভাঙা হয়েছে, কারণ মাঝের table-এর নিজের data আছে</h2>
+<div class="fig"><div data-er="p5"></div></div>
+<p>অনেক dealer অনেক listing-এ bid করে, তাই এটাও আসলে M:N। কিন্তু প্রতিটা bid-এর <b>নিজের তথ্য</b> আছে: দাম (<code>pricePerKg</code>), সময় (<code>createdAt</code>)। লুকানো join table-এ এগুলো রাখা যায় না। তাই <b>Bid</b> একটা আসল table, আর M:N ভেঙে <b>দুইটা 1:N</b> হয়েছে: User ‖──&lt; Bid &gt;──‖ Listing। <b>Offer</b>-ও ঠিক একই কাজ করে (quantity, দাম, reply time রাখে)।</p>
+
+<div class="one">৫ pattern: <b>FK+UK = 1:1</b> · <b>একই table দুইবার = role</b> · <b>dashed = লুকানো join table</b> · <b>নিজের সাথে = self</b> · <b>data থাকলে মাঝের আসল table (Bid, Offer)</b></div>
+
+<!-- ============================================================ 7 -->
+<h1 class="newpage">৭. FreshNest-এর সব সম্পর্ক, এলাকা ধরে</h1>
+<p>৩৯টা line একসাথে দেখলে ভয় লাগে। তাই ৭টা এলাকায় ভাগ করা হলো। প্রতিটা ছবিতে শুধু ওই এলাকার table, আর প্রতিটা table-এ শুধু দরকারি column (slide-এ সব column আছে)। Table-এ প্রতিটা সম্পর্ক <b>দুই দিক থেকে</b> পড়া আছে।</p>
+
+<h2>৭.১ জায়গা: District, Upazila <span class="pill">3 solid + 4 dashed</span></h2>
+<div class="fig"><div data-er="a71"></div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>District ‖──&lt; Upazila<br><code>Upazila.districtId</code></td><td>একটা district-এ অনেক upazila · প্রতিটা upazila ঠিক একটা district-এ</td></tr>
+  <tr><td>District o|──&lt; User<br><code>User.districtId</code> (optional)</td><td>একটা district-এ অনেক user থাকে · একজন user-এর district একটা বা নেই (admin)</td></tr>
+  <tr><td>Upazila o|──&lt; User<br><code>User.upazilaId</code> (optional)</td><td>একটা upazila-য় অনেক user · একজন user-এর upazila একটা বা নেই</td></tr>
+</table>
+<p><b>Diagram-এ দেখা যায় না, কিন্তু schema-তে আছে:</b> Upazila-তে <code>(districtId, name)</code> একসাথে unique। একই নামের upazila দুই জেলায় থাকতে পারে, এক জেলায় দুইবার না।</p>
+<div class="fig"><div data-er="a71m"></div><div class="cap">৪টা dashed line: দুইটা প্রতিবেশী (self), দুইটা listing-এর লক্ষ্য এলাকা</div></div>
+<table>
+  <tr><th style="width:32%">Dashed line</th><th>মানে</th></tr>
+  <tr><td>District ⋯ District</td><td>প্রতিবেশী জেলা (<code>DistrictNeighbours</code>)</td></tr>
+  <tr><td>Upazila ⋯ Upazila</td><td>প্রতিবেশী উপজেলা (<code>UpazilaNeighbours</code>)</td></tr>
+  <tr><td>Listing ⋯ District</td><td>listing কোন কোন জেলাকে দেখানো হবে (<code>targetDistricts</code>)</td></tr>
+  <tr><td>Listing ⋯ Upazila</td><td>listing কোন কোন উপজেলাকে দেখানো হবে (<code>targetUpazilas</code>)</td></tr>
+</table>
+
+<h2 class="newpage">৭.২ User-এর নিজের খাতাগুলো <span class="pill">6 solid</span></h2>
+<div class="fig"><div data-er="a72"></div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th><th style="width:26%">কেন আছে</th></tr>
+  <tr><td>User ‖──&lt; PasswordReset</td><td>একজন user অনেকবার reset চাইতে পারে · প্রতিটা reset code ঠিক একজন user-এর</td><td>SMS code (শুধু hash), মেয়াদ, কয়বার চেষ্টা</td></tr>
+  <tr><td>User ‖──&lt; Notification</td><td>একজনের অনেক notice · প্রতিটা notice একজনের</td><td>bell-এর notice ("save notice for …")</td></tr>
+  <tr><td>User ‖──&lt; VerificationDoc</td><td>একজনের অনেক document · প্রতিটা document একজনের</td><td>NID, trade licence ইত্যাদি</td></tr>
+  <tr><td>User ‖──&lt; Vehicle (<code>ownerId</code>)</td><td>একজন transport provider-এর অনেক গাড়ি · প্রতিটা গাড়ির মালিক একজন</td><td>offer দেওয়া হয় গাড়ি ধরে ধরে</td></tr>
+  <tr><td>User ‖──&lt; AdminLog (<code>actorId</code>)</td><td>একজন admin-এর অনেক log · প্রতিটা log একজন admin-এর কাজ</td><td>কোন admin কী করল, তার হিসাব</td></tr>
+  <tr><td>User ‖──&lt; CaseLock (<code>adminId</code>)</td><td>একজন admin অনেক case "ধরে" রাখতে পারে · প্রতিটা lock একজন admin-এর</td><td>দুইজন admin একই case একসাথে না ধরে; ১৫ মিনিট কিছু না করলে ছেড়ে যায়</td></tr>
+</table>
+<p>এই ছয়টার <b>সবগুলোতে FK থাকে ছোট table-টায়</b>, আর User-এর দিকে ‖। মানে প্রতিটা row ঠিক একজন user-এর।</p>
+
+<h2 class="newpage">৭.৩ বিক্রি: Listing, Bid, Offer <span class="pill">7 solid</span></h2>
+<div class="fig"><div data-er="a73a"></div><div class="cap">Listing কার, কোন পণ্য, কোথায়</div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>Product o|──&lt; Listing (<code>productId</code>, optional)</td><td>একটা পণ্যের অনেক listing · একটা listing-এর পণ্য তালিকা থেকে একটা, বা নেই (farmer নিজে নাম লিখলে: <code>customName</code>)</td></tr>
+  <tr><td>Upazila ‖──&lt; Listing (<code>upazilaId</code>)</td><td>একটা upazila-য় অনেক listing · প্রতিটা listing-এর মাল ঠিক একটা upazila-য়</td></tr>
+  <tr><td>User ‖──&lt; Listing (<code>farmerId</code>)</td><td>একজন farmer অনেক listing দেয় · প্রতিটা listing ঠিক একজন farmer-এর</td></tr>
+</table>
+<div class="fig"><div data-er="a73b"></div><div class="cap">Dealer-রা listing-এ bid বা offer দেয় (pattern ঙ)</div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>Listing ‖──&lt; Bid</td><td>একটা listing-এ অনেক bid (open bidding) · প্রতিটা bid একটা listing-এ</td></tr>
+  <tr><td>User ‖──&lt; Bid (<code>dealerId</code>)</td><td>একজন dealer অনেক bid দেয় · প্রতিটা bid একজন dealer-এর</td></tr>
+  <tr><td>Listing ‖──&lt; Offer</td><td>একটা listing-এ অনেক offer (fixed price) · প্রতিটা offer একটা listing-এ</td></tr>
+  <tr><td>User ‖──&lt; Offer (<code>dealerId</code>)</td><td>একজন dealer অনেক offer দেয় · প্রতিটা offer একজন dealer-এর</td></tr>
+</table>
+
+<h2 class="newpage">৭.৪ Deal: diagram-এর কেন্দ্র <span class="pill">4 solid</span></h2>
+<div class="fig"><div data-er="a74"></div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>Listing ‖──&lt; Deal</td><td>একটা listing থেকে অনেক deal হতে পারে (fixed price-এ কয়েকজন dealer আলাদা আলাদা অংশ কেনে) · প্রতিটা deal একটা listing থেকে</td></tr>
+  <tr><td>User ‖──&lt; Deal (<code>farmerId</code>)</td><td>একজন farmer-এর অনেক deal · প্রতিটা deal-এ ঠিক একজন farmer</td></tr>
+  <tr><td>User ‖──&lt; Deal (<code>dealerId</code>)</td><td>একজন dealer-এর অনেক deal · প্রতিটা deal-এ ঠিক একজন dealer</td></tr>
+  <tr><td>Offer o|──o| Deal (<code>offerId</code>, FK + UK)</td><td>একটা offer থেকে বড়জোর একটা deal · একটা deal-এর offer একটা, বা নেই (bidding থেকে এলে)</td></tr>
+</table>
+<div class="box story"><div class="h">🟡 Deal-এ farmerId কেন আবার, listing থেকেই তো farmer পাওয়া যায়?</div>
+<p>ঠিক, listing-এর মধ্যেই farmer আছে। তবু Deal-এ <code>farmerId</code> আলাদা রাখা হয়েছে, যাতে "আমার সব deal" খুঁজতে listing ঘুরে আসতে না হয়: এক ধাপে farmer-এর বা dealer-এর deal পাওয়া যায়। এটা ইচ্ছা করে রাখা একটা shortcut।</p></div>
+
+<h2 class="newpage">৭.৫ পরিবহন: TransportOffer <span class="pill">3 solid</span></h2>
+<div class="fig"><div data-er="a75"></div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>Deal ‖──&lt; TransportOffer</td><td>একটা deal-এ অনেক transport offer আসে, dealer একটা বাছে · প্রতিটা offer একটা deal-এর জন্য</td></tr>
+  <tr><td>User ‖──&lt; TransportOffer (<code>transporterId</code>)</td><td>একজন transport provider অনেক offer দেয় · প্রতিটা offer একজনের</td></tr>
+  <tr><td>Vehicle ‖──&lt; TransportOffer</td><td>একটা গাড়ি নিয়ে অনেক offer (আলাদা আলাদা deal-এ) · প্রতিটা offer ঠিক একটা গাড়ির</td></tr>
+</table>
+<p>বাম পাশের User ‖──&lt; Vehicle line-টা ৭.২-এর (গাড়ির মালিক)। Pickup আর delivery code Deal table-এই থাকে (<code>pickupCode</code>, <code>deliveryCode</code>)।</p>
+
+<h2 class="newpage">৭.৬ Deal-এর পরে: বাতিল, review, গাড়ি আটকে যাওয়া <span class="pill">9 solid</span></h2>
+<div class="fig"><div data-er="a76"></div><div class="cap">পরিষ্কার রাখতে User আর Upazila-র line এই ছবিতে বাদ; নিচের table-এ সব আছে</div></div>
+<table>
+  <tr><th style="width:34%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>Deal ‖──&lt; CancelRequest</td><td>একটা deal-এ বাতিলের অনুরোধ আসতে পারে · প্রতিটা অনুরোধ একটা deal-এর</td></tr>
+  <tr><td>User ‖──&lt; CancelRequest (<code>byId</code>)</td><td>কে অনুরোধ করল (<code>byRole</code>-এ farmer না dealer)</td></tr>
+  <tr><td>Deal ‖──&lt; Review</td><td>একটা deal শেষে review · প্রতিটা review একটা deal-এর</td></tr>
+  <tr><td>User ‖──&lt; Review (<code>fromId</code>) আর (<code>toId</code>)</td><td>কে লিখল, কাকে লিখল: দুইটা role (pattern খ)</td></tr>
+  <tr><td>Deal ‖──&lt; DeliveryFailure</td><td>পথে গাড়ি আটকে গেলে report · প্রতিটা report একটা deal-এর</td></tr>
+  <tr><td>User ‖──&lt; DeliveryFailure (<code>reportedById</code>)</td><td>কোন driver report করল</td></tr>
+  <tr><td>Upazila ‖──&lt; DeliveryFailure (<code>upazilaId</code>)</td><td>গাড়ি <b>কোথায়</b> আটকে আছে; emergency sale ওই upazila-তেই খোলে</td></tr>
+  <tr><td>DeliveryFailure o|──o| Listing (<code>failureId</code>, FK + UK)</td><td>একটা failure থেকে বড়জোর একটা emergency listing · সাধারণ listing-এ ঘরটা খালি (pattern ক)</td></tr>
+</table>
+<p><b>Diagram-এ দেখা যায় না, কিন্তু schema-তে আছে:</b> Review-এ <code>(dealId, fromId, toId)</code> একসাথে unique। এক deal-এ একজন অন্যজনকে একবারই review দিতে পারে।</p>
+
+<h2 class="newpage">৭.৭ অভিযোগ: Report <span class="pill">3 solid</span></h2>
+<div class="fig"><div data-er="a77"></div><div class="cap">বাম পাশে User থেকে Review-এর দুইটা line (fromId, toId) ৭.৬-এর</div></div>
+<table>
+  <tr><th style="width:32%">Line</th><th>দুই দিক থেকে পড়ো</th></tr>
+  <tr><td>User ‖──&lt; Report (<code>byId</code>)</td><td>একজন অনেক অভিযোগ করতে পারে · প্রতিটা অভিযোগ একজনের করা</td></tr>
+  <tr><td>User ‖──&lt; Report (<code>againstId</code>)</td><td>একজনের বিরুদ্ধে অনেক অভিযোগ আসতে পারে · প্রতিটা অভিযোগ একজনের বিরুদ্ধে</td></tr>
+  <tr><td>Review o|──&lt; Report (<code>reviewId</code>, optional)</td><td>একটা review নিয়ে অনেক অভিযোগ হতে পারে · একটা অভিযোগ বড়জোর একটা review নিয়ে (খারাপ ভাষার review report করা)</td></tr>
+</table>
+
+<h2>৭.৮ যাদের কোনো line নেই</h2>
+<table>
+  <tr><th style="width:20%">Table</th><th>কেন line নেই</th></tr>
+  <tr><td><b>Setting</b></td><td>app-এর setting: key আর একটা JSON মান। কোনো row-এর সাথে বাঁধা না।</td></tr>
+  <tr><td><b>Company</b></td><td>sponsor company। এর <code>upazilaIds</code> একটা সংখ্যার তালিকা (<code>int[]</code>), FK না, তাই line নেই।</td></tr>
+  <tr><td><b>Announcement</b></td><td>admin-এর ঘোষণা। <code>byId</code> সাধারণ লেখা হিসেবে রাখা, schema-তে সম্পর্ক হিসেবে ঘোষণা করা নেই, তাই line নেই।</td></tr>
+</table>
+
+<table>
+  <tr><th>এলাকা</th><th>৭.১</th><th>৭.২</th><th>৭.৩</th><th>৭.৪</th><th>৭.৫</th><th>৭.৬</th><th>৭.৭</th><th>মোট</th></tr>
+  <tr><td>Solid line</td><td>৩</td><td>৬</td><td>৭</td><td>৪</td><td>৩</td><td>৯</td><td>৩</td><td><b>৩৫</b></td></tr>
+  <tr><td>Dashed line</td><td>৪</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td><b>৪</b></td></tr>
+</table>
+
+<!-- ============================================================ 8 -->
+<h1 class="newpage">৮. একটা বিক্রির জীবন: কোন table-এ কী লেখা হয়</h1>
+<div class="box story"><div class="h">🟡 করিমের আলু</div>
+<p>কৃষক <b>করিম</b> ৫০০ kg আলু open bidding-এ দিলেন। পাইকার <b>রহিম</b> bid করে জিতলেন। গাড়িওয়ালা <b>জামাল</b> মাল পৌঁছে দিলেন। নিচে প্রতিটা ধাপে database-এ কোন table-এ নতুন row হয়, আর তার FK-গুলোতে কী বসে। (তিনজনই আগে থেকে User table-এ আছেন।)</p></div>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:24%">কী ঘটল</th><th style="width:16%">নতুন row</th><th>FK-গুলোতে কী বসল</th></tr>
+  <tr><td>১</td><td>করিম listing দিলেন</td><td><b>Listing</b> (FN-1001)</td><td><code>farmerId</code> = করিম · <code>productId</code> = আলু · <code>upazilaId</code> = করিমের upazila · <code>failureId</code> = খালি</td></tr>
+  <tr><td>২</td><td>রহিম আর আরও দুইজন bid করলেন</td><td><b>Bid</b> × কয়েকটা</td><td>প্রতিটায় <code>listingId</code> = FN-1001 · <code>dealerId</code> = যে bid করল</td></tr>
+  <tr><td>৩</td><td>সময় শেষ, timer সবচেয়ে বড় bid নিল</td><td><b>Deal</b></td><td><code>listingId</code> = FN-1001 · <code>farmerId</code> = করিম · <code>dealerId</code> = রহিম · <code>offerId</code> = খালি (bidding থেকে)</td></tr>
+  <tr><td>৪</td><td>সবাইকে জানানো হলো</td><td><b>Notification</b> × কয়েকটা</td><td>প্রতিটায় <code>userId</code> = যাকে জানানো হলো</td></tr>
+  <tr><td>৫</td><td>জামাল তার ট্রাক নিয়ে offer দিলেন, রহিম বাছলেন</td><td><b>TransportOffer</b></td><td><code>dealId</code> = এই deal · <code>transporterId</code> = জামাল · <code>vehicleId</code> = জামালের ট্রাক</td></tr>
+  <tr><td>৬</td><td>Pickup আর delivery code মিলল, deal শেষ</td><td>নতুন row না, Deal <b>বদলায়</b></td><td>Deal-এর status → IN_TRANSIT → COMPLETED</td></tr>
+  <tr><td>৭</td><td>রহিম করিমকে ৫ তারা দিলেন</td><td><b>Review</b></td><td><code>dealId</code> = এই deal · <code>fromId</code> = রহিম · <code>toId</code> = করিম</td></tr>
+</table>
+<div class="box how"><div class="h">👀 যদি অন্য পথে যেত</div>
+<ul>
+  <li><b>Fixed price হলে:</b> ধাপ ২-এ Bid-এর বদলে <b>Offer</b> row; farmer accept করলে Deal-এর <code>offerId</code> = ওই offer।</li>
+  <li><b>পথে ট্রাক আটকে গেলে:</b> <b>DeliveryFailure</b> row (<code>dealId</code>, <code>reportedById</code> = জামাল, <code>upazilaId</code> = যেখানে আটকে)। Admin approve করলে নতুন emergency <b>Listing</b>, যার <code>failureId</code> = ওই failure।</li>
+  <li><b>কেউ বাতিল চাইলে:</b> <b>CancelRequest</b> row (<code>dealId</code>, <code>byId</code>)।</li>
+</ul></div>
+<div class="one">একটা বিক্রি: <b>Listing → Bid/Offer → Deal → TransportOffer → Review</b>। প্রতিটা নতুন row আগের row-এর নম্বর (FK) লিখে রাখে।</div>
+
+<!-- ============================================================ 9 -->
+<div class="land">
+<h1 class="newpage">৯. পুরো ER diagram (slide 33)</h1>
+<div class="fig"><img src="../presentation/diagrams-full/er-diagram.png"></div>
+<div class="mapgrid">
+  <div><b>কলাম ১:</b> District, Upazila, Product, Setting, Company, CaseLock</div>
+  <div><b>কলাম ২:</b> User, PasswordReset, Notification</div>
+  <div><b>কলাম ৩:</b> VerificationDoc, AdminLog, Announcement, Report</div>
+  <div><b>কলাম ৪:</b> Listing, Bid</div>
+  <div><b>কলাম ৫:</b> Offer, Review, CancelRequest</div>
+  <div><b>কলাম ৬:</b> Deal, Vehicle</div>
+  <div><b>কলাম ৭:</b> TransportOffer, DeliveryFailure</div>
+</div>
+</div>
+
+<h1 class="newpage">৯. Slide 33 কীভাবে present করবে</h1>
+<div class="box walk"><div class="h">✅ বড় diagram পড়ার কৌশল</div>
+<ol>
+  <li><b>বাম থেকে ডানে</b> চোখ চালাও: বামে জায়গা আর setting, তারপর User, তারপর Listing, তারপর Offer, ডানে Deal আর পরিবহন। মোটামুটি বিক্রির ক্রমেই সাজানো।</li>
+  <li><b>সব line পড়তে যেয়ো না।</b> একটা line ধরে আঙুল দিয়ে দেখাও (যেমন Listing → Bid), তারপর শুধু নিয়মটা বলো: "FK যেখানে, কাকের পা সেখানে।"</li>
+  <li><b>উপরের অনেক line বেশিরভাগই User-এর।</b> প্রায় সব table কাউকে না কাউকে User হিসেবে চেনে (farmer, dealer, driver, admin)।</li>
+  <li>Examiner আঙুল দিয়ে কোনো line দেখালে: দুই মাথার চিহ্ন দেখো, অধ্যায় ৫-এর ৩ ধাপে দুই দিক থেকে পড়ো।</li>
+</ol></div>
+<div class="box say"><div class="h">🎤 Board-কে বলো (৪০ সেকেন্ড)</div><div class="en">
+"This is the ER diagram of our PostgreSQL database. It has twenty-two tables. Each box is a table with its columns and types; PK is the primary key, FK is a foreign key, and UK means unique. Every solid line is one foreign key, drawn in crow's foot notation: two bars mean exactly one, a circle and a bar mean zero or one, and the crow's foot means many. User and Deal are the centre: a farmer's Listing receives Bids or Offers from dealers, the winning bid or an accepted offer becomes a Deal, and the Deal then gets TransportOffers, Reviews, CancelRequests or a DeliveryFailure. Offer to Deal and DeliveryFailure to Listing are one-to-one, because the foreign key is also unique. The four dashed lines are many-to-many links that Prisma stores in hidden join tables."</div></div>
+<div class="box story"><div class="h">💡 ছোট করে বলতে হলে (১৫ সেকেন্ড)</div>
+<p class="en" style="font-style:italic">"Twenty-two tables. Every line is a foreign key in crow's foot notation. The main path is Listing, then Bid or Offer, then Deal, then TransportOffer and Review."</p></div>
+
+<h1 class="newpage">৯. Present করার জন্য সেরা ১০টা relation</h1>
+<p>পুরো diagram ব্যাখ্যা করতে হবে না। এই ১০টা বললেই যথেষ্ট, কারণ <b>প্রতিটা আলাদা একটা ধারণা দেখায়</b>। ক্রমটা একটা বিক্রির গল্পের মতো (জায়গা → কৃষক বেচে → dealer কেনে → deal → পরিবহন → সমস্যা), তাই slide 33-এ আঙুল দিয়ে দেখাতে দেখাতে বলতে পারবে।</p>
+<table class="top10">
+  <tr><th style="width:4%">#</th><th style="width:22%">Relation</th><th style="width:33%">নতুন ধারণা</th><th>Board-কে বলো</th></tr>
+  <tr><td class="n">1</td><td><b>District → Upazila</b><br><span data-sym="rq"></span><br><span class="kd">1:N, থাকতেই হবে</span></td><td><b>মূল line।</b> একটা জেলায় অনেক উপজেলা; প্রতিটা উপজেলা ঠিক একটা জেলায়। FK: <code>Upazila.districtId</code></td><td class="en">"One district has many upazilas, and every upazila belongs to exactly one district. The foreign key is Upazila.districtId."</td></tr>
+  <tr><td class="n">2</td><td><b>District ⋯ District</b><br><span data-sym="mm"></span><br><span class="kd">M:N, নিজের সাথে</span></td><td><b>নিজের সাথে নিজের।</b> জেলা জেলার প্রতিবেশী। "আশেপাশে খোঁজো" এটা দিয়েই কাজ করে।</td><td class="en">"Districts are linked to themselves as neighbours. That's how the wider-area search finds nearby districts."</td></tr>
+  <tr><td class="n">3</td><td><b>User → Listing</b><br><span data-sym="rq"></span><br><span class="kd">1:N, থাকতেই হবে</span></td><td><b>ব্যবসার মূল line।</b> একজন কৃষক অনেক listing দেয়; প্রতিটা listing-এর ঠিক একজন কৃষক। FK: <code>Listing.farmerId</code></td><td class="en">"One farmer posts many listings. Each listing has exactly one farmer, through farmerId."</td></tr>
+  <tr><td class="n">4</td><td><b>Product → Listing</b><br><span data-sym="op"></span><br><span class="kd">1:N, খালি হতে পারে</span></td><td><b>খালি হতে পারে।</b> তালিকার বাইরের product লিখলে <code>productId</code> খালি থাকে।</td><td class="en">"A listing usually points to a product, but productId is optional. When a farmer types a product that isn't in the list, the field is empty."</td></tr>
+  <tr><td class="n">5</td><td><b>Listing ⋯ District</b><br><span data-sym="mm"></span><br><span class="kd">M:N, dashed</span></td><td><b>Dashed, লুকানো table।</b> listing কোন কোন জেলায় দেখাবে। জোড়াগুলো থাকে <code>_ListingDistricts</code>-এ।</td><td class="en">"A listing can be shown to many districts, and a district sees many listings. Prisma keeps these pairs in a hidden join table, so the line is dashed."</td></tr>
+  <tr><td class="n">6</td><td><b>Listing → Bid ← User</b><br><span data-sym="rq"></span> <b>×2</b><br><span class="kd">দুইটা 1:N</span></td><td><b>মাঝের আসল table।</b> dealer আর listing আসলে M:N, কিন্তু প্রতিটা bid-এর নিজের দাম আর সময় আছে।</td><td class="en">"Dealers and listings are many-to-many, but each bid has its own price and time. So Bid is a real table with two one-to-many lines."</td></tr>
+  <tr><td class="n">7</td><td><b>Offer → Deal</b><br><span data-sym="opuk"></span><br><span class="kd">1:1, খালি হতে পারে</span></td><td><b>1:1।</b> <code>Deal.offerId</code> FK আবার UK-ও, তাই একটা offer থেকে বড়জোর একটা deal।</td><td class="en">"Deal.offerId is a foreign key and also unique, so one offer becomes at most one deal. Bidding deals have no offer."</td></tr>
+  <tr><td class="n">8</td><td><b>User → Deal (দুইটা line)</b><br><span data-sym="rq"></span> <b>×2</b><br><span class="kd">role</span></td><td><b>Role।</b> একই দুই table-এর মধ্যে দুইটা line: <code>farmerDeals</code> আর <code>dealerDeals</code>।</td><td class="en">"A deal has two users, the farmer and the dealer. So there are two lines from User to Deal, with the names farmerDeals and dealerDeals."</td></tr>
+  <tr><td class="n">9</td><td><b>Deal → TransportOffer ← Vehicle</b><br><span data-sym="rq"></span> <b>×3</b><br><span class="kd">তিনটা parent</span></td><td><b>তিনটা parent।</b> TransportOffer-এ তিনটা FK: <code>dealId</code>, <code>transporterId</code>, <code>vehicleId</code>।</td><td class="en">"One deal gets many transport offers. Each offer comes from one transporter and names one exact vehicle."</td></tr>
+  <tr><td class="n">10</td><td><b>DeliveryFailure → Listing</b><br><span data-sym="opuk"></span><br><span class="kd">1:1, ঘুরে শুরুতে</span></td><td><b>Loop।</b> গাড়ি আটকালে failure থেকে বড়জোর একটা emergency listing। FK + UK: <code>Listing.failureId</code></td><td class="en">"If a vehicle gets stuck, the failure creates at most one emergency listing. So the diagram loops: Listing, Deal, DeliveryFailure, and a new Listing."</td></tr>
+</table>
+<div class="box how"><div class="h">👀 দেখেই কীভাবে আলাদা চিনবে</div>
+<ul>
+  <li><b>Solid line, এক মাথায় কাকের পা</b> → 1:N (1, 3, 9)। এক মাথায় <b>গোল</b> থাকলে খালি হতে পারে (4)।</li>
+  <li><b>দুই মাথায় গোল</b> → 1:1 (7, 10)।</li>
+  <li><b>Dashed line</b> → M:N, লুকানো table (2, 5)। Line একই table-এ ফিরে গেলে নিজের সাথে নিজের (2)।</li>
+  <li><b>একই দুই table-এর মধ্যে দুইটা line</b> → role (8)।</li>
+  <li><b>মাঝে নিজের data-ওয়ালা table</b> → M:N ভেঙে দুইটা 1:N (6)।</li>
+</ul></div>
+<div class="box say"><div class="h">🎤 মাত্র ৩০ সেকেন্ড পেলে</div><div class="en">
+"Most of the 39 lines are one-to-many, for example one farmer has many listings. Two are one-to-one, because the foreign key is also unique: Offer to Deal, and DeliveryFailure to Listing. Four dashed lines are many-to-many through hidden join tables, like the districts a listing is shown to. And Deal links to User twice, once as the farmer and once as the dealer."</div></div>
+
+<!-- ============================================================ 10 -->
+<h1 class="newpage">১০. Viva প্রশ্ন-উত্তর</h1>
+<div class="box trap qa-page"><div class="h">⚠️ সম্ভাব্য প্রশ্ন (উত্তর English-এ)</div>
+<div class="qa"><span class="qq">Q: What is an ER diagram?</span><br>It is the design of the database: the tables (entities), their columns and keys, and the relationships between them.</div>
+<div class="qa"><span class="qq">Q: What is the difference between a primary key, a foreign key and a unique key?</span><br>A primary key identifies each row. A foreign key stores the primary key of another table, which links the two tables. A unique key means no two rows can have the same value, like a user's phone number.</div>
+<div class="qa"><span class="qq">Q: How do you read crow's foot notation?</span><br>Each end of a line shows how many rows of the table next to it: two bars mean exactly one, a circle and a bar mean zero or one, and the crow's foot means many. You read a line from both sides.</div>
+<div class="qa"><span class="qq">Q: Which tables are the centre of the design?</span><br>User and Deal. Almost every table refers to a user, and a deal connects the listing, the farmer, the dealer, transport, reviews and failures.</div>
+<div class="qa"><span class="qq">Q: Where do you have a one-to-one relationship?</span><br>Deal.offerId and Listing.failureId. Both are foreign keys that are also unique, so one offer gives at most one deal, and one delivery failure gives at most one emergency listing.</div>
+<div class="qa"><span class="qq">Q: Why are there two lines between User and Deal?</span><br>Because a deal has two users in different roles, the farmer and the dealer. Each role is its own foreign key, farmerId and dealerId. Review (from and to) and Report (by and against) work the same way.</div>
+<div class="qa"><span class="qq">Q: What are the dashed lines?</span><br>Many-to-many relationships: neighbouring districts, neighbouring upazilas, and the districts and upazilas a listing is shown to. Prisma stores each one in a hidden join table with two columns.</div>
+<div class="qa"><span class="qq">Q: Many dealers bid on many listings. Why is that not a dashed many-to-many line?</span><br>Because each bid has its own data, the price and the time. So Bid is a real table, and the many-to-many is split into two one-to-many relationships. Offer works the same way.</div>
+<div class="qa"><span class="qq">Q: Why are some foreign keys optional?</span><br>Because the link does not always exist: an admin has no district, a custom product has no Product row, a deal from bidding has no offer, and a normal listing has no delivery failure.</div>
+<div class="qa"><span class="qq">Q: How does the database stop wrong links?</span><br>Foreign key constraints. The database refuses a foreign key value that does not exist in the other table. This is called referential integrity.</div>
+<div class="qa"><span class="qq">Q: What happens to the child rows when a deal is deleted?</span><br>The schema uses onDelete Cascade for tables like TransportOffer, Review, CancelRequest and DeliveryFailure, so their rows are removed with the deal. If a review is deleted, a report about it keeps existing with its reviewId set to empty.</div>
+<div class="qa"><span class="qq">Q: Is the database normalised?</span><br>Mostly yes: each table stores one kind of thing and points to others by ID instead of copying their data. A few things are kept on purpose for speed, for example Deal also stores farmerId, so a user's deals can be found in one step.</div>
+<div class="qa"><span class="qq">Q: How is this different from the class diagram?</span><br>The class diagram shows the code: classes with attributes and methods. The ER diagram shows the database: tables, columns, keys and foreign keys, without methods.</div>
+<div class="qa"><span class="qq">Q: Which tables have no relationships?</span><br>Setting, Company and Announcement. Setting is app configuration, Company keeps its upazilas as a list of numbers, and Announcement stores who wrote it as plain text.</div>
+</div>
+
+<!-- ============================================================ 11 -->
+<h1 class="newpage">১১. Cheat sheet</h1>
+<table class="cheat">
+  <tr><th style="width:26%">বিষয়</th><th>মনে রাখো</th></tr>
+  <tr><td>সংখ্যা</td><td>২২ table · ৩৯ line = ৩৫ solid (প্রতিটা একটা FK) + ৪ dashed (M:N)</td></tr>
+  <tr><td>বাক্স</td><td>উপরে table-এর নাম · নিচে column · বামে key · ডানে type</td></tr>
+  <tr><td>PK / FK / UK</td><td>নিজের নম্বর / অন্য table-এর নম্বর / একই মান দুইবার না</td></tr>
+  <tr><td>চিহ্ন</td><td>‖ ঠিক একটা · o| একটা বা শূন্য · কাকের পা অনেক · dashed অনেক-অনেক</td></tr>
+  <tr><td>পড়ার নিয়ম</td><td>চিহ্ন বলে <b>পাশের table-এর</b> সংখ্যা · সবসময় দুই দিক থেকে পড়ো</td></tr>
+  <tr><td>৩ shortcut</td><td>FK যেখানে, কাকের পা সেখানে · required → ‖, optional → o| · FK + UK → 1:1</td></tr>
+  <tr><td>1 : 1</td><td>Offer–Deal (<code>offerId</code>) · DeliveryFailure–Listing (<code>failureId</code>)</td></tr>
+  <tr><td>Role (একই table দুইবার)</td><td>Deal: farmer/dealer · Review: from/to · Report: by/against</td></tr>
+  <tr><td>Dashed (M:N)</td><td>District⋯District · Upazila⋯Upazila · Listing⋯District · Listing⋯Upazila</td></tr>
+  <tr><td>মাঝের আসল table</td><td>Bid, Offer (নিজের data আছে বলে)</td></tr>
+  <tr><td>Optional FK</td><td>User.districtId, User.upazilaId, Listing.productId, Listing.failureId, Deal.offerId, Report.reviewId</td></tr>
+  <tr><td>কেন্দ্র</td><td>User আর Deal</td></tr>
+  <tr><td>বিক্রির পথ</td><td>Listing → Bid/Offer → Deal → TransportOffer → Review</td></tr>
+  <tr><td>Line নেই</td><td>Setting, Company, Announcement</td></tr>
+</table>
+<div class="fig"><div data-er="sample"></div><div class="cap">এই একটা ছবি মনে রাখলেই হবে: "একটা District-এ অনেক Upazila; প্রতিটা Upazila ঠিক একটা District-এ।"</div></div>
+
+<!-- ============================================================ 12 -->
+<h1 class="newpage">১২. সব relation এক তালিকায়</h1>
+<div class="box what"><div class="h">🔷 এই তালিকা কীভাবে পড়বে</div>
+<ul>
+  <li><b>A → B</b> মানে: A-র একটা row-এর সাথে B-র অনেক row। <b>FK থাকে B-তে</b> (ডান পাশের table-এ)। "FK কোথায়" column-এ ঠিক সেই ঘরটা লেখা।</li>
+  <li><b>A ⋯ B</b> (dashed) মানে: M:N। কোনো table-এ FK column নেই; Prisma-র বানানো <b>লুকানো table</b>-এ id-জোড়া থাকে।</li>
+  <li>রকম 4টা: <span data-sym="rq"></span> 1:N, থাকতেই হবে · <span data-sym="op"></span> 1:N, খালি হতে পারে<br><span data-sym="opuk"></span> 1:1, খালি হতে পারে (FK + UK) · <span data-sym="mm"></span> M:N, dashed</li>
+  <li><b>role</b> লেখা থাকলে: একই দুই table-এর মধ্যে একাধিক line, প্রতিটার নাম আলাদা (pattern খ)।</li>
+</ul></div>
+<div class="one">মোট 39টা: 35 solid (প্রতিটা একটা FK) + 4 dashed (M:N)। 1:1 মাত্র 2টা, বাকি সব 1:N।</div>
+
+<h2>১২.১ জায়গা: District, Upazila <span class="pill">3 solid + 4 dashed</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>1</td><td><b>District → Upazila</b></td><td><code>Upazila.districtId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা জেলায় অনেক উপজেলা; প্রতিটা উপজেলা ঠিক একটা জেলায়</td></tr>
+  <tr><td>2</td><td><b>District → User</b></td><td><code>User.districtId</code></td><td><span data-sym="op"></span><br><span class="kd">1:N · খালি হতে পারে</span></td><td>একটা জেলায় অনেক user; admin-এর জেলা নেই, তাই খালি হতে পারে</td></tr>
+  <tr><td>3</td><td><b>Upazila → User</b></td><td><code>User.upazilaId</code></td><td><span data-sym="op"></span><br><span class="kd">1:N · খালি হতে পারে</span></td><td>একটা উপজেলায় অনেক user; খালি হতে পারে</td></tr>
+  <tr><td>4</td><td><b>District ⋯ District</b></td><td><code>_DistrictNeighbours</code><br><span class="kd">লুকানো table</span></td><td><span data-sym="mm"></span><br><span class="kd">M:N · dashed</span></td><td>পাশাপাশি জেলা (নিজের সাথে নিজের)</td></tr>
+  <tr><td>5</td><td><b>Upazila ⋯ Upazila</b></td><td><code>_UpazilaNeighbours</code><br><span class="kd">লুকানো table</span></td><td><span data-sym="mm"></span><br><span class="kd">M:N · dashed</span></td><td>পাশাপাশি উপজেলা (নিজের সাথে নিজের)</td></tr>
+  <tr><td>6</td><td><b>Listing ⋯ District</b></td><td><code>_ListingDistricts</code><br><span class="kd">লুকানো table</span></td><td><span data-sym="mm"></span><br><span class="kd">M:N · dashed</span></td><td>listing কোন কোন জেলায় দেখাবে</td></tr>
+  <tr><td>7</td><td><b>Listing ⋯ Upazila</b></td><td><code>_ListingUpazilas</code><br><span class="kd">লুকানো table</span></td><td><span data-sym="mm"></span><br><span class="kd">M:N · dashed</span></td><td>listing কোন কোন উপজেলায় দেখাবে</td></tr>
+</table>
+<h2>১২.২ User-এর নিজের খাতা <span class="pill">6 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>8</td><td><b>User → PasswordReset</b></td><td><code>PasswordReset.userId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজনের অনেক password reset code</td></tr>
+  <tr><td>9</td><td><b>User → Notification</b></td><td><code>Notification.userId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজনের অনেক notice</td></tr>
+  <tr><td>10</td><td><b>User → VerificationDoc</b></td><td><code>VerificationDoc.userId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>dealer/transporter-এর verification কাগজ</td></tr>
+  <tr><td>11</td><td><b>User → Vehicle</b></td><td><code>Vehicle.ownerId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন transporter-এর অনেক গাড়ি</td></tr>
+  <tr><td>12</td><td><b>User → AdminLog</b></td><td><code>AdminLog.actorId</code><br><span class="kd">role: actor</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন admin-এর অনেক কাজের হিসাব</td></tr>
+  <tr><td>13</td><td><b>User → CaseLock</b></td><td><code>CaseLock.adminId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন admin কয়েকটা case ধরে রাখতে পারে</td></tr>
+</table>
+<h2>১২.৩ বিক্রি: Listing, Bid, Offer <span class="pill">7 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>14</td><td><b>User → Listing</b></td><td><code>Listing.farmerId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন কৃষকের অনেক listing</td></tr>
+  <tr><td>15</td><td><b>Product → Listing</b></td><td><code>Listing.productId</code></td><td><span data-sym="op"></span><br><span class="kd">1:N · খালি হতে পারে</span></td><td>একটা product-এর অনেক listing; তালিকার বাইরের product হলে খালি</td></tr>
+  <tr><td>16</td><td><b>Upazila → Listing</b></td><td><code>Listing.upazilaId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>ফসল কোন উপজেলায় আছে</td></tr>
+  <tr><td>17</td><td><b>Listing → Bid</b></td><td><code>Bid.listingId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা listing-এ অনেক bid</td></tr>
+  <tr><td>18</td><td><b>User → Bid</b></td><td><code>Bid.dealerId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন dealer অনেক bid দেয়</td></tr>
+  <tr><td>19</td><td><b>Listing → Offer</b></td><td><code>Offer.listingId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা listing-এ অনেক offer</td></tr>
+  <tr><td>20</td><td><b>User → Offer</b></td><td><code>Offer.dealerId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন dealer অনেক offer পাঠায়</td></tr>
+</table>
+<h2>১২.৪ Deal: diagram-এর কেন্দ্র <span class="pill">4 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>21</td><td><b>Listing → Deal</b></td><td><code>Deal.listingId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা listing থেকে কয়েকটা deal হতে পারে (আলাদা dealer আলাদা অংশ কেনে)</td></tr>
+  <tr><td>22</td><td><b>User → Deal (farmer)</b></td><td><code>Deal.farmerId</code><br><span class="kd">role: farmerDeals</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>deal-এর কৃষক দিক</td></tr>
+  <tr><td>23</td><td><b>User → Deal (dealer)</b></td><td><code>Deal.dealerId</code><br><span class="kd">role: dealerDeals</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>deal-এর dealer দিক</td></tr>
+  <tr><td>24</td><td><b>Offer → Deal</b></td><td><code>Deal.offerId</code><br><span class="kd">FK + UK</span></td><td><span data-sym="opuk"></span><br><span class="kd">1:1 · খালি হতে পারে</span></td><td>একটা offer থেকে বড়জোর একটা deal; bidding-এর deal-এ খালি</td></tr>
+</table>
+<h2>১২.৫ পরিবহন: TransportOffer <span class="pill">3 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>25</td><td><b>Deal → TransportOffer</b></td><td><code>TransportOffer.dealId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা deal-এ অনেক transport offer</td></tr>
+  <tr><td>26</td><td><b>User → TransportOffer</b></td><td><code>TransportOffer.transporterId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একজন transporter অনেক offer পাঠায়</td></tr>
+  <tr><td>27</td><td><b>Vehicle → TransportOffer</b></td><td><code>TransportOffer.vehicleId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>প্রতিটা offer একটা নির্দিষ্ট গাড়ির জন্য</td></tr>
+</table>
+<h2>১২.৬ Deal-এর পরে: বাতিল, review, গাড়ি আটকে যাওয়া <span class="pill">9 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>28</td><td><b>Deal → CancelRequest</b></td><td><code>CancelRequest.dealId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>একটা deal-এ বাতিলের অনুরোধ</td></tr>
+  <tr><td>29</td><td><b>User → CancelRequest</b></td><td><code>CancelRequest.byId</code><br><span class="kd">role: requester</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কে বাতিল চাইল</td></tr>
+  <tr><td>30</td><td><b>Deal → Review</b></td><td><code>Review.dealId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>deal শেষে review</td></tr>
+  <tr><td>31</td><td><b>User → Review (from)</b></td><td><code>Review.fromId</code><br><span class="kd">role: reviewFrom</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কে review লিখল</td></tr>
+  <tr><td>32</td><td><b>User → Review (to)</b></td><td><code>Review.toId</code><br><span class="kd">role: reviewTo</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কার সম্পর্কে লিখল</td></tr>
+  <tr><td>33</td><td><b>Deal → DeliveryFailure</b></td><td><code>DeliveryFailure.dealId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>এই deal-এর গাড়ি পথে আটকে গেল</td></tr>
+  <tr><td>34</td><td><b>User → DeliveryFailure</b></td><td><code>DeliveryFailure.reportedById</code><br><span class="kd">role: reporter</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কোন driver জানাল</td></tr>
+  <tr><td>35</td><td><b>Upazila → DeliveryFailure</b></td><td><code>DeliveryFailure.upazilaId</code></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কোথায় আটকাল</td></tr>
+  <tr><td>36</td><td><b>DeliveryFailure → Listing</b></td><td><code>Listing.failureId</code><br><span class="kd">FK + UK</span></td><td><span data-sym="opuk"></span><br><span class="kd">1:1 · খালি হতে পারে</span></td><td>একটা failure থেকে বড়জোর একটা emergency listing; সাধারণ listing-এ খালি</td></tr>
+</table>
+<h2>১২.৭ অভিযোগ: Report <span class="pill">3 solid</span></h2>
+<table class="rel">
+  <tr><th style="width:5%">#</th><th style="width:23%">সম্পর্ক</th><th style="width:23%">FK কোথায়</th><th style="width:17%">রকম</th><th>মানে</th></tr>
+  <tr><td>37</td><td><b>User → Report (by)</b></td><td><code>Report.byId</code><br><span class="kd">role: reportBy</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কে অভিযোগ করল</td></tr>
+  <tr><td>38</td><td><b>User → Report (against)</b></td><td><code>Report.againstId</code><br><span class="kd">role: reportAgainst</span></td><td><span data-sym="rq"></span><br><span class="kd">1:N · থাকতেই হবে</span></td><td>কার বিরুদ্ধে</td></tr>
+  <tr><td>39</td><td><b>Review → Report</b></td><td><code>Report.reviewId</code></td><td><span data-sym="op"></span><br><span class="kd">1:N · খালি হতে পারে</span></td><td>অভিযোগ একটা review দেখাতে পারে; review মুছলে ঘরটা খালি হয়ে যায়</td></tr>
+</table>
+
+<h2 class="newpage">১২.৮ উল্টো দিক থেকে: প্রতিটা table কার সাথে যুক্ত</h2>
+<p>উপরের তালিকা relation ধরে সাজানো। এখানে একই তথ্য <b>table ধরে</b>: কোনো table-এর নাম শুনলে সাথে সাথে বলতে পারবে সেটা কার কার সাথে যুক্ত। বেশি line থেকে কম line ক্রমে সাজানো।</p>
+<table class="per">
+  <tr><th style="width:20%">Table</th><th style="width:14%">কয়টা line</th><th>কাদের সাথে যুক্ত</th></tr>
+  <tr><td><b>User</b></td><td>20</td><td>District, Upazila, PasswordReset, Notification, VerificationDoc, Vehicle, AdminLog, CaseLock, Listing, Bid, Offer, Deal ×2 (farmer, dealer), TransportOffer, CancelRequest, Review ×2 (from, to), DeliveryFailure, Report ×2 (by, against)</td></tr>
+  <tr><td><b>Deal</b></td><td>8</td><td>Listing, User ×2 (farmer, dealer), Offer (1:1), TransportOffer, CancelRequest, Review, DeliveryFailure</td></tr>
+  <tr><td><b>Listing</b></td><td>7 + 2 dashed</td><td>User (farmer), Product, Upazila, DeliveryFailure (1:1), Bid, Offer, Deal · dashed: District, Upazila</td></tr>
+  <tr><td><b>Upazila</b></td><td>4 + 2 dashed</td><td>District, User, Listing, DeliveryFailure · dashed: Upazila (নিজে), Listing</td></tr>
+  <tr><td><b>District</b></td><td>2 + 2 dashed</td><td>Upazila, User · dashed: District (নিজে), Listing</td></tr>
+  <tr><td><b>DeliveryFailure</b></td><td>4</td><td>Deal, User (reporter), Upazila, Listing (1:1)</td></tr>
+  <tr><td><b>Review</b></td><td>4</td><td>Deal, User ×2 (from, to), Report</td></tr>
+  <tr><td><b>Offer</b></td><td>3</td><td>Listing, User (dealer), Deal (1:1)</td></tr>
+  <tr><td><b>TransportOffer</b></td><td>3</td><td>Deal, User (transporter), Vehicle</td></tr>
+  <tr><td><b>Report</b></td><td>3</td><td>User ×2 (by, against), Review</td></tr>
+  <tr><td><b>Bid</b></td><td>2</td><td>Listing, User (dealer)</td></tr>
+  <tr><td><b>CancelRequest</b></td><td>2</td><td>Deal, User (requester)</td></tr>
+  <tr><td><b>Vehicle</b></td><td>2</td><td>User (owner), TransportOffer</td></tr>
+  <tr><td><b>Product</b></td><td>1</td><td>Listing</td></tr>
+  <tr><td><b>PasswordReset</b></td><td>1</td><td>User</td></tr>
+  <tr><td><b>Notification</b></td><td>1</td><td>User</td></tr>
+  <tr><td><b>VerificationDoc</b></td><td>1</td><td>User</td></tr>
+  <tr><td><b>AdminLog</b></td><td>1</td><td>User (actor)</td></tr>
+  <tr><td><b>CaseLock</b></td><td>1</td><td>User (admin)</td></tr>
+  <tr><td><b>Setting</b></td><td>0</td><td>কেউ না (app-এর setting)</td></tr>
+  <tr><td><b>Company</b></td><td>0</td><td>কেউ না (upazilaIds শুধু সংখ্যার তালিকা)</td></tr>
+  <tr><td><b>Announcement</b></td><td>0</td><td>কেউ না (byId সাধারণ লেখা)</td></tr>
+</table>
+<div class="one">কেন্দ্র: <b>User</b> (20 line, কারণ সব role-ই user) আর <b>Deal</b> (8 line, ব্যবসার কেন্দ্র)। Line নেই: Setting, Company, Announcement।</div>
+
+<!-- ============================================================ drawing code -->
+<script>
+const ER = {
+  onlyDistrict: { t: { District: { x: 0, y: 0, r: ["PK|id", "UK|name", "|nameBn"] } }, l: [] },
+  sample: { t: {
+      District: { x: 0, y: 0, r: ["PK|id", "UK|name", "|nameBn"] },
+      Upazila: { x: 300, y: 0, r: ["PK|id", "|name", "|nameBn", "FK|districtId"] } },
+    l: [["District", "id", "Upazila", "districtId", "one", "many", { label: "1 : N" }]] },
+  rel11: { t: {
+      Offer: { x: 0, y: 0, r: ["PK|id", "FK|listingId", "FK|dealerId"] },
+      Deal: { x: 300, y: 0, r: ["PK|id", "FK|listingId", "FK,UK|offerId"] } },
+    l: [["Offer", "id", "Deal", "offerId", "zeroOne", "zeroOne", { label: "1 : 1" }]] },
+  relMN: { t: {
+      Listing: { x: 0, y: 0, r: ["PK|id", "|scope"] },
+      District: { x: 300, y: 0, r: ["PK|id", "UK|name"] } },
+    l: [["Listing", "id", "District", "id", "many", "many", { dash: 1, label: "M : N" }]] },
+  p11: { t: {
+      Offer: { x: 0, y: 0, r: ["PK|id", "FK|listingId", "FK|dealerId"] },
+      Deal: { x: 320, y: 0, r: ["PK|id", "FK|listingId", "FK,UK|offerId"] },
+      DeliveryFailure: { x: 0, y: 110, r: ["PK|id", "FK|dealId", "FK|upazilaId"] },
+      Listing: { x: 320, y: 110, r: ["PK|id", "FK|farmerId", "FK,UK|failureId"] } },
+    l: [["Offer", "id", "Deal", "offerId", "zeroOne", "zeroOne", { label: "1 : 1" }],
+        ["DeliveryFailure", "id", "Listing", "failureId", "zeroOne", "zeroOne", { label: "1 : 1" }]] },
+  p2: { t: {
+      User: { x: 0, y: 50, r: ["PK|id", "|name", "|role"] },
+      Deal: { x: 330, y: 0, r: ["PK|id", "FK|listingId", "FK|farmerId", "FK|dealerId"] } },
+    l: [["User", "id", "Deal", "farmerId", "one", "many", { mx: 190, label: "farmerDeals", lx: 215, ly: 60 }],
+        ["User", "id", "Deal", "dealerId", "one", "many", { mx: 230, label: "dealerDeals", lx: 242, ly: 99 }]] },
+  p3: { t: {
+      Listing: { x: 0, y: 0, r: ["PK|id", "|scope"] },
+      _ListingDistricts: { x: 250, y: 0, dash: true, r: ["FK|A", "FK|B"] },
+      District: { x: 520, y: 0, r: ["PK|id", "UK|name"] } },
+    l: [["Listing", "id", "_ListingDistricts", "B", "one", "many"],
+        ["District", "id", "_ListingDistricts", "A", "one", "many"]] },
+  p4: { t: { District: { x: 60, y: 0, r: ["PK|id", "UK|name", "|nameBn"] } },
+    l: [["District", "id", "District", "", "many", "many", { dash: 1, side: "left", off: 40, label: "neighbours", lx: -10, ly: -4 }]] },
+  p5: { t: {
+      User: { x: 0, y: 30, r: ["PK|id", "|role"] },
+      Bid: { x: 270, y: 0, r: ["PK|id", "FK|listingId", "FK|dealerId", "|pricePerKg", "|createdAt"] },
+      Listing: { x: 540, y: 30, r: ["PK|id", "|mode"] } },
+    l: [["Listing", "id", "Bid", "listingId", "one", "many"],
+        ["User", "id", "Bid", "dealerId", "one", "many"]] },
+  a71: { t: {
+      District: { x: 0, y: 0, r: ["PK|id", "UK|name"] },
+      Upazila: { x: 0, y: 120, r: ["PK|id", "|name", "FK|districtId"] },
+      User: { x: 340, y: 40, r: ["PK|id", "UK|phone", "FK|districtId", "FK|upazilaId"] } },
+    l: [["District", "id", "Upazila", "districtId", "one", "many", { side: "left", off: 26 }],
+        ["District", "id", "User", "districtId", "zeroOne", "many", { mx: 230 }],
+        ["Upazila", "id", "User", "upazilaId", "zeroOne", "many", { mx: 265 }]] },
+  a71m: { t: {
+      District: { x: 60, y: 0, r: ["PK|id", "UK|name"] },
+      Upazila: { x: 60, y: 110, r: ["PK|id", "FK|districtId"] },
+      Listing: { x: 420, y: 40, r: ["PK|id", "FK|upazilaId", "|scope"] } },
+    l: [["District", "id", "District", "", "many", "many", { dash: 1, side: "left", off: 36 }],
+        ["Upazila", "id", "Upazila", "", "many", "many", { dash: 1, side: "left", off: 36 }],
+        ["District", "id", "Listing", "id", "many", "many", { dash: 1, mx: 300, label: "targetDistricts", lx: 190, ly: 26 }],
+        ["Upazila", "id", "Listing", "scope", "many", "many", { dash: 1, mx: 335, label: "targetUpazilas", lx: 205, ly: 136 }]] },
+  a72: { t: {
+      PasswordReset: { x: 0, y: 0, r: ["PK|id", "FK|userId", "|codeHash"] },
+      Notification: { x: 0, y: 92, r: ["PK|id", "FK|userId", "|title"] },
+      VerificationDoc: { x: 0, y: 184, r: ["PK|id", "FK|userId", "|kind"] },
+      User: { x: 280, y: 80, r: ["PK|id", "UK|phone", "|role", "|name"] },
+      Vehicle: { x: 560, y: 0, r: ["PK|id", "FK|ownerId", "UK|regNo"] },
+      AdminLog: { x: 560, y: 92, r: ["PK|id", "FK|actorId", "|action"] },
+      CaseLock: { x: 560, y: 184, r: ["PK|key", "FK|adminId"] } },
+    l: [["User", "id", "PasswordReset", "userId", "one", "many", { mx: 200 }],
+        ["User", "id", "Notification", "userId", "one", "many", { mx: 215 }],
+        ["User", "id", "VerificationDoc", "userId", "one", "many", { mx: 230 }],
+        ["User", "id", "Vehicle", "ownerId", "one", "many", { mx: 470 }],
+        ["User", "id", "AdminLog", "actorId", "one", "many", { mx: 485 }],
+        ["User", "id", "CaseLock", "adminId", "one", "many", { mx: 500 }]] },
+  a73a: { t: {
+      Product: { x: 0, y: 0, r: ["PK|id", "UK|nameEn"] },
+      Upazila: { x: 0, y: 100, r: ["PK|id", "|name"] },
+      User: { x: 0, y: 200, r: ["PK|id", "|role"] },
+      Listing: { x: 300, y: 40, r: ["PK|id", "UK|code", "FK|productId", "FK|upazilaId", "FK|farmerId", "|mode", "|pricePerKg"] } },
+    l: [["Product", "id", "Listing", "productId", "zeroOne", "many", { mx: 250 }],
+        ["Upazila", "id", "Listing", "upazilaId", "one", "many", { mx: 230 }],
+        ["User", "id", "Listing", "farmerId", "one", "many", { mx: 210, label: "farmer", lx: 150, ly: 222 }]] },
+  a73b: { t: {
+      Listing: { x: 0, y: 60, r: ["PK|id", "|mode"] },
+      Bid: { x: 270, y: 0, r: ["PK|id", "FK|listingId", "FK|dealerId", "|pricePerKg"] },
+      Offer: { x: 270, y: 120, r: ["PK|id", "FK|listingId", "FK|dealerId", "|quantityKg"] },
+      User: { x: 560, y: 60, r: ["PK|id", "|role"] } },
+    l: [["Listing", "id", "Bid", "listingId", "one", "many", { mx: 190 }],
+        ["Listing", "id", "Offer", "listingId", "one", "many", { mx: 205 }],
+        ["User", "id", "Bid", "dealerId", "one", "many", { mx: 490, label: "dealer", lx: 500, ly: 84 }],
+        ["User", "id", "Offer", "dealerId", "one", "many", { mx: 505 }]] },
+  a74: { t: {
+      Listing: { x: 0, y: 0, r: ["PK|id", "|mode"] },
+      Offer: { x: 0, y: 84, r: ["PK|id", "FK|listingId", "FK|dealerId"] },
+      User: { x: 0, y: 196, r: ["PK|id", "|role"] },
+      Deal: { x: 330, y: 20, r: ["PK|id", "UK|code", "FK|listingId", "FK,UK|offerId", "FK|farmerId", "FK|dealerId", "|source", "|status"] } },
+    l: [["Listing", "id", "Deal", "listingId", "one", "many", { mx: 270 }],
+        ["Offer", "id", "Deal", "offerId", "zeroOne", "zeroOne", { mx: 250 }],
+        ["User", "id", "Deal", "farmerId", "one", "many", { mx: 215, label: "farmer", lx: 262, ly: 114 }],
+        ["User", "id", "Deal", "dealerId", "one", "many", { mx: 232, label: "dealer", lx: 262, ly: 131 }]] },
+  a75: { t: {
+      Deal: { x: 0, y: 0, r: ["PK|id", "|status", "|pickupCode", "|deliveryCode"] },
+      User: { x: 0, y: 110, r: ["PK|id", "|role"] },
+      Vehicle: { x: 0, y: 190, r: ["PK|id", "FK|ownerId", "UK|regNo"] },
+      TransportOffer: { x: 340, y: 40, r: ["PK|id", "FK|dealId", "FK|transporterId", "FK|vehicleId", "|price", "|counterPrice", "|status"] } },
+    l: [["Deal", "id", "TransportOffer", "dealId", "one", "many", { mx: 220 }],
+        ["User", "id", "TransportOffer", "transporterId", "one", "many", { mx: 240 }],
+        ["Vehicle", "id", "TransportOffer", "vehicleId", "one", "many", { mx: 260 }],
+        ["User", "id", "Vehicle", "ownerId", "one", "many", { side: "left", off: 26 }]] },
+  a76: { t: {
+      CancelRequest: { x: 0, y: 0, r: ["PK|id", "FK|dealId", "FK|byId", "|reason"] },
+      Review: { x: 0, y: 112, r: ["PK|id", "FK|dealId", "FK|fromId", "FK|toId", "|stars"] },
+      Deal: { x: 290, y: 60, r: ["PK|id", "FK|listingId", "|status"] },
+      DeliveryFailure: { x: 560, y: 0, r: ["PK|id", "FK|dealId", "FK|reportedById", "FK|upazilaId", "|reason"] },
+      Listing: { x: 560, y: 150, r: ["PK|id", "FK,UK|failureId", "|isEmergency"] } },
+    l: [["Deal", "id", "CancelRequest", "dealId", "one", "many", { mx: 215 }],
+        ["Deal", "id", "Review", "dealId", "one", "many", { mx: 215 }],
+        ["Deal", "id", "DeliveryFailure", "dealId", "one", "many", { mx: 480 }],
+        ["DeliveryFailure", "id", "Listing", "failureId", "zeroOne", "zeroOne", { side: "right", off: 30 }]] },
+  a77: { t: {
+      User: { x: 60, y: 20, r: ["PK|id", "|name"] },
+      Review: { x: 60, y: 130, r: ["PK|id", "FK|dealId", "FK|fromId", "FK|toId"] },
+      Report: { x: 380, y: 40, r: ["PK|id", "FK|byId", "FK|againstId", "FK|reviewId", "|kind", "|status"] } },
+    l: [["User", "id", "Report", "byId", "one", "many", { mx: 290 }],
+        ["User", "id", "Report", "againstId", "one", "many", { mx: 305 }],
+        ["Review", "id", "Report", "reviewId", "zeroOne", "many", { mx: 275 }],
+        ["User", "id", "Review", "fromId", "one", "many", { side: "left", off: 22 }],
+        ["User", "id", "Review", "toId", "one", "many", { side: "left", off: 40 }]] },
+};
+
+const HEAD = 22, ROW = 17, INK = "#1f2937";
+function mark(k, x, y, u) {
+  const S = `stroke="${INK}" stroke-width="1.3" fill="none"`;
+  if (k === "many") return `<path d="M${x + 14 * u},${y} L${x},${y - 7} M${x + 14 * u},${y} L${x},${y + 7}" ${S}/>`;
+  if (k === "one") return `<path d="M${x + 8 * u},${y - 7} V${y + 7} M${x + 13 * u},${y - 7} V${y + 7}" ${S}/>`;
+  if (k === "zeroOne") return `<path d="M${x + 8 * u},${y - 7} V${y + 7}" ${S}/><circle cx="${x + 19 * u}" cy="${y}" r="5" fill="#fff" stroke="${INK}" stroke-width="1.3"/>`;
+  return "";
+}
+function erSvg(s) {
+  const T = {};
+  for (const [n, t] of Object.entries(s.t)) {
+    const rows = t.r.map((x) => { const i = x.indexOf("|"); return [x.slice(0, i), x.slice(i + 1)]; });
+    const w = Math.ceil(Math.max(n.length * 7.7 + 26, ...rows.map((r) => 46 + r[1].length * 6.5 + 12)));
+    T[n] = { x: t.x, y: t.y, rows, w, h: HEAD + rows.length * ROW + 4, dash: t.dash };
+  }
+  const rowY = (n, c) => { const t = T[n]; const i = t.rows.findIndex((r) => r[1] === c); return i < 0 ? t.y + HEAD / 2 : t.y + HEAD + i * ROW + ROW / 2; };
+  const boxes = [], lines = [], marks = [], labels = [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const fit = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  for (const [n, t] of Object.entries(T)) {
+    fit(t.x, t.y); fit(t.x + t.w, t.y + t.h);
+    const dash = t.dash ? ' stroke-dasharray="5 3"' : "";
+    boxes.push(`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" fill="#fff" stroke="${INK}" stroke-width="1.2"${dash}/>`);
+    boxes.push(`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${HEAD}" fill="${t.dash ? "#eef1f6" : "#dae8fc"}" stroke="${INK}" stroke-width="1.2"${dash}/>`);
+    boxes.push(`<text x="${t.x + t.w / 2}" y="${t.y + 15.5}" text-anchor="middle" font-weight="700" font-size="12">${n}</text>`);
+    t.rows.forEach(([k, c], i) => {
+      const y = t.y + HEAD + i * ROW;
+      if (k.includes("FK")) boxes.push(`<rect x="${t.x + 1.5}" y="${y + 1.5}" width="${t.w - 3}" height="${ROW - 1}" fill="#fff3c4"/>`);
+      boxes.push(`<text x="${t.x + 6}" y="${y + 13}" font-weight="700" font-size="9.5">${k}</text><text x="${t.x + 46}" y="${y + 13}" font-size="11">${c}</text>`);
+    });
+  }
+  for (const L of s.l) {
+    const [a, ca, b, cb, ea, eb, o = {}] = L;
+    const A = T[a], B = T[b], ya = rowY(a, ca), yb = rowY(b, cb);
+    let xa, xb, ua, ub, mx;
+    if (o.side === "left") { xa = A.x; xb = B.x; ua = ub = -1; mx = Math.min(xa, xb) - (o.off ?? 28); }
+    else if (a === b || o.side === "right") { xa = A.x + A.w; xb = B.x + B.w; ua = ub = 1; mx = Math.max(xa, xb) + (o.off ?? 28); }
+    else if (A.x + A.w <= B.x) { xa = A.x + A.w; xb = B.x; ua = 1; ub = -1; mx = o.mx ?? (xa + xb) / 2; }
+    else { xa = A.x; xb = B.x + B.w; ua = -1; ub = 1; mx = o.mx ?? (xa + xb) / 2; }
+    fit(mx - 4, ya); fit(mx + 4, yb);
+    lines.push(`<path d="M${xa},${ya} H${mx} V${yb} H${xb}" fill="none" stroke="${INK}" stroke-width="1.2"${o.dash ? ' stroke-dasharray="6 4"' : ""}/>`);
+    marks.push(mark(ea, xa, ya, ua), mark(eb, xb, yb, ub));
+    if (o.label) {
+      const lx = o.lx ?? mx + 6, ly = o.ly ?? (ya === yb ? ya - 5 : (ya + yb) / 2 + 4);
+      const lw = o.label.length * 6.1 + 6;
+      labels.push(`<rect x="${lx - 3}" y="${ly - 11}" width="${lw}" height="14" fill="#fff" opacity="0.9"/><text x="${lx}" y="${ly}" font-size="10.5" font-weight="700" fill="#b55514">${o.label}</text>`);
+      fit(lx - 3, ly - 12); fit(lx + lw, ly + 3);
+    }
+  }
+  const P = 8, W = x1 - x0 + 2 * P, H = y1 - y0 + 2 * P;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0 - P} ${y0 - P} ${W} ${H}" width="${W}" height="${H}" font-family="Segoe UI, sans-serif" fill="${INK}">${boxes.join("")}${lines.join("")}${marks.join("")}${labels.join("")}</svg>`;
+}
+function symSvg(k) {
+  const L = `stroke="${INK}" stroke-width="1.3" fill="none"`;
+  const edge = (x) => `<path d="M${x},3 V29" stroke="${INK}" stroke-width="2.4"/>`;
+  if (k === "mm") return `<svg width="130" height="32" viewBox="0 0 130 32">${edge(3)}${edge(127)}<path d="M3,16 H127" ${L} stroke-dasharray="6 4"/>${mark("many", 3, 16, 1)}${mark("many", 127, 16, -1)}</svg>`;
+  if (k === "rq") return `<svg width="130" height="32" viewBox="0 0 130 32">${edge(3)}${edge(127)}<path d="M3,16 H127" ${L}/>${mark("one", 3, 16, 1)}${mark("many", 127, 16, -1)}</svg>`;
+  if (k === "op") return `<svg width="130" height="32" viewBox="0 0 130 32">${edge(3)}${edge(127)}<path d="M3,16 H127" ${L}/>${mark("zeroOne", 3, 16, 1)}${mark("many", 127, 16, -1)}</svg>`;
+  if (k === "opuk") return `<svg width="130" height="32" viewBox="0 0 130 32">${edge(3)}${edge(127)}<path d="M3,16 H127" ${L}/>${mark("zeroOne", 3, 16, 1)}${mark("zeroOne", 127, 16, -1)}</svg>`;
+  return `<svg width="110" height="32" viewBox="0 0 110 32">${edge(3)}<path d="M3,16 H106" ${L}/>${mark(k, 3, 16, 1)}</svg>`;
+}
+document.querySelectorAll("[data-er]").forEach((el) => { el.innerHTML = erSvg(ER[el.dataset.er]); });
+document.querySelectorAll("[data-sym]").forEach((el) => { el.innerHTML = symSvg(el.dataset.sym); });
+window.__ready = true;
+</script>
+</body>
+</html>

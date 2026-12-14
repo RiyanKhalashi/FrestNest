@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>FreshNest Defense Prep (Bangla)</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 10pt; line-height: 1.5; color: #1f2937; }
+  h1 { font-size: 15pt; color: #fff; background: #1b2f57; margin: 0 0 8px; padding: 5px 12px; border-radius: 5px; break-after: avoid; }
+  h1 span { color: #f3a46b; margin-right: 8px; }
+  .newpage { break-before: page; }
+  h2 { font-size: 11.5pt; color: #1b2f57; margin: 12px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #d6dbe6; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #b55514; margin: 9px 0 3px; break-after: avoid; }
+  p { margin: 3px 0 5px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1px 0; }
+  b.k { color: #1b2f57; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+  code { font-size: 8.8pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+  pre { font-size: 8.4pt; line-height: 1.38; background: #0f1b33; color: #e6ebf5; padding: 7px 10px; border-radius: 5px; margin: 4px 0 6px; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #f3a46b; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.2pt; line-height: 1.4; }
+  th { background: #1b2f57; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid #e1e5ee; padding: 3.5px 6px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #f7f8fb; }
+  td code { font-size: 8.4pt; }
+  .note { background: #fdf0e6; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .note b:first-child { color: #b55514; }
+  .ok { background: #ecf6ef; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .ok b:first-child { color: #22663a; }
+  .no { background: #fbecec; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .no b:first-child { color: #9b2c2c; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 5px 0 8px; }
+  .card { border: 1px solid #d6dbe6; border-radius: 6px; padding: 6px 9px; break-inside: avoid; font-size: 9.3pt; line-height: 1.42; }
+  .card .t { font-weight: 700; color: #1b2f57; font-size: 10.2pt; margin-bottom: 2px; }
+  .card .t small { color: #b55514; font-weight: 600; font-size: 8.6pt; margin-left: 4px; }
+  .card div { margin: 1px 0; }
+  .card i { font-style: normal; font-weight: 600; color: #b55514; }
+  /* diagrams */
+  .dia { border: 1px solid #d6dbe6; border-radius: 8px; padding: 9px; margin: 6px 0 9px; break-inside: avoid; background: #fbfcfe; }
+  .lane { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+  .bx { border: 1.6px solid #1b2f57; border-radius: 6px; padding: 5px 8px; text-align: center; background: #fff; font-size: 9pt; line-height: 1.35; flex: 1; }
+  .bx b { display: block; color: #1b2f57; font-size: 9.8pt; }
+  .bx.dark { background: #1b2f57; color: #fff; } .bx.dark b { color: #f3a46b; }
+  .bx.soft { border-style: dashed; }
+  .ar { text-align: center; color: #b55514; font-weight: 700; font-size: 9pt; margin: 2px 0; }
+  .arh { align-self: center; color: #b55514; font-weight: 700; font-size: 11pt; flex: 0 0 auto; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 27px; margin: 3px 0; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: #1b2f57; color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 19px; }
+  .er { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
+  .ent { border: 1.4px solid #1b2f57; border-radius: 5px; font-size: 8.4pt; line-height: 1.35; break-inside: avoid; background: #fff; }
+  .ent .h { background: #1b2f57; color: #fff; font-weight: 700; padding: 2px 6px; font-size: 9pt; }
+  .ent .r { padding: 1px 6px; border-bottom: 1px solid #eef0f5; }
+  .ent .r:last-child { border-bottom: 0; }
+  .pk { color: #b55514; font-weight: 700; } .fk { color: #2f6db5; font-weight: 600; }
+  /* Q&A */
+  .qa { break-inside: avoid; margin: 0 0 7px; padding: 5px 9px; border-left: 0; border: 1px solid #e1e5ee; border-radius: 6px; }
+  .qa .q { font-weight: 700; color: #1b2f57; font-size: 10pt; }
+  .qa .q i { font-style: normal; color: #b55514; margin-right: 5px; }
+  .qa p { margin: 2px 0; font-size: 9.4pt; line-height: 1.45; }
+  .qa .s b { color: #22663a; } .qa .d b { color: #1b2f57; } .qa .f b { color: #b55514; }
+  .cover { text-align: center; padding-top: 30mm; }
+  .cover .big { font-size: 26pt; font-weight: 800; color: #1b2f57; line-height: 1.2; }
+  .cover .mid { font-size: 14pt; color: #b55514; margin: 6px 0 16px; font-weight: 600; }
+  .cover .meta { color: #5b677a; font-size: 10pt; }
+  .toc { columns: 2; column-gap: 18px; font-size: 9.8pt; margin: 8px 0; }
+  .toc div { break-inside: avoid; padding: 2px 0; border-bottom: 1px dotted #c9cfdb; }
+  .toc span { color: #b55514; font-weight: 700; margin-right: 6px; }
+  .mini { font-size: 8.8pt; color: #5b677a; }
+  .two { columns: 2; column-gap: 16px; }
+  .two li, .two .qa { break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="big">FreshNest<br>Defense Preparation</div>
+  <div class="mid">পুরো Technical বোঝাপড়া, বাংলায়, আসল কোড দেখে</div>
+  <div class="meta">Defense: ১৩ ডিসেম্বর ২০২৬ · Next.js + Express + PostgreSQL (Prisma) · live: freshnest-bd.vercel.app</div>
+</div>
+
+<div class="note" style="margin-top:14mm"><b>এই গাইড কীভাবে বানানো:</b> তোমার বন্ধুর prompt-এর 14টা section FreshNest-এর জন্য সাজানো হয়েছে। প্রতিটা কথা FreshNest-এর source code খুলে মিলিয়ে লেখা (file path সহ)। যেটা FreshNest-এ <b>নেই</b>, সেটা পরিষ্কার করে “নেই” লেখা আছে। এভাবে examiner-এর সামনে ভুল কিছু বলার ঝুঁকি থাকে না।</div>
+
+<h2>আজ রাতে কীভাবে পড়বে</h2>
+<ol>
+  <li><b>প্রথমে ৩০ মিনিট:</b> Section 0 (ভুল ধারণা), Section 1 (এক পাতায় প্রজেক্ট), শেষের Revision Sheet।</li>
+  <li><b>তারপর ১ ঘণ্টা:</b> Section 3 (architecture + একটা request-এর পুরো যাত্রা), Section 8 (business workflow + delivery failure)।</li>
+  <li><b>তারপর:</b> Q&amp;A-এর সবুজ “বলো” লাইনগুলো জোরে বলে practice করো। প্রতিটা উত্তর শেষে FreshNest-এর একটা উদাহরণ দাও।</li>
+  <li><b>শেষে:</b> Top 20 tricky প্রশ্ন আর Section 12 (না জানলে কী বলবে)।</li>
+</ol>
+
+<h2>সূচিপত্র</h2>
+<div class="toc">
+  <div><span>0</span>বন্ধুর prompt বনাম FreshNest (ভুল ধারণা ঠিক করা)</div>
+  <div><span>1</span>এক পাতায় FreshNest</div>
+  <div><span>2</span>প্রতিটা Technology: কী, কেন, কোথায়</div>
+  <div><span>3</span>System Architecture + Request-এর যাত্রা</div>
+  <div><span>4</span>Frontend Architecture (Next.js + React)</div>
+  <div><span>5</span>Backend Architecture (Node + Express)</div>
+  <div><span>6</span>Database ও ERD</div>
+  <div><span>7</span>Authentication, Authorization ও Security</div>
+  <div><span>8</span>Business Workflow + Delivery Failure</div>
+  <div><span>9</span>Computer Science-এর মূল ধারণা</div>
+  <div><span>10</span>সবচেয়ে জরুরি 20টা file (code সহ)</div>
+  <div><span>11</span>Examiner-এর 88টা প্রশ্ন ও উত্তর</div>
+  <div><span>12</span>না জানলে কীভাবে উত্তর দেবে</div>
+  <div><span>13</span>Final Pack: Top 30, Top 20 tricky, Revision Sheet</div>
+  <div><span>14</span>Mock defense কীভাবে হবে</div>
+</div>
+
+<h1 class="newpage"><span>0</span>বন্ধুর prompt বনাম FreshNest-এর আসল কোড</h1>
+<p>Prompt-টা অন্য একটা প্রজেক্টের জন্য লেখা। নিচের জিনিসগুলো FreshNest-এ <b>নেই বা অন্যভাবে আছে</b>। Examiner এগুলো জিজ্ঞেস করলে ডান কলামের মতো বলবে।</p>
+<table>
+  <tr><th style="width:22%">Prompt-এ যা লেখা</th><th style="width:38%">FreshNest-এ আসলে যা আছে</th><th>জিজ্ঞেস করলে যা বলবে</th></tr>
+  <tr><td>React + <b>Vite</b></td><td><b>Next.js 16</b> (App Router) + React 19। Vite নেই, Next.js নিজেই dev server আর build চালায়।</td><td>“React-এর উপরে Next.js framework নিয়েছি, কারণ এতে file-based routing, build, font optimization আর API proxy (rewrites) একসাথে পাওয়া যায়।”</td></tr>
+  <tr><td><b>MySQL</b></td><td><b>PostgreSQL 18</b> (নিজের PC-তে) আর <b>Neon PostgreSQL</b> (online, Singapore)। Prisma ORM দিয়ে ব্যবহার।</td><td>“PostgreSQL নিয়েছি কারণ এতে transaction আর row lock (<code>SELECT … FOR UPDATE</code>) শক্তিশালী, bidding-এ দুইজন একসাথে bid করলেও ভুল হয় না।”</td></tr>
+  <tr><td><b>AuthProvider</b></td><td><code>SessionProvider</code> + <code>useSession()</code> hook (<code>components/layout/Session.tsx</code>)</td><td>“Login করা user-এর তথ্য React Context-এ রাখি, নাম SessionProvider।”</td></tr>
+  <tr><td><b>AppDataProvider</b></td><td><b>নেই।</b> প্রতিটা page নিজের data নিজে <code>api()</code> দিয়ে আনে। Global context মাত্র দুটো: Session আর Toast।</td><td>“সব data একটা global store-এ রাখিনি; প্রতিটা page দরকার মতো API থেকে আনে, তাই data সবসময় fresh থাকে।”</td></tr>
+  <tr><td><b>DEMO_MODE_ENABLED</b></td><td><b>নেই।</b> Demo-র জন্য আছে seed data আর Admin-এর “simple mode” (কম page দেখায়)।</td><td>“আলাদা demo mode নেই; আসল database-এ seed data দিয়ে demo করি।”</td></tr>
+  <tr><td><b>React Router</b></td><td><b>নেই।</b> Next.js-এর file-based routing: <code>app/dealer/market/page.tsx</code> মানেই <code>/dealer/market</code>।</td><td>“Folder-ই route। আলাদা router library লাগে না।”</td></tr>
+  <tr><td><b>Controllers</b> (MVC)</td><td>আলাদা <code>controllers/</code> folder নেই। <code>routes/*.ts</code>-এর handler function-ই controller-এর কাজ করে; business rule থাকে <code>services/*.ts</code>-এ; Model হলো Prisma schema।</td><td>“Pattern-টা হলো Routes → Services → Prisma। MVC-র সাথে মেলালে route handler = Controller, Prisma = Model, Next.js = View।”</td></tr>
+  <tr><td>Failure-এর পর <b>farmer নতুন deal বানায়</b>, dealer <b>offer</b> দেয়</td><td>Farmer নতুন deal বানায় না। Farmer <b>emergency sale</b> শুরু করে (কত ঘণ্টা, কত % দাম কমবে)। Dealer-রা <b>bid</b> করে; সময় শেষে সবচেয়ে বড় bid নিজে থেকেই <code>EMERGENCY</code> deal হয়।</td><td>Section 8-এর failure flow দেখো।</td></tr>
+  <tr><td>Delivery <b>tracking</b></td><td>GPS বা live map <b>নেই</b>। Tracking হয় deal-এর status (<code>TRANSPORT_CONFIRMED → IN_TRANSIT → COMPLETED</code>), pickup/delivery code আর realtime notification দিয়ে।</td><td>“GPS future work। এখন code দিয়ে প্রমাণ হয় মাল তোলা আর পৌঁছানো হয়েছে।”</td></tr>
+  <tr><td>Payment</td><td>Online payment gateway <b>নেই</b>। টাকার লেনদেন platform-এর বাইরে হয়।</td><td>“bKash/SSLCommerz integration future work।”</td></tr>
+  <tr><td>Redux / Axios / Tailwind</td><td>কোনোটাই নেই। State: React hooks + Context। HTTP: browser-এর <code>fetch</code> (<code>lib/api.ts</code>)। Style: নিজের লেখা CSS (<code>base.css</code>)।</td><td>“Frontend-এর runtime dependency মাত্র চারটা: next, react, react-dom, socket.io-client।”</td></tr>
+  <tr><td>Job queue (pg-boss)</td><td>Plan-এ ছিল, কিন্তু build করা হয়েছে একটা সহজ <b>sweeper</b>: প্রতি কয়েক সেকেন্ডে চলা <code>setInterval</code> (<code>jobs/sweeper.ts</code>)।</td><td>“সব state DB-তে থাকে, প্রতিটা step idempotent, তাই আলাদা queue library লাগেনি।”</td></tr>
+</table>
+
+<h1 class="newpage"><span>1</span>এক পাতায় FreshNest</h1>
+<div class="grid2">
+  <div class="card"><div class="t">কী</div>বাংলাদেশের জন্য একটা online agricultural marketplace। <b>Farmer</b> তাজা পণ্য সরাসরি verified <b>Dealer</b>-এর কাছে বিক্রি করে, verified <b>Transport Provider</b> পৌঁছে দেয়, <b>Admin</b> সবকিছু দেখাশোনা করে।</div>
+  <div class="card"><div class="t">কোন সমস্যা</div>মধ্যস্বত্বভোগীর কারণে কৃষক কম দাম পায়; পচনশীল পণ্য সময়মতো না গেলে নষ্ট হয়; ঠিক গাড়ি (ঠান্ডা/বাতাস চলাচল) পাওয়া কঠিন; কে বিশ্বাসযোগ্য বোঝা যায় না; রাস্তায় গাড়ি আটকে গেলে মাল নষ্ট।</div>
+  <div class="card"><div class="t">কীভাবে সমাধান</div>
+    <div>• Shelf life দেখে bidding-এর শেষ সময় আর কতদূর দেখা যাবে (scope) suggest করে</div>
+    <div>• Open bidding / নিজের দাম + dealer offer / Buy now</div>
+    <div>• Deal হলে transporter-রা গাড়ি সহ offer দেয়, dealer বেছে নেয়</div>
+    <div>• 4 অঙ্কের pickup আর delivery code দিয়ে হাতবদলের প্রমাণ</div>
+    <div>• গাড়ি আটকালে admin approve করে, তারপর কাছের dealer-দের কাছে emergency sale</div>
+    <div>• Rating, report, admin verification</div></div>
+  <div class="card"><div class="t">Technology এক লাইনে</div>Frontend: <b>Next.js 16 + React 19 + TypeScript</b> (Vercel)<br>Backend: <b>Node.js + Express 5 + TypeScript</b> (Render)<br>Database: <b>PostgreSQL</b> + <b>Prisma 7</b> (Neon)<br>Realtime: <b>Socket.IO</b> · Files: <b>Cloudinary</b> · SMS: <b>BulkSMSBD</b><br>Auth: <b>bcrypt</b> + <b>JWT</b> (httpOnly cookie) · Validation: <b>Zod</b><br>Mobile: <b>Capacitor</b> Android APK (GitHub Actions)<br>Test: <b>Vitest</b>, <b>Postman/Newman</b>, <b>Selenium</b></div>
+</div>
+<h2>যে সংখ্যাগুলো মুখস্থ রাখবে</h2>
+<table>
+  <tr><th>বিষয়</th><th>সংখ্যা</th><th>বিষয়</th><th>সংখ্যা</th></tr>
+  <tr><td>Role</td><td>4 (Farmer, Dealer, Transporter, Admin)</td><td>Functional requirement</td><td>40 FR</td></tr>
+  <tr><td>Database table</td><td>রিপোর্টে 21; code-এ এখন 22 (PasswordReset যোগ হয়েছে)</td><td>Location data</td><td>64 district, 495 upazila</td></tr>
+  <tr><td>Vitest</td><td>রিপোর্টে 81 (20 unit + 61 API); code-এ এখন 87</td><td>Postman</td><td>42 request, 119 assertion</td></tr>
+  <tr><td>Selenium</td><td>রিপোর্টে 7 flow; code-এ এখন 8</td><td>Coverage</td><td>~79% line (backend)</td></tr>
+  <tr><td>Bidding সর্বনিম্ন সময়</td><td>12 ঘণ্টা (district/upazila), 24 ঘণ্টা (nationwide)</td><td>Transport offer window</td><td>12 ঘণ্টা (admin বদলাতে পারে)</td></tr>
+  <tr><td>Pickup/delivery code</td><td>4 অঙ্ক, 5 বার ভুল হলে lock</td><td>Session</td><td>JWT, 7 দিন, httpOnly cookie</td></tr>
+  <tr><td>Password reset code</td><td>6 অঙ্ক, 5 মিনিট, 5 চেষ্টা</td><td>Admin case lock</td><td>15 মিনিট</td></tr>
+  <tr><td>Failure-এ admin সাড়া না দিলে</td><td>30 মিনিটে urgent alert</td><td>Emergency sale-এ bid না এলে</td><td>1 ঘণ্টা পর পরের tier-এ ছড়ায়</td></tr>
+  <tr><td>Unit</td><td>1 mon = 40 kg, 1 ton = 1000 kg (ভেতরে সব kg-তে রাখা)</td><td>Bid-এর minimum বাড়তি</td><td>৳0.50/kg (default)</td></tr>
+</table>
+<div class="ok"><b>৩০ সেকেন্ডের পরিচিতি (English-এ মুখস্থ):</b> “FreshNest is an online agricultural marketplace for Bangladesh. Farmers sell fresh produce directly to verified dealers, by open bidding or at their own price. Verified transport providers then offer their vehicles, and pickup and delivery are confirmed with one-time codes. The system uses shelf life to set safe deadlines and visibility, and if a vehicle breaks down, an admin approves an emergency sale to nearby dealers so the produce is not wasted. It is built with Next.js, Express, PostgreSQL with Prisma, and Socket.IO, and it is live on Vercel, Render and Neon.”</div>
+
+<h1><span>2</span>প্রতিটা Technology: কী, কেন, কীভাবে, কোথায়</h1>
+<p>প্রতিটা card-এ ছয়টা প্রশ্নের উত্তর: <i style="color:#b55514;font-style:normal;font-weight:600">কী</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কেন</i> (কোন সমস্যা সমাধান করে) · <i style="color:#b55514;font-style:normal;font-weight:600">কীভাবে</i> · <i style="color:#b55514;font-style:normal;font-weight:600">বিকল্প বনাম</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কোথায়</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কার সাথে কথা বলে</i>।</p>
+
+<div class="grid2">
+<div class="card"><div class="t">TypeScript <small>দুই দিকেই</small></div>
+<div><i>কী:</i> JavaScript + type। Code চালানোর আগে compile হয়ে JS হয়।</div>
+<div><i>কেন:</i> ভুল type (যেমন number-এর জায়গায় string) run করার আগেই ধরা পড়ে। Frontend আর backend একই ভাষা।</div>
+<div><i>কীভাবে:</i> <code>tsc</code>/Next.js type check করে, তারপর type মুছে সাধারণ JS বানায়।</div>
+<div><i>বিকল্প বনাম:</i> শুধু JS-এ বড় project-এ ভুল দেরিতে ধরা পড়ে।</div>
+<div><i>কোথায়:</i> <code>backend/src/**/*.ts</code>, <code>frontend/src/**/*.tsx</code>। Prisma DB থেকে type বানিয়ে দেয়।</div></div>
+
+<div class="card"><div class="t">Node.js <small>runtime</small></div>
+<div><i>কী:</i> Browser-এর বাইরে JavaScript চালানোর runtime (V8 engine)।</div>
+<div><i>কেন:</i> Server-এও JS/TS, তাই এক ভাষায় পুরো stack।</div>
+<div><i>কীভাবে:</i> Single thread + <b>event loop</b>। DB বা network-এর কাজ async; অপেক্ষার সময় অন্য request সামলায়।</div>
+<div><i>বিকল্প বনাম:</i> PHP/Java/Python-ও হতো; Node-এ Socket.IO আর JSON API সহজ।</div>
+<div><i>কোথায়:</i> backend চলে Node 22-এ; Render-এ <code>node dist/index.js</code>।</div></div>
+
+<div class="card"><div class="t">Express 5 <small>backend framework</small></div>
+<div><i>কী:</i> Node-এর জন্য ছোট web framework: routing + middleware।</div>
+<div><i>কেন:</i> URL অনুযায়ী handler, আর মাঝখানে middleware (auth, JSON parse) সহজে বসানো যায়।</div>
+<div><i>কীভাবে:</i> Request একটা middleware chain দিয়ে যায়, শেষে route handler <code>res.json()</code> পাঠায়। Express 5 async error নিজেই error handler-এ পাঠায়।</div>
+<div><i>বিকল্প বনাম:</i> NestJS ভারী; Express সহজ আর পরিচিত।</div>
+<div><i>কোথায়:</i> <code>backend/src/index.ts</code>, <code>routes/*.ts</code>।</div>
+<div><i>কথা বলে:</i> Frontend-এর সাথে JSON over HTTP; DB-র সাথে Prisma দিয়ে।</div></div>
+
+<div class="card"><div class="t">Next.js 16 + React 19 <small>frontend</small></div>
+<div><i>কী:</i> React = UI component বানানোর library। Next.js = React-এর উপরে framework (routing, build, server)।</div>
+<div><i>কেন:</i> Component বারবার ব্যবহার করা যায়; state বদলালে UI নিজে update হয়।</div>
+<div><i>কীভাবে:</i> <code>app/</code> folder-এর <code>page.tsx</code> = একটা page। Dashboard page-গুলো <code>"use client"</code>, মানে browser-এ চলে।</div>
+<div><i>বিকল্প বনাম:</i> React + Vite-এ routing আর proxy আলাদা করে লাগাতে হতো।</div>
+<div><i>কোথায়:</i> <code>frontend/src/app</code>, <code>components</code>, <code>lib</code>। <code>next.config.ts</code> <code>/api/*</code>-কে backend-এ পাঠায়।</div></div>
+
+<div class="card"><div class="t">PostgreSQL <small>database</small></div>
+<div><i>কী:</i> Open-source relational database (SQL, table, row)।</div>
+<div><i>কেন:</i> Deal, bid, টাকা: এগুলোতে নির্ভুলতা লাগে। ACID transaction, foreign key, row lock আছে।</div>
+<div><i>কীভাবে:</i> Data table-এ; relation foreign key দিয়ে; একসাথে কয়েকটা কাজ transaction-এ।</div>
+<div><i>বিকল্প বনাম:</i> MongoDB-তে এত relation আর lock সামলানো কঠিন। MySQL-ও চলত; Postgres-এর array, enum আর Neon-এর free hosting সুবিধা।</div>
+<div><i>কোথায়:</i> local PostgreSQL 18; online Neon (Singapore)।</div></div>
+
+<div class="card"><div class="t">Prisma 7 <small>ORM</small></div>
+<div><i>কী:</i> Object-Relational Mapper। TS code দিয়ে DB-তে query।</div>
+<div><i>কেন:</i> Raw SQL কম লিখতে হয়; type-safe; schema থেকে migration বানায়।</div>
+<div><i>কীভাবে:</i> <code>prisma/schema.prisma</code>-এ model লিখি → <code>prisma migrate</code> table বানায় → <code>prisma generate</code> client বানায়। <code>@prisma/adapter-pg</code> দিয়ে <code>pg</code> driver-এ connect।</div>
+<div><i>বিকল্প বনাম:</i> Sequelize/TypeORM-এর চেয়ে type বেশি নির্ভুল।</div>
+<div><i>কোথায়:</i> <code>lib/db.ts</code> (একটাই <code>prisma</code> client), সব route/service।</div></div>
+
+<div class="card"><div class="t">Zod <small>validation</small></div>
+<div><i>কী:</i> Data-র shape আর নিয়ম লিখে যাচাই করার library।</div>
+<div><i>কেন:</i> Browser থেকে আসা data বিশ্বাস করা যায় না; server-এ যাচাই লাগবেই।</div>
+<div><i>কীভাবে:</i> <code>schema.safeParse(req.body)</code>; ভুল হলে <code>400</code> + কোন field-এ কী ভুল (<code>fields</code>)।</div>
+<div><i>কোথায়:</i> প্রায় সব route: register (password কমপক্ষে 8), bid (<code>pricePerKg</code>), failure report।</div></div>
+
+<div class="card"><div class="t">bcryptjs <small>password hashing</small></div>
+<div><i>কী:</i> Password-কে এক-দিকের hash বানায়, salt সহ।</div>
+<div><i>কেন:</i> DB চুরি হলেও আসল password পাওয়া যাবে না।</div>
+<div><i>কীভাবে:</i> <code>bcrypt.hash(pw, 10)</code> (cost 10); login-এ <code>bcrypt.compare()</code>। ইচ্ছা করে ধীর, তাই brute force কঠিন।</div>
+<div><i>কোথায়:</i> <code>routes/auth.ts</code> (register, login, reset)।</div></div>
+
+<div class="card"><div class="t">JWT + cookie-parser <small>session</small></div>
+<div><i>কী:</i> JSON Web Token: signed token, ভেতরে user id।</div>
+<div><i>কেন:</i> Server-এ session table ছাড়াই কে login করা আছে বোঝা যায়।</div>
+<div><i>কীভাবে:</i> Login-এ <code>JWT_SECRET</code> দিয়ে sign, 7 দিন মেয়াদ, cookie <code>fn_session</code> (httpOnly, sameSite lax, production-এ secure)। প্রতি request-এ <code>loadUser</code> verify করে DB থেকে user আনে।</div>
+<div><i>কোথায়:</i> <code>lib/auth.ts</code>।</div></div>
+
+<div class="card"><div class="t">Socket.IO <small>realtime</small></div>
+<div><i>কী:</i> WebSocket-এর উপর library: server নিজে থেকে browser-কে খবর পাঠাতে পারে।</div>
+<div><i>কেন:</i> Bidding-এ নতুন bid সাথে সাথে দেখানো; বারবার refresh লাগে না।</div>
+<div><i>কীভাবে:</i> User ঢোকে room <code>user:&lt;id&gt;</code>-এ, listing দেখলে <code>listing:&lt;id&gt;</code>-এ। Server শুধু বলে “বদলেছে”; page আবার API থেকে data আনে (permission check সহ)।</div>
+<div><i>কোথায়:</i> <code>backend/src/lib/realtime.ts</code>, <code>frontend/src/lib/live.ts</code>।</div></div>
+
+<div class="card"><div class="t">Sweeper <small>background job</small></div>
+<div><i>কী:</i> API process-এর ভেতরে একটা <code>setInterval</code>, প্রতি কয়েক সেকেন্ডে চলে।</div>
+<div><i>কেন:</i> সময় শেষ হলে নিজে থেকে কাজ: bidding বন্ধ করে deal বানানো, offer expire, transport window শেষ, failure escalate।</div>
+<div><i>কীভাবে:</i> <code>running</code> flag দিয়ে একটার উপর আরেকটা চলে না। প্রতিটা step idempotent আর row lock সহ।</div>
+<div><i>কোথায়:</i> <code>backend/src/jobs/sweeper.ts</code>।</div></div>
+
+<div class="card"><div class="t">Multer + Cloudinary <small>file upload</small></div>
+<div><i>কী:</i> Multer = <code>multipart/form-data</code> (ছবি/ফাইল) পড়ে। Cloudinary = online file storage।</div>
+<div><i>কেন:</i> Listing ছবি, NID, লাইসেন্স, failure-এর প্রমাণ ছবি। Render-এর disk স্থায়ী নয়, তাই cloud-এ রাখা।</div>
+<div><i>কীভাবে:</i> Multer size (5 MB) আর type যাচাই করে; <code>CLOUDINARY_URL</code> থাকলে Cloudinary-তে, না থাকলে local <code>uploads/</code>। NID-এর মতো private file শুধু মালিক/admin দেখতে পায়।</div>
+<div><i>কোথায়:</i> <code>lib/uploads.ts</code>।</div></div>
+
+<div class="card"><div class="t">BulkSMSBD <small>SMS</small></div>
+<div><i>কী:</i> বাংলাদেশি SMS gateway (HTTP API)।</div>
+<div><i>কেন:</i> Password ভুলে গেলে reset code; pickup/delivery code SMS-এ।</div>
+<div><i>কীভাবে:</i> <code>services/sms.ts</code> <code>fetch</code> দিয়ে API ডাকে। <code>SMS_MODE=live</code> না হলে আসল SMS যায় না, শুধু log হয়। <code>SMS_ALLOW</code> দিয়ে কোন নম্বরে যাবে সীমা।</div>
+<div><i>কোথায়:</i> <code>services/sms.ts</code>, <code>dealSms.ts</code>, <code>routes/auth.ts</code>।</div></div>
+
+<div class="card"><div class="t">CORS + dotenv <small>config ও নিরাপত্তা</small></div>
+<div><i>CORS:</i> কোন website API ডাকতে পারবে, সেই তালিকা (<code>WEB_ORIGIN</code>), cookie সহ (<code>credentials: true</code>)।</div>
+<div><i>dotenv:</i> <code>.env</code> file থেকে secret (DB URL, JWT secret, API key) <code>process.env</code>-এ আনে। <code>.env</code> git-এ যায় না।</div>
+<div><i>কোথায়:</i> <code>index.ts</code> (cors), পুরো backend (<code>process.env</code>)।</div></div>
+
+<div class="card"><div class="t">Testing: Vitest, Postman, Selenium</div>
+<div><i>Vitest:</i> unit test (rules যেমন deadline, units) + API test (আলাদা test DB-তে)।</div>
+<div><i>Postman/Newman:</i> API-তে request পাঠিয়ে status আর body যাচাই (42 request, 119 assertion)।</div>
+<div><i>Selenium:</i> আসল browser চালিয়ে পুরো flow (register, listing, bid, transport…)।</div>
+<div><i>কেন তিনটা:</i> ছোট logic, API contract আর user-এর চোখে পুরো flow, তিন স্তরে যাচাই।</div></div>
+
+<div class="card"><div class="t">Deployment</div>
+<div><i>Vercel:</i> Next.js frontend (freshnest-bd.vercel.app)।</div>
+<div><i>Render:</i> Express API + Socket.IO + sweeper (free tier ঘুমায়, তাই প্রথম request ধীর; frontend 4 সেকেন্ড পর “server জাগছে” notice দেখায়)।</div>
+<div><i>Neon:</i> managed PostgreSQL। <i>Cloudinary:</i> ছবি।</div>
+<div><i>GitHub Actions + Capacitor:</i> live site-কে wrap করে Android APK বানায়।</div></div>
+
+<div class="card"><div class="t">CSS ও UI</div>
+<div><i>কী:</i> নিজের লেখা plain CSS (<code>base.css</code>), Plus Jakarta Sans, IBM Plex Mono, বাংলার জন্য Hind Siliguri font।</div>
+<div><i>কেন:</i> Tailwind বা UI library ছাড়াই নিজের design; bundle ছোট।</div>
+<div><i>Responsive:</i> media query: ≤1024px-এ menu পাশ থেকে আসে, ≤640px-এ এক column।</div>
+<div><i>বাংলা:</i> <code>Translator.tsx</code> + <code>bn.ts</code> dictionary; English | বাংলা switch।</div></div>
+</div>
+
+<h1><span>3</span>System Architecture</h1>
+<p>FreshNest একটা <b>3-tier, client–server</b> system: <b>Presentation</b> (Next.js, browser-এ), <b>Application</b> (Express API, business rule), <b>Data</b> (PostgreSQL)। Backend একটাই Express app, মানে একটা <b>modular monolith</b>: ভেতরে route, service, job আলাদা folder-এ ভাগ করা, কিন্তু deploy হয় একসাথে।</p>
+
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>Farmer · Dealer · Transporter · Admin</b>Browser (desktop/mobile) বা Android APK (Capacitor)</div>
+  </div>
+  <div class="ar">↓ HTTPS: page আনে, <code>/api/...</code> ডাকে (cookie সহ)</div>
+  <div class="lane">
+    <div class="bx dark"><b>Vercel: Next.js frontend</b>React page, component, CSS<br><code>next.config.ts</code> rewrite: <code>/api/*</code> ও <code>/uploads/*</code> → backend</div>
+  </div>
+  <div class="ar">↓ একই <code>/api</code> request, proxy হয়ে যায় (তাই cookie first-party থাকে)</div>
+  <div class="lane">
+    <div class="bx dark" style="flex:2.2"><b>Render: Express API (Node.js)</b>cors → express.json → cookieParser → <b>loadUser</b> → router → guard (requireAuth / requireRole / requireActive) → Zod → <b>service</b> → Prisma<br>একই process-এ: <b>Socket.IO server</b> + <b>sweeper</b> (প্রতি ~5 সেকেন্ড)</div>
+    <div class="arh">⇄</div>
+    <div class="bx" style="flex:1"><b>Socket.IO channel</b>Browser সরাসরি Render-এ যুক্ত হয় (2 মিনিটের ticket দিয়ে); server বলে “বদলেছে”</div>
+  </div>
+  <div class="ar">↓ Prisma (SQL, TLS)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓ HTTPS API</div>
+  <div class="lane">
+    <div class="bx"><b>Neon PostgreSQL</b>22 table, transaction, row lock</div>
+    <div class="bx soft"><b>Cloudinary</b>ছবি, NID, লাইসেন্স</div>
+    <div class="bx soft"><b>BulkSMSBD</b>reset code, pickup/delivery code</div>
+  </div>
+</div>
+
+<table>
+  <tr><th style="width:22%">অংশ</th><th>দায়িত্ব</th><th style="width:28%">কোথায়</th></tr>
+  <tr><td>Next.js frontend</td><td>UI দেখানো, form নেওয়া, API ডাকা, toast, role অনুযায়ী page আটকানো (UX-এর জন্য)</td><td><code>frontend/src/app</code>, <code>components</code>, <code>lib/api.ts</code></td></tr>
+  <tr><td>Express API</td><td>আসল নিরাপত্তা (auth, role, status), validation, business rule, DB-তে লেখা</td><td><code>backend/src/index.ts</code>, <code>routes/</code></td></tr>
+  <tr><td>Services</td><td>Rule আর বারবার লাগা logic: shelf life, deadline, transport booking, emergency sale, notification</td><td><code>backend/src/services/</code></td></tr>
+  <tr><td>Sweeper</td><td>সময়ভিত্তিক কাজ: bidding বন্ধ করে deal, offer expire, failure escalate, emergency tier বাড়ানো</td><td><code>backend/src/jobs/sweeper.ts</code></td></tr>
+  <tr><td>Realtime</td><td>পরিবর্তনের খবর ঠেলে পাঠানো (bid, notification, deal status)</td><td><code>lib/realtime.ts</code>, <code>frontend/src/lib/live.ts</code></td></tr>
+  <tr><td>Database</td><td>সব state (listing, bid, deal, offer, failure, setting) এক জায়গায়</td><td><code>backend/prisma/schema.prisma</code></td></tr>
+</table>
+<div class="note"><b>মূল নীতি:</b> Frontend-এর check শুধু সুবিধার জন্য; সত্যিকারের check সবসময় backend-এ। Socket কখনো data পাঠায় না, শুধু “বদলেছে” বলে; data আসে API দিয়ে, যেখানে permission যাচাই হয়।</div>
+
+<h2>একটা Request-এর পুরো যাত্রা: Dealer একটা bid দিল</h2>
+<p>Examiner “একটা request কীভাবে কাজ করে দেখাও” বললে এই উদাহরণটা বলবে। প্রতিটা ধাপের file দেওয়া আছে।</p>
+<ol class="steps">
+  <li><b>Click:</b> Dealer <b>Market</b> page-এ দাম লিখে <b>Place bid</b> চাপে। <code>BidBox</code> component-এর <code>bid()</code> চলে, <code>busy</code> state true হয়। <span class="mini">(<code>frontend/src/app/dealer/market/page.tsx:39</code>)</span></li>
+  <li><b>Unit বদল:</b> Dealer farmer-এর unit-এ (যেমন mon) দাম দেয়; <code>toPerKg()</code> সেটা ৳/kg বানায়, কারণ server-এ সব kg-তে।</li>
+  <li><b>API call:</b> <code>api("/market/ID/bid", { body: { pricePerKg } })</code> → <code>fetch</code> <b>POST</b>, JSON body, <code>credentials: "include"</code> তাই <code>fn_session</code> cookie যায়। <span class="mini">(<code>lib/api.ts</code>)</span></li>
+  <li><b>Proxy:</b> Vercel-এ <code>next.config.ts</code>-এর rewrite request-টা Render-এর <code>/api/market/ID/bid</code>-এ পাঠায়।</li>
+  <li><b>Middleware:</b> <code>cors</code> origin মেলায় → <code>express.json</code> body পড়ে → <code>cookieParser</code> → <code>loadUser</code> JWT verify করে DB থেকে user এনে <code>req.user</code>-এ রাখে। <span class="mini">(<code>index.ts</code>, <code>lib/auth.ts</code>)</span></li>
+  <li><b>Guard:</b> <code>marketRouter.use(requireAuth, requireRole("DEALER"))</code> → login না থাকলে <b>401</b>, dealer না হলে <b>403</b>। তারপর <code>requireActive</code>: verify না হলে <b>403</b>। <span class="mini">(<code>routes/market.ts</code>)</span></li>
+  <li><b>Validation:</b> Zod <code>pricePerKg</code> যাচাই করে, ভুল হলে <b>400</b>।</li>
+  <li><b>Transaction + lock:</b> <code>prisma.$transaction</code>-এর ভেতরে <code>SELECT id FROM "Listing" WHERE id = … FOR UPDATE</code>। একই listing-এ অন্য bid এখন অপেক্ষা করবে।</li>
+  <li><b>Business rule:</b> Listing এই dealer দেখতে পায় কি না (<code>visibleTo</code>, না হলে <b>404</b>) → bidding খোলা কি না (<b>409</b>) → সর্বনিম্ন bid = এখনকার সর্বোচ্চ + ৳0.50 (না থাকলে base price), কম হলে <b>400</b> → সে-ই আগে থেকে সর্বোচ্চ হলে <b>409</b> → <code>bid.create</code>।</li>
+  <li><b>Commit:</b> Transaction শেষ, lock ছাড়ে। Farmer পায় “New bid” notification, আগের সর্বোচ্চ dealer পায় “You were outbid” (Notification table-এ লেখা + তার <code>user:</code> room-এ ping)।</li>
+  <li><b>Realtime:</b> <code>pingListing(id)</code> room <code>listing:ID</code>-এ “changed” পাঠায়। যারা listing দেখছে, তাদের <code>useListingLive</code> hook আবার API থেকে data আনে।</li>
+  <li><b>Response:</b> <b>200</b> <code>{ ok: true }</code>। Frontend <code>toast("Bid placed. You have the highest bid.")</code> দেখায়, <code>onDone()</code> list আবার আনে।</li>
+  <li><b>পরে:</b> Bidding-এর সময় শেষ হলে sweeper-এর <code>closeBidding</code> সর্বোচ্চ bid থেকে <b>Deal</b> বানায় (<code>source: BID</code>); কোনো bid না থাকলে listing <code>NO_SALE</code>।</li>
+</ol>
+<div class="ok"><b>এক লাইনে:</b> Click → <code>api()</code> → Vercel proxy → Express middleware → auth/role guard → Zod → transaction + row lock → rule check → insert → notification + socket ping → JSON response → toast + re-fetch।</div>
+
+<h1><span>4</span>Frontend Architecture (Next.js + React)</h1>
+<h2>Folder গঠন</h2>
+<table>
+  <tr><th style="width:30%">Folder</th><th>কী আছে</th></tr>
+  <tr><td><code>src/app/</code></td><td>Route = folder। <code>page.tsx</code> (landing), <code>login</code>, <code>register</code>, <code>forgot-password</code>, আর চার role-এর folder: <code>farmer/</code> (create, sales, profile), <code>dealer/</code> (market, purchases, profile), <code>transporter/</code> (deals, trips, vehicles, profile), <code>admin/</code> (verification, users, cases, failures, products, team, announcements, analytics, business)। মোট 27টা page।</td></tr>
+  <tr><td><code>src/app/&lt;role&gt;/layout.tsx</code></td><td>প্রতিটা role-এর page-কে <code>&lt;Shell role="DEALER"&gt;</code>-এ মোড়ায়।</td></tr>
+  <tr><td><code>src/components/</code></td><td><code>layout/</code> (Shell, Session, Translator), <code>common/</code> (UI: Toast, Modal, FieldErr), <code>marketplace/</code> (ListingForm…), <code>transport/</code>, <code>admin/</code>, <code>account/</code>, <code>landing/</code></td></tr>
+  <tr><td><code>src/lib/</code></td><td><code>api.ts</code> (fetch wrapper), <code>live.ts</code> (socket hooks), <code>i18n</code>, <code>units</code>, <code>format</code> (useNow), <code>nav</code>, <code>types</code>, <code>adminMode</code></td></tr>
+</table>
+
+<h2>মূল ধারণা, FreshNest দিয়ে</h2>
+<table>
+  <tr><th style="width:18%">ধারণা</th><th style="width:40%">মানে</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>Component</b></td><td>একটা function যা UI (JSX) ফেরত দেয়; বারবার ব্যবহারযোগ্য।</td><td><code>BidBox</code>, <code>Modal</code>, <code>FieldErr</code>, <code>DistrictPicker</code>, <code>Shell</code></td></tr>
+  <tr><td><b>Props</b></td><td>Parent থেকে child-এ আসা data (read-only)।</td><td><code>BidBox({ l, onDone, blocked })</code>: listing, কাজ শেষে কী হবে, কেন আটকানো</td></tr>
+  <tr><td><b>State</b></td><td>Component-এর নিজের বদলানো data; বদলালে আবার render।</td><td><code>const [price, setPrice] = useState(...)</code>, <code>busy</code>, <code>buy</code></td></tr>
+  <tr><td><b>useState</b></td><td>State রাখার hook।</td><td>Form field, loading flag, modal খোলা/বন্ধ</td></tr>
+  <tr><td><b>useEffect</b></td><td>Render-এর পরে side effect (API call, timer, subscription)।</td><td>Session: page খুললে <code>/auth/me</code> ডাকে। BidBox: সর্বনিম্ন bid বদলালে price reset। <code>useNow</code>: প্রতি সেকেন্ডে countdown।</td></tr>
+  <tr><td><b>Context</b></td><td>Props না পাঠিয়ে অনেক component-কে একই data দেওয়া।</td><td><code>SessionProvider</code> (user, unread, refresh, setUser) আর <code>ToastProvider</code>; দুটোই <code>Shell</code>-এর ভেতরে বসানো।</td></tr>
+  <tr><td><b>Custom hook</b></td><td>নিজের বানানো, <code>use</code> দিয়ে শুরু, logic বারবার ব্যবহারের জন্য।</td><td><code>useSession</code>, <code>useToast</code>, <code>useNow</code>, <code>useListingLive</code>, <code>useLiveEvent</code>, <code>useAdminMode</code></td></tr>
+  <tr><td><b>Routing</b></td><td>URL অনুযায়ী page।</td><td>File-based: <code>app/transporter/trips/page.tsx</code> = <code>/transporter/trips</code>। Navigation: <code>useRouter().replace()</code>, <code>&lt;Link&gt;</code></td></tr>
+  <tr><td><b>Protected route</b></td><td>Login/role ছাড়া page দেখতে না দেওয়া।</td><td><code>Shell.tsx</code>-এর <code>Frame</code>: user নেই → <code>/login?next=…</code>; ভুল role → নিজের home। <b>আসল পাহারা backend-এ।</b></td></tr>
+  <tr><td><b>Form</b></td><td>Input → state → submit।</td><td>Controlled input (<code>value</code> + <code>onChange</code>)। Server-এর Zod error <code>fields</code> আসে, <code>FieldErr</code> field-এর নিচে দেখায়। Listing form টাইপ করার সাথে সাথে <code>/listings/preview</code> ডেকে shelf life, scope আর deadline দেখায়।</td></tr>
+  <tr><td><b>API integration</b></td><td>Server-এর সাথে কথা।</td><td><code>lib/api.ts</code>: <code>api&lt;T&gt;(path, {method, body})</code>; error হলে <code>ApiError(message, status, fields)</code>; 4 সেকেন্ডে উত্তর না এলে “server জাগছে” notice।</td></tr>
+  <tr><td><b>Toast</b></td><td>ছোট popup message।</td><td><code>const toast = useToast(); toast("Bid placed…")</code></td></tr>
+  <tr><td><b>"use client"</b></td><td>এই component browser-এ চলবে (state/effect/browser API লাগে)।</td><td>52টা file। Dashboard সব client component।</td></tr>
+</table>
+<div class="note"><b>জিজ্ঞেস করলে সৎ উত্তর:</b> “Next.js-এর server-side rendering আমরা কম ব্যবহার করেছি। Login-এর পরের dashboard-গুলো client-side, কারণ সব data user-ভিত্তিক আর live বদলায়। Next.js থেকে নিয়েছি routing, build, font আর <code>/api</code> proxy।”</div>
+
+<h1><span>5</span>Backend Architecture (Node.js + Express)</h1>
+<h2>Middleware-এর ক্রম (<code>backend/src/index.ts</code>)</h2>
+<ol class="steps">
+  <li><code>cors({ origin: WEB_ORIGINS, credentials: true })</code>: শুধু তালিকার website cookie সহ ডাকতে পারে।</li>
+  <li><code>express.json({ limit: "1mb" })</code>: JSON body পড়ে <code>req.body</code>-তে রাখে।</li>
+  <li><code>cookieParser()</code>: cookie পড়ে <code>req.cookies</code>-এ।</li>
+  <li>Static: <code>/uploads/listings</code>, <code>/uploads/avatars</code> (public ছবি)।</li>
+  <li><code>loadUser</code>: cookie-র JWT যাচাই, DB থেকে user, মেয়াদ শেষ suspension তুলে দেয়, <code>lastSeenAt</code> update। <b>কাউকে আটকায় না</b>, শুধু চেনে।</li>
+  <li>Router: <code>/api/auth</code>, <code>/meta</code>, <code>/profile</code>, <code>/listings</code>, <code>/market</code>, <code>/offers</code>, <code>/deals</code>, <code>/notifications</code>, <code>/vehicles</code>, <code>/transport</code>, <code>/emergency</code>, <code>/admin</code>, <code>/reports</code>; আর private file <code>/api/files/docs|ids|failures/:name</code>।</li>
+  <li>404 handler → শেষে <b>error handler</b> (file 5 MB-এর বেশি → 400, ভাঙা JSON → 400, বাকি সব → 500)।</li>
+</ol>
+<p>Server চালু হলে: <code>createServer(app)</code> → <code>startRealtime(server)</code> (Socket.IO) → <code>startJobs()</code> (sweeper) → port <code>PORT</code> (default 4000)। Render-এ start command: <code>prisma migrate deploy &amp;&amp; node dist/index.js</code>।</p>
+
+<h2>Layer: Route → Service → Prisma</h2>
+<table>
+  <tr><th style="width:18%">Layer</th><th>কাজ</th><th style="width:35%">উদাহরণ</th></tr>
+  <tr><td>Route (controller-এর কাজ)</td><td>HTTP পড়া, guard, Zod, service ডাকা, status + JSON ফেরত</td><td><code>routes/transport.ts</code> → <code>POST /trips/:id/pickup</code></td></tr>
+  <tr><td>Service</td><td>Business rule, কয়েক জায়গায় লাগে এমন logic</td><td><code>rules.ts</code> (deadline, scope), <code>dealOps.ts</code> (bookTransport, cancelDeal), <code>emergency.ts</code>, <code>notify.ts</code></td></tr>
+  <tr><td>Data</td><td>Prisma client, transaction, lock</td><td><code>lib/db.ts</code>, <code>prisma/schema.prisma</code></td></tr>
+</table>
+
+<h2>HTTP method আর status code</h2>
+<div class="grid2">
+<table>
+  <tr><th>Method</th><th>FreshNest-এ</th></tr>
+  <tr><td><b>GET</b></td><td>পড়া: <code>/market</code>, <code>/deals</code>, <code>/auth/me</code></td></tr>
+  <tr><td><b>POST</b></td><td>নতুন/কাজ: register, bid, buy-now, pickup, deliver, failure (সবচেয়ে বেশি)</td></tr>
+  <tr><td><b>PUT</b></td><td>পুরো update: <code>PUT /listings/:id</code>, <code>PUT /offers/:id</code></td></tr>
+  <tr><td><b>PATCH</b></td><td>আংশিক update: <code>PATCH /profile</code></td></tr>
+  <tr><td><b>DELETE</b></td><td><code>DELETE /profile/avatar</code>, admin team member</td></tr>
+</table>
+<table>
+  <tr><th>Code</th><th>কখন</th></tr>
+  <tr><td>200 / 201</td><td>ঠিক আছে / নতুন তৈরি (register, failure report)</td></tr>
+  <tr><td>400</td><td>Input ভুল (Zod), bid কম, ভুল code</td></tr>
+  <tr><td>401</td><td>Login নেই, ভুল password</td></tr>
+  <tr><td>403</td><td>Role ভুল, verify হয়নি, banned</td></tr>
+  <tr><td>404</td><td>নেই বা দেখার অনুমতি নেই</td></tr>
+  <tr><td>409</td><td>Conflict: bidding বন্ধ, transport আগেই ঠিক</td></tr>
+  <tr><td>423</td><td>Admin case অন্য admin ধরে আছে (15 মিনিট)</td></tr>
+  <tr><td>429</td><td>অনেক চেষ্টা: 5 বার ভুল code, SMS limit</td></tr>
+  <tr><td>500</td><td>Server-এর অপ্রত্যাশিত ভুল</td></tr>
+</table>
+</div>
+
+<h2>Error handling, JSON আর environment variable</h2>
+<ul>
+  <li><b>JSON:</b> সব response JSON। ভুল হলে একই আকার: <code>{ error: "মানুষের পড়ার মতো বার্তা", fields?: { phone: ["Already registered"] } }</code>। Frontend <code>ApiError</code> বানিয়ে toast বা field-এর নিচে দেখায়।</li>
+  <li><b>Expected error</b> route নিজে <code>res.status(4xx).json(...)</code> দিয়ে ফেরত দেয়। <b>Unexpected error</b> (throw) Express 5 নিজে global error handler-এ পাঠায়, সেখান থেকে 500।</li>
+  <li><b>DB connection:</b> <code>lib/db.ts</code> একবার <code>new PrismaClient({ adapter: new PrismaPg({ connectionString: DATABASE_URL }) })</code> বানায়, সবাই সেটাই ব্যবহার করে (connection pool)।</li>
+  <li><b>Env variable:</b> <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>WEB_ORIGIN</code>, <code>PORT</code>, <code>NODE_ENV</code>, <code>CLOUDINARY_URL</code>, <code>SMS_MODE</code>, <code>SMS_ALLOW</code>, <code>BULKSMS_API_KEY</code>, <code>BULKSMS_SENDER_ID</code>, <code>BULKSMS_URL</code>। Local-এ <code>.env</code>, online-এ Render dashboard-এ। Code-এ কোনো secret লেখা নেই।</li>
+</ul>
+
+<h1><span>6</span>Database ও ERD</h1>
+<p>Database: <b>PostgreSQL</b>, schema লেখা <code>backend/prisma/schema.prisma</code>-এ। Code-এ এখন <b>22টা table</b> (রিপোর্টে 21; পরে SMS reset-এর জন্য <code>PasswordReset</code> যোগ হয়েছে)।</p>
+<table>
+  <tr><th style="width:20%">দল</th><th>Table</th></tr>
+  <tr><td>জায়গা</td><td><code>District</code>, <code>Upazila</code> (64 আর 495টা; প্রতিবেশী জেলা/উপজেলার many-to-many)</td></tr>
+  <tr><td>মানুষ</td><td><code>User</code> (চার role একই table-এ), <code>VerificationDoc</code>, <code>PasswordReset</code>, <code>Notification</code>, <code>Company</code></td></tr>
+  <tr><td>বিক্রি</td><td><code>Product</code>, <code>Listing</code>, <code>Bid</code>, <code>Offer</code>, <code>Deal</code>, <code>CancelRequest</code>, <code>Review</code></td></tr>
+  <tr><td>পরিবহন</td><td><code>Vehicle</code>, <code>TransportOffer</code>, <code>DeliveryFailure</code></td></tr>
+  <tr><td>Admin</td><td><code>Report</code>, <code>Announcement</code>, <code>AdminLog</code>, <code>CaseLock</code>, <code>Setting</code></td></tr>
+</table>
+
+<h2>সংক্ষিপ্ত ERD (মূল table আর সম্পর্ক)</h2>
+<div class="er">
+  <div class="ent"><div class="h">User</div><div class="r"><span class="pk">PK</span> id (cuid)</div><div class="r">phone <b>UNIQUE</b></div><div class="r">passwordHash</div><div class="r">role, status (enum)</div><div class="r">permissions[], isSuperAdmin</div><div class="r"><span class="fk">FK</span> districtId, upazilaId</div></div>
+  <div class="ent"><div class="h">Listing</div><div class="r"><span class="pk">PK</span> id · code UNIQUE</div><div class="r"><span class="fk">FK</span> farmerId → User</div><div class="r"><span class="fk">FK</span> productId → Product</div><div class="r"><span class="fk">FK</span> upazilaId</div><div class="r">quantityKg, pricePerKg (Decimal)</div><div class="r">mode BID/OWN, scope, status</div><div class="r">harvestDate, bidEndsAt</div><div class="r">isEmergency, tier, <span class="fk">FK</span> failureId UNIQUE</div></div>
+  <div class="ent"><div class="h">Bid</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> listingId → Listing</div><div class="r"><span class="fk">FK</span> dealerId → User</div><div class="r">pricePerKg</div><div class="r">INDEX (listingId, pricePerKg)</div></div>
+  <div class="ent"><div class="h">Offer</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> listingId, dealerId</div><div class="r">quantityKg, pricePerKg</div><div class="r">counterPrice</div><div class="r">status (PENDING…)</div></div>
+  <div class="ent"><div class="h">Deal</div><div class="r"><span class="pk">PK</span> id · code UNIQUE</div><div class="r"><span class="fk">FK</span> listingId, farmerId, dealerId</div><div class="r"><span class="fk">FK</span> offerId UNIQUE (1:1)</div><div class="r">source BID/BUY_NOW/OFFER/EMERGENCY</div><div class="r">status (7টা)</div><div class="r">pickupCode, deliveryCode</div></div>
+  <div class="ent"><div class="h">Vehicle</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> ownerId → User</div><div class="r">type, capacityKg</div><div class="r">facility (NORMAL/VENT/REFRIG)</div><div class="r">regNo UNIQUE, docPhoto, status</div></div>
+  <div class="ent"><div class="h">TransportOffer</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> dealId → Deal</div><div class="r"><span class="fk">FK</span> transporterId → User</div><div class="r"><span class="fk">FK</span> vehicleId → Vehicle</div><div class="r">price, pickupAt, deliverBy</div><div class="r">status, counterState</div></div>
+  <div class="ent"><div class="h">DeliveryFailure</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> dealId → Deal</div><div class="r"><span class="fk">FK</span> reportedById, upazilaId</div><div class="r">reason, condition, usableKg</div><div class="r">canMove, photo, status</div><div class="r">escalatedAt</div></div>
+</div>
+<table>
+  <tr><th style="width:24%">সম্পর্কের ধরন</th><th>FreshNest-এর উদাহরণ</th></tr>
+  <tr><td><b>One-to-many (1:N)</b></td><td>এক User (farmer) → অনেক Listing; এক Listing → অনেক Bid; এক Deal → অনেক TransportOffer; এক transporter → অনেক Vehicle; এক Listing (own price) → অনেক Deal (আলাদা dealer আলাদা পরিমাণ কেনে)।</td></tr>
+  <tr><td><b>One-to-one (1:1)</b></td><td>Deal ↔ Offer (<code>offerId @unique</code>): একটা accepted offer থেকে একটাই deal। Emergency Listing ↔ DeliveryFailure (<code>failureId @unique</code>)।</td></tr>
+  <tr><td><b>Many-to-many (M:N)</b></td><td>District ↔ District (প্রতিবেশী জেলা), Upazila ↔ Upazila, Listing ↔ District (<code>targetDistricts</code>: farmer কোন কোন জেলায় দেখাবে)। Prisma নিজে join table বানায়।</td></tr>
+  <tr><td><b>একই table-এ দুইবার</b></td><td>Deal-এ <code>farmerId</code> আর <code>dealerId</code> দুটোই User; Review-এ <code>from</code> আর <code>to</code>; Report-এ <code>by</code> আর <code>against</code>।</td></tr>
+</table>
+
+<h2>Key, constraint, normalization, CRUD, join</h2>
+<table>
+  <tr><th style="width:20%">ধারণা</th><th>মানে আর FreshNest-এ</th></tr>
+  <tr><td>Primary key</td><td>প্রতিটা row-এর অনন্য পরিচয়। বেশিরভাগ table-এ <code>id String @default(cuid())</code> (অনুমান করা যায় না); District/Upazila/Product-এ auto-increment Int।</td></tr>
+  <tr><td>Foreign key</td><td>অন্য table-এর PK-কে নির্দেশ করে, ভুল reference ঢুকতে দেয় না। <code>Bid.listingId → Listing.id</code>।</td></tr>
+  <tr><td>Unique</td><td><code>User.phone</code> (এক নম্বরে এক account), <code>Listing.code</code>/<code>Deal.code</code> (FN-1001 আকারে দেখায়), <code>@@unique([districtId, name])</code>।</td></tr>
+  <tr><td>Enum, NOT NULL, Default, Decimal</td><td>status/role enum হওয়ায় ভুল মান ঢোকে না। টাকা <code>Decimal(10,2)</code>, float নয় (rounding ভুল এড়াতে)।</td></tr>
+  <tr><td>Cascade</td><td>User মুছলে তার Notification মুছে যায়; Listing মুছলে তার Bid/Offer (<code>onDelete: Cascade</code>)।</td></tr>
+  <tr><td>Index</td><td>দ্রুত খোঁজার জন্য: <code>@@index([status, scope])</code> Listing-এ, <code>[listingId, pricePerKg]</code> Bid-এ (সর্বোচ্চ bid দ্রুত পেতে), <code>[userId, read]</code> Notification-এ।</td></tr>
+  <tr><td>Normalization</td><td><b>1NF:</b> প্রতিটা ঘরে একটা মান (bid আলাদা row, comma দিয়ে নয়)। <b>2NF/3NF:</b> জেলার নাম Listing-এ বারবার লেখা হয় না, শুধু <code>upazilaId</code>; জেলা আসে Upazila থেকে। Product-এর shelf life Product table-এ একবার। <b>ইচ্ছাকৃত ব্যতিক্রম:</b> Deal-এ <code>pricePerKg</code>, <code>quantityKg</code> আবার রাখা হয়, কারণ deal হওয়ার মুহূর্তের দাম পরে বদলানো যাবে না (ইতিহাস)।</td></tr>
+  <tr><td>CRUD</td><td>Create <code>prisma.bid.create</code> · Read <code>findMany/findUnique</code> · Update <code>deal.update</code> · Delete <code>passwordReset.delete</code>। অনেক জিনিস মোছা হয় না, status বদলায় (WITHDRAWN, CANCELLED), যাতে ইতিহাস থাকে।</td></tr>
+  <tr><td>Join</td><td>Prisma-র <code>include</code> ভেতরে SQL JOIN চালায়। যেমন deal-এর সাথে listing, product, upazila, district একসাথে (<code>services/views.ts</code>-এর <code>dealInclude</code>)।</td></tr>
+  <tr><td>Transaction + lock</td><td><code>prisma.$transaction</code> + <code>SELECT … FOR UPDATE</code>: bid, buy-now, transport booking, sweeper। দুইজন একসাথে করলে একজন অপেক্ষা করে, তাই double booking বা দুইটা deal হয় না।</td></tr>
+  <tr><td>Migration</td><td>Schema বদলালে <code>prisma migrate</code> SQL file বানায়; deploy-এ <code>prisma migrate deploy</code>।</td></tr>
+</table>
+
+<h1><span>7</span>Authentication, Authorization ও Security</h1>
+<div class="grid2">
+  <div class="card"><div class="t">Authentication (তুমি কে?)</div>Phone + password। Register-এ <code>bcrypt.hash(password, 10)</code>, login-এ <code>bcrypt.compare</code>। ঠিক হলে <code>setSession</code>: JWT (<code>{ sub: userId }</code>, 7 দিন) cookie <code>fn_session</code>-এ। ভুল হলে 401 “Wrong phone number or password” (কোনটা ভুল বলে না, যাতে কেউ নম্বর খুঁজতে না পারে)।</div>
+  <div class="card"><div class="t">Authorization (তুমি কী করতে পারো?)</div>Role-Based Access Control (RBAC)। <code>requireRole("DEALER")</code> → ভুল role 403। <code>requireActive</code> → PENDING/REJECTED/SUSPENDED হলে 403 (কারণসহ)। Admin-এর ভেতরে <code>requirePermission("DEALS")</code> আর <code>requireSuperAdmin</code>। আর data-স্তরে: নিজের deal-ই শুধু দেখা যায় (অন্যেরটা 404)।</div>
+</div>
+<h2>Session: কেন JWT, কেন cookie</h2>
+<ul>
+  <li><b>httpOnly cookie:</b> JavaScript token পড়তে পারে না, তাই XSS হলেও token চুরি কঠিন। localStorage-এ রাখলে চুরি সহজ।</li>
+  <li><b>sameSite lax + CORS whitelist:</b> অন্য site থেকে চুপিচুপি request (CSRF) আটকায়। <b>secure</b>: production-এ শুধু HTTPS।</li>
+  <li><b>Same-origin proxy:</b> Vercel <code>/api</code>-কে Render-এ পাঠায়, তাই browser-এর কাছে cookie first-party।</li>
+  <li><b>প্রতি request-এ DB check:</b> <code>loadUser</code> প্রতিবার DB থেকে user আনে। তাই কাউকে ban করলে token-এর মেয়াদ থাকলেও সাথে সাথে আটকে যায় (pure stateless JWT-র দুর্বলতা এভাবে ঢাকা)।</li>
+  <li><b>Socket ticket:</b> Socket সরাসরি Render-এ যায় (অন্য domain), cookie যায় না। তাই <code>/api/auth/socket-token</code> থেকে 2 মিনিটের আলাদা JWT (<code>purpose: "socket"</code>) নেয়।</li>
+</ul>
+<h2>Role আর permission</h2>
+<table>
+  <tr><th style="width:15%">Role</th><th style="width:18%">Register-এর পর</th><th>কী করতে পারে</th></tr>
+  <tr><td><b>Farmer</b></td><td>সাথে সাথে ACTIVE</td><td>Listing (bidding বা নিজের দাম), offer accept/counter/reject, emergency sale শুরু, pickup code দেখানো, rating, report</td></tr>
+  <tr><td><b>Dealer</b></td><td>PENDING → admin verify</td><td>Market দেখা (scope অনুযায়ী), bid, buy now, offer, transport offer বাছাই/counter, delivery code দেওয়া, rating, report</td></tr>
+  <tr><td><b>Transporter</b></td><td>PENDING → admin verify</td><td>Vehicle যোগ (কাগজসহ), কাছের deal-এ offer, counter accept/reject, pickup/deliver code দেওয়া, trip cancel, delivery failure report</td></tr>
+  <tr><td><b>Admin</b></td><td>Super Admin বানায়</td><td>Permission অনুযায়ী: <code>VERIFY</code> (user/vehicle যাচাই), <code>DEALS</code> (failure approve, cancel), <code>REPORTS</code>, <code>ANNOUNCE</code>, <code>ANALYTICS</code>। Super Admin: সব + product, season, setting, team।</td></tr>
+</table>
+<h2>অন্যান্য নিরাপত্তা</h2>
+<table>
+  <tr><th style="width:22%">ঝুঁকি</th><th>FreshNest কীভাবে সামলায়</th></tr>
+  <tr><td>SQL injection</td><td>Prisma সব query parameterized করে। Raw SQL-ও tagged template (<code>$queryRaw`… ${id}`</code>), তাই মান আলাদা parameter হিসেবে যায়, SQL-এর অংশ হয় না।</td></tr>
+  <tr><td>ভুল input</td><td>প্রতিটা route-এ Zod; frontend-এর check bypass করলেও server আটকায়।</td></tr>
+  <tr><td>XSS</td><td>React সব text escape করে দেখায়; cookie httpOnly।</td></tr>
+  <tr><td>Password ফাঁস</td><td>bcrypt hash; <code>publicUser()</code> response থেকে <code>passwordHash</code> সরিয়ে দেয়।</td></tr>
+  <tr><td>Private file</td><td>NID/লাইসেন্স/failure ছবি <code>/api/files/...</code>: login লাগবে, শুধু মালিক, admin বা deal-এর পক্ষ দেখতে পায়; বাকিদের 404।</td></tr>
+  <tr><td>Upload</td><td>Multer type আর 5 MB সীমা যাচাই।</td></tr>
+  <tr><td>হাতবদলে প্রতারণা</td><td>4 অঙ্কের pickup/delivery code, 5 বার ভুল হলে 429 lock।</td></tr>
+  <tr><td>Password reset</td><td>6 অঙ্কের code SMS-এ, DB-তে hash, 5 মিনিট, 5 চেষ্টা, 60 সেকেন্ড পর নতুন, ঘণ্টায় 3টা।</td></tr>
+  <tr><td>Secret</td><td>সব <code>.env</code>/Render-এ; git-এ নেই।</td></tr>
+</table>
+<div class="no"><b>যা নেই (সৎভাবে বলবে):</b> login-এ rate limiting (SMS reset-এ আছে), <code>helmet</code> security header, two-factor login, refresh token rotation, audit-এর বাইরে আলাদা intrusion detection। “এগুলো future work।”</div>
+
+<h1><span>8</span>Business Workflow (শুরু থেকে শেষ)</h1>
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>1. Register</b>Farmer সাথে সাথে ACTIVE; Dealer/Transporter NID/লাইসেন্স দিয়ে PENDING</div><div class="arh">→</div>
+    <div class="bx"><b>2. Verify</b>Admin (VERIFY) approve / re-upload / reject</div><div class="arh">→</div>
+    <div class="bx"><b>3. Listing</b>Product, পরিমাণ, unit, harvest date → system shelf life, storage, scope, deadline suggest করে</div><div class="arh">→</div>
+    <div class="bx"><b>4. Market</b>Scope অনুযায়ী যে dealer দেখতে পায় সে bid / buy now / offer দেয়</div>
+  </div>
+  <div class="ar">↓</div>
+  <div class="lane">
+    <div class="bx"><b>8. Deliver</b>Dealer-এর delivery code → COMPLETED → rating</div><div class="arh">←</div>
+    <div class="bx"><b>7. Pickup</b>Farmer-এর pickup code → IN_TRANSIT; dealer SMS-এ delivery code পায়</div><div class="arh">←</div>
+    <div class="bx"><b>6. Transport</b>12 ঘণ্টা window-এ transporter-রা গাড়িসহ offer → dealer বাছে বা counter দেয় → TRANSPORT_CONFIRMED</div><div class="arh">←</div>
+    <div class="bx"><b>5. Deal</b>Bidding শেষে সর্বোচ্চ bid / buy now / accepted offer → AWAITING_TRANSPORT</div>
+  </div>
+</div>
+
+<h2>ধাপগুলো code-সহ</h2>
+<table>
+  <tr><th style="width:17%">ধাপ</th><th>কী হয়</th><th style="width:27%">API / file</th></tr>
+  <tr><td>Listing তৈরি</td><td>Farmer product বাছে (dropdown) বা নিজের নাম দেয়। Unit kg/mon/ton, ভেতরে kg-তে রাখা। টাইপ করার সময় <b>preview</b> আসে: shelf life, storage, suggested scope, bidding-এর সর্বনিম্ন/নিরাপদ/প্রস্তাবিত শেষ সময়। Mode: <b>BID</b> (base price, min increment, ইচ্ছা হলে buy-now price) বা <b>OWN</b> (নিজের দাম)।</td><td><code>POST /api/listings/preview</code>, <code>POST /api/listings</code>; <code>services/rules.ts</code></td></tr>
+  <tr><td>দেখা যাবে কারা</td><td><b>Scope:</b> UPAZILA (নিজের উপজেলা), DISTRICT (জেলা), NATION (সারা দেশ)। Farmer চাইলে নির্দিষ্ট জেলা/উপজেলা যোগ করতে পারে। <code>visibleTo(dealer)</code> এই নিয়ম দিয়ে query বানায়।</td><td><code>GET /api/market</code></td></tr>
+  <tr><td>Bidding</td><td>পুরো lot এক দামে। প্রতি bid আগের চেয়ে কমপক্ষে ৳0.50/kg বেশি। Buy-now দামে কিনলে সাথে সাথে deal। সময় শেষে sweeper সর্বোচ্চ bid থেকে deal বানায়, bid না থাকলে NO_SALE (farmer relist করতে পারে)।</td><td><code>POST /market/:id/bid</code>, <code>/buy-now</code>; <code>jobs/sweeper.ts</code></td></tr>
+  <tr><td>Own price + offer</td><td>Dealer পরিমাণ আর দাম দিয়ে offer করে; farmer accept / counter / reject। Accept হলে সেই পরিমাণের deal (<code>source: OFFER</code>), বাকি পরিমাণ বিক্রির জন্য থাকে।</td><td><code>routes/offers.ts</code></td></tr>
+  <tr><td>Transport offer</td><td>Deal হলে <b>12 ঘণ্টার window</b>। কাছের transporter-রা নিজের verified গাড়ি দিয়ে offer দেয় (দাম, pickup সময়, deliver-by)। গাড়ির facility পণ্যের দরকারের সমান বা ভালো হতে হবে, capacity যথেষ্ট হতে হবে।</td><td><code>POST /api/transport/deals/:id/offers</code></td></tr>
+  <tr><td>Dealer বাছাই</td><td>Dealer একটা offer accept করে; অথবা শুধু দামে <b>একবার counter</b> দেয়, transporter 2 ঘণ্টার মধ্যে accept করলে সেটাই booked। Booking transaction-এ: বাকি offer NOT_CHOSEN, একই গাড়ির সময় মেলে এমন অন্য offer WITHDRAWN, দুটো আলাদা 4 অঙ্কের code তৈরি। Window শেষে offer না থাকলে dealer একবার বাড়াতে পারে।</td><td><code>POST /deals/:id/transport/:offerId/accept</code>; <code>services/dealOps.ts → bookTransport</code></td></tr>
+  <tr><td>Pickup</td><td>মাল তোলার পর farmer driver-কে pickup code বলে; driver app-এ লেখে → IN_TRANSIT। 5 বার ভুলে 429।</td><td><code>POST /transport/trips/:id/pickup</code></td></tr>
+  <tr><td>Delivery</td><td>Dealer মাল দেখে delivery code দেয় → COMPLETED; farmer SMS পায়। তারপর সবাই সবাইকে rating দেয়।</td><td><code>POST /transport/trips/:id/deliver</code>, <code>/deals/:id/review</code></td></tr>
+  <tr><td>Cancel, report</td><td>Cancel-এ কারণ লাগে; transport ঠিক হওয়ার পর cancel-এ admin approval। Report = কারণ dropdown, deal-এর সাথে নিজে যুক্ত, ঐচ্ছিক মন্তব্য/ছবি; admin দেখে warning/suspend করে।</td><td><code>/deals/:id/cancel</code>, <code>routes/reports.ts</code></td></tr>
+</table>
+
+<h2>“Freshness calculation”: shelf life থেকে deadline (<code>rules.ts → deadlineWindow</code>)</h2>
+<p>Bidding কখন শেষ হতে পারবে, সেটা system হিসাব করে, যাতে dealer-এর হাতে পৌঁছানোর পরও পণ্যের <b>40% shelf life বাকি</b> থাকে (dealer আবার বিক্রি করতে পারবে)।</p>
+<pre><span class="c">// সর্বনিম্ন: এখন থেকে 12 ঘণ্টা (upazila/district) বা 24 ঘণ্টা (nationwide)</span>
+min        = now + minH
+<span class="c">// সবচেয়ে দেরি: harvest + shelf × (1 − 40%) − (transport window 12h + যাত্রার সময়)</span>
+latestSafe = harvest + shelfDays × (1 − 0.40) − (12h + TRAVEL[scope])     <span class="c">// TRAVEL: UPAZILA 3h, DISTRICT 6h, NATION 24h</span>
+recommended ≈ harvest − 1 দিন (তবে min আর latestSafe-এর ভেতরে, 15 মিনিটে গোল)
+expiresAt  = harvest + shelfDays
+tooShort   = latestSafe &lt; min        <span class="c">// তাহলে farmer-কে বলে: scope ছোট করো বা own price-এ বেচো</span></pre>
+<div class="ok"><b>উদাহরণ (মুখে বলার জন্য):</b> Shelf life 10 দিন, harvest 10 Dec সকাল 6টা, scope DISTRICT। ব্যবহারযোগ্য = 10 × 0.6 = 6 দিন = 144 ঘণ্টা। তা থেকে 12 + 6 = 18 ঘণ্টা বাদ → harvest + 126 ঘণ্টা = <b>15 Dec দুপুর 12টা</b> পর্যন্ত bidding চলতে পারে। আর এখন যদি 9 Dec রাত 8টা হয়, তবে সর্বনিম্ন শেষ সময় 10 Dec সকাল 8টা।</div>
+
+<h2>Storage আর vehicle recommendation (<code>productInfo</code>, <code>tripNeed</code>, <code>seasonTag</code>)</h2>
+<ul>
+  <li>প্রতিটা Product-এ shelf life আর storage (NORMAL / VENTILATED / REFRIGERATED) রাখা; farmer নিজের পণ্য দিলে নিজে দেয়।</li>
+  <li><b>Scope suggest:</b> shelf &gt; 14 দিন আর NORMAL → NATION; shelf ≤ 2 দিন → UPAZILA; বাকি → DISTRICT।</li>
+  <li><b>Vehicle:</b> উপজেলা/জেলার ভেতরে NORMAL গাড়িই যথেষ্ট; দূরের (nationwide) যাত্রায় product-এর দরকারি গাড়ি। যেমন টমেটো কাছে NORMAL, দূরে VENTILATED। Farmer ভালো গাড়ি চাইতে পারে, খারাপ নয়। Rank: NORMAL 0 &lt; VENTILATED 1 &lt; REFRIGERATED 2।</li>
+  <li><b>Season:</b> শীত (Nov–Feb), গ্রীষ্ম (Mar–May), বর্ষা (Jun–Oct), admin বদলাতে পারে। NORMAL গাড়ির offer-এ tag: ঝুঁকির মৌসুমে <b>WEATHER_RISK</b>, ভালো আবহাওয়ায় <b>COST_SAVING</b>। শুধু সতর্ক করে, কখনো আটকায় না।</li>
+</ul>
+
+<h1><span>8b</span>Delivery Failure Workflow (রাস্তায় গাড়ি আটকে গেলে)</h1>
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>1. Driver report</b>Reason, অবস্থান (upazila), অবস্থা, ব্যবহারযোগ্য kg, গাড়ি চলতে পারে কি না, প্রমাণ ছবি</div><div class="arh">→</div>
+    <div class="bx"><b>2. Admin</b>(DEALS permission) approve / reject; 30 মিনিটে সাড়া না দিলে urgent alert</div><div class="arh">→</div>
+    <div class="bx"><b>3. Farmer</b>Emergency sale: সময় আর দাম কতটা কমবে (system suggest করে) বা “auto”</div>
+  </div>
+  <div class="ar">↓</div>
+  <div class="lane">
+    <div class="bx"><b>6. Delivery</b>গাড়ি চললে <b>একই গাড়ি</b> নতুন dealer-কে দেয়; না চললে local transport, পুরনো driver pickup code-এ হাতবদল</div><div class="arh">←</div>
+    <div class="bx"><b>5. Deal</b>সময় শেষে সর্বোচ্চ bid → <code>EMERGENCY</code> deal (sweeper)</div><div class="arh">←</div>
+    <div class="bx"><b>4. ছড়ানো</b>Tier 1: আটকে যাওয়া উপজেলা → Tier 2: পুরো জেলা → Tier 3: জেলা + প্রতিবেশী জেলা (1 ঘণ্টা bid না এলে)</div>
+  </div>
+</div>
+<table>
+  <tr><th style="width:15%">ধাপ</th><th style="width:25%">Frontend</th><th style="width:25%">Backend / API</th><th>Database</th></tr>
+  <tr><td>Report</td><td>Transporter → Trips → “Report failure” form (ছবি সহ)</td><td><code>POST /api/transport/trips/:id/failure</code>: Zod, শুধু IN_TRANSIT হলে, ছবি বাধ্যতামূলক, usableKg ≤ deal-এর kg; DEALS admin-দের notify</td><td><code>DeliveryFailure</code> নতুন row (PENDING); <code>Deal.status = FAILURE_REQUESTED</code></td></tr>
+  <tr><td>Escalate</td><td>Admin bell-এ urgent</td><td>Sweeper <code>failures()</code>: 30 মিনিট PENDING থাকলে alert</td><td><code>escalatedAt</code> set</td></tr>
+  <tr><td>Approve</td><td>Admin → Failures page</td><td><code>POST /api/admin/failures/:id/approve</code>: 15 মিনিটের case lock, <code>updateMany where status PENDING</code> (দুই admin একসাথে করলে একজনই পারে), farmer-কে suggestion সহ notify</td><td>Failure APPROVED, <code>Deal.status = FAILED</code>, <code>AdminLog</code>-এ লেখা</td></tr>
+  <tr><td>Sale শুরু</td><td>Farmer → Sales → emergency box</td><td><code>POST /api/emergency/deal/:dealId/start</code> → <code>startEmergency()</code>; বা <code>/auto</code>: 30 মিনিট পর sweeper নিজে শুরু করে</td><td>নতুন <code>Listing</code>: <code>isEmergency</code>, <code>tier 1</code>, <code>failureId</code>, quantity = usableKg, দাম = আগের দাম × (1 − drop%)</td></tr>
+  <tr><td>Suggestion</td><td>Box-এ দেখায়</td><td><code>suggest()</code>: shelf বাকি ≤1 দিন → 1 ঘণ্টা, 35% কম; ≤2 দিন → 3 ঘণ্টা, 25%; ≤4 দিন → 6 ঘণ্টা, 15%; বেশি → 12 ঘণ্টা, 10%</td><td>—</td></tr>
+  <tr><td>Widen</td><td>Farmer “widen” চাপতে পারে</td><td><code>widen()</code>; sweeper 1 ঘণ্টা bid না এলে নিজে</td><td><code>tier</code>, <code>scope</code>, <code>targetDistricts</code> update</td></tr>
+  <tr><td>Bid আর deal</td><td>Dealer Market-এ “Emergency” লেখা listing</td><td>সাধারণ bid route; সময় শেষে sweeper deal বানায় আর <code>setupEmergencyDelivery()</code></td><td><code>Deal</code> (<code>source EMERGENCY</code>); গাড়ি চললে নতুন <code>TransportOffer</code> (দাম 0) আর deal সরাসরি IN_TRANSIT</td></tr>
+</table>
+<div class="note"><b>মনে রাখবে:</b> Farmer নতুন deal বানায় না, dealer “offer” দেয় না; dealer-রা <b>bid</b> করে আর সর্বোচ্চ bid নিজে থেকেই deal হয়। আগের deal <code>FAILED</code> থাকে, নতুন deal আলাদা।</div>
+
+<h1><span>9</span>Computer Science-এর মূল ধারণা (FreshNest-এর উদাহরণে)</h1>
+<table>
+  <tr><th style="width:21%">ধারণা</th><th style="width:43%">সহজ মানে</th><th>FreshNest-এ</th></tr>
+  <tr><td>Library বনাম Framework</td><td>Library-কে তুমি ডাকো; framework তোমার code-কে ডাকে (control উল্টো)।</td><td>React, Zod, bcrypt = library। Next.js = framework (কোন file কোন page, সে ঠিক করে)। Express ছোট framework।</td></tr>
+  <tr><td>Compiler বনাম Interpreter</td><td>Compiler পুরো code আগে অনুবাদ করে; interpreter লাইন ধরে চালায়।</td><td>TypeScript compiler (<code>tsc</code>) TS → JS। Node-এর V8 JS চালায় (JIT: interpret + compile দুটোই)।</td></tr>
+  <tr><td>Static বনাম Dynamic typing</td><td>Static: type compile-এ যাচাই। Dynamic: run-এর সময়।</td><td>TS static; JS dynamic। Zod run-time-এ বাইরের data যাচাই করে, কারণ TS-এর type run-এর সময় থাকে না।</td></tr>
+  <tr><td>Sync বনাম Async</td><td>Sync: কাজ শেষ না হলে পরেরটা নয়। Async: অপেক্ষার সময় অন্য কাজ।</td><td>DB query, fetch, SMS সব async; Node এক thread-এ অনেক user সামলায়।</td></tr>
+  <tr><td>Promise, async/await</td><td>Promise = ভবিষ্যতের ফল। <code>await</code> ফল আসা পর্যন্ত function থামায়, thread নয়।</td><td><code>await prisma.bid.create(...)</code>, <code>await api(...)</code>; <code>try/catch</code> দিয়ে error।</td></tr>
+  <tr><td>JSON</td><td>Text-এ data পাঠানোর format (key: value)।</td><td>সব request/response: <code>{ "pricePerKg": 32.5 }</code></td></tr>
+  <tr><td>API বনাম REST</td><td>API = দুই software-এর কথা বলার নিয়ম। REST = HTTP-এ resource (URL) + method দিয়ে API বানানোর style; stateless।</td><td><code>GET /api/deals</code>, <code>POST /api/market/:id/bid</code>। পুরো REST-purist নয়: action-এর জন্য POST endpoint (<code>/pickup</code>, <code>/deliver</code>)।</td></tr>
+  <tr><td>HTTP বনাম HTTPS</td><td>HTTPS = HTTP + TLS encryption।</td><td>Vercel/Render সব HTTPS; cookie <code>secure</code> production-এ।</td></tr>
+  <tr><td>SQL বনাম NoSQL</td><td>SQL: table, fixed schema, join, transaction। NoSQL: document, flexible।</td><td>PostgreSQL (SQL), কারণ data অনেক সম্পর্কযুক্ত আর টাকার হিসাব নির্ভুল লাগে।</td></tr>
+  <tr><td>Monolith বনাম Microservices</td><td>Monolith: এক app-এ সব। Microservices: আলাদা ছোট service।</td><td>Modular monolith: এক Express app, ভেতরে folder ভাগ। ছোট team, সহজ deploy।</td></tr>
+  <tr><td>Scalability</td><td>User বাড়লে system চালাতে পারা।</td><td>Stateless API (state DB-তে), index, transaction lock। বাড়াতে হলে: বেশি instance + Socket.IO Redis adapter + sweeper-কে একটাই worker।</td></tr>
+  <tr><td>Maintainability, Reusability</td><td>সহজে বদলানো; একই code বারবার ব্যবহার।</td><td>rules.ts-এ সব নিয়ম এক জায়গায়; <code>bookTransport</code> দুই জায়গা থেকে ডাকা; <code>Modal</code>, <code>DistrictPicker</code> সব role-এ।</td></tr>
+  <tr><td>Responsive design</td><td>সব screen size-এ ঠিক দেখানো।</td><td>CSS media query: ≤1024px slide-in menu, ≤640px এক column।</td></tr>
+  <tr><td>MVC</td><td>Model (data), View (UI), Controller (request সামলায়)।</td><td>Model = Prisma, View = Next.js, Controller = route handler; এর মাঝে service layer।</td></tr>
+  <tr><td>Git, GitHub</td><td>Git = version control (commit, branch)। GitHub = online repo + Actions।</td><td>Repo GitHub-এ; Render-এর setup <code>render.yaml</code>-এ; GitHub Actions (<code>android.yml</code>) APK বানায়।</td></tr>
+  <tr><td>Client–Server, 3-tier</td><td>Client চায়, server দেয়। Presentation / Application / Data আলাদা।</td><td>Next.js / Express / PostgreSQL।</td></tr>
+  <tr><td>Race condition</td><td>দুইটা কাজ একসাথে একই data বদলালে ভুল ফল।</td><td>দুই dealer একসাথে buy-now। Row lock (<code>FOR UPDATE</code>) একজনকে অপেক্ষা করায়।</td></tr>
+  <tr><td>Idempotent</td><td>একই কাজ দুবার চললেও ফল একই।</td><td>Sweeper আবার চললে <code>if (l.status !== "OPEN") return null</code>, দ্বিতীয় deal হয় না।</td></tr>
+  <tr><td>ACID</td><td>Atomic, Consistent, Isolated, Durable।</td><td>Buy-now: listing SOLD + deal create একসাথে হয়, নয়তো কোনোটাই না।</td></tr>
+  <tr><td>WebSocket বনাম Polling</td><td>Polling: বারবার জিজ্ঞেস। WebSocket: খোলা লাইন, server নিজে খবর দেয়।</td><td>Socket.IO (দরকারে polling-এ নামে)।</td></tr>
+  <tr><td>Hashing বনাম Encryption</td><td>Hash এক দিকের (ফেরত আনা যায় না); encryption চাবি দিয়ে ফেরত আনা যায়।</td><td>Password, reset code = hash। HTTPS = encryption। JWT = signed (encrypted নয়)।</td></tr>
+</table>
+
+<h1><span>10</span>সবচেয়ে জরুরি 20টা file</h1>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">File</th><th>কেন জরুরি</th></tr>
+  <tr><td>1</td><td><code>backend/src/index.ts</code></td><td>App শুরু, middleware ক্রম, router mount, error handler, socket + sweeper চালু</td></tr>
+  <tr><td>2</td><td><code>backend/src/lib/auth.ts</code></td><td>JWT cookie, loadUser, requireAuth/Role/Active/Permission</td></tr>
+  <tr><td>3</td><td><code>backend/src/lib/db.ts</code></td><td>একটাই Prisma client, PostgreSQL adapter</td></tr>
+  <tr><td>4</td><td><code>backend/prisma/schema.prisma</code></td><td>22 table, enum, relation, index (ERD-এর উৎস)</td></tr>
+  <tr><td>5</td><td><code>backend/src/services/rules.ts</code></td><td>Shelf life, scope, deadline, vehicle need, season, visibility</td></tr>
+  <tr><td>6</td><td><code>backend/src/routes/auth.ts</code></td><td>Register, login, logout, me, socket-token, forgot/reset password</td></tr>
+  <tr><td>7</td><td><code>backend/src/routes/listings.ts</code></td><td>Preview, create, edit, withdraw, relist</td></tr>
+  <tr><td>8</td><td><code>backend/src/routes/market.ts</code></td><td>Dealer market, bid, buy-now (transaction + lock)</td></tr>
+  <tr><td>9</td><td><code>backend/src/routes/offers.ts</code></td><td>Own-price offer, counter, accept → deal</td></tr>
+  <tr><td>10</td><td><code>backend/src/services/dealOps.ts</code></td><td><code>bookTransport</code> (code তৈরি, clash withdraw), <code>cancelDeal</code></td></tr>
+  <tr><td>11</td><td><code>backend/src/routes/transport.ts</code></td><td>Transport offer, pickup/deliver code, trip cancel, failure report</td></tr>
+  <tr><td>12</td><td><code>backend/src/services/emergency.ts</code></td><td>Emergency sale: suggest, start, widen, same-vehicle delivery</td></tr>
+  <tr><td>13</td><td><code>backend/src/jobs/sweeper.ts</code></td><td>সময়ভিত্তিক সব কাজ, প্রতি 5 সেকেন্ড</td></tr>
+  <tr><td>14</td><td><code>backend/src/lib/realtime.ts</code></td><td>Socket.IO auth, room, ping function</td></tr>
+  <tr><td>15</td><td><code>backend/src/routes/admin/failures.ts</code></td><td>Failure approve/reject, case lock</td></tr>
+  <tr><td>16</td><td><code>frontend/src/lib/api.ts</code></td><td>সব API call, ApiError, HOME per role</td></tr>
+  <tr><td>17</td><td><code>frontend/src/components/layout/Session.tsx</code></td><td>SessionProvider + useSession (login user)</td></tr>
+  <tr><td>18</td><td><code>frontend/src/components/layout/Shell.tsx</code></td><td>Layout, menu, role guard, providers বসানো</td></tr>
+  <tr><td>19</td><td><code>frontend/src/lib/live.ts</code></td><td>Socket client, useListingLive, useLiveEvent</td></tr>
+  <tr><td>20</td><td><code>frontend/src/app/dealer/market/page.tsx</code> + <code>next.config.ts</code></td><td>Bid/buy-now UI; <code>/api</code> proxy</td></tr>
+</table>
+
+<h2>Snippet 1: login session তৈরি (<code>lib/auth.ts</code>)</h2>
+<pre>export function setSession(res: Response, userId: string) {
+  const token = jwt.sign({ sub: userId }, SECRET, { expiresIn: "7d" });
+  res.cookie(COOKIE, token, { httpOnly: true, sameSite: "lax",
+    secure: process.env.NODE_ENV === "production", maxAge: WEEK, path: "/" });
+}</pre>
+<ul>
+  <li><b>লাইন 2:</b> Token-এর ভেতরে শুধু user id (<code>sub</code>), secret দিয়ে sign, 7 দিন মেয়াদ। Password বা role token-এ নেই।</li>
+  <li><b>লাইন 3–4:</b> Token cookie <code>fn_session</code>-এ। <code>httpOnly</code>: JS পড়তে পারে না। <code>sameSite: "lax"</code>: অন্য site-এর form থেকে যায় না। <code>secure</code>: online-এ শুধু HTTPS।</li>
+</ul>
+
+<h2>Snippet 2: প্রতি request-এ user চেনা (<code>loadUser</code>)</h2>
+<pre>const token = req.cookies?.[COOKIE];
+if (token) {
+  try {
+    const { sub } = jwt.verify(token, SECRET) as { sub: string };  <span class="c">// সই মেলে? মেয়াদ আছে?</span>
+    const user = await prisma.user.findUnique({ where: { id: sub } });  <span class="c">// DB থেকে সর্বশেষ অবস্থা</span>
+    if (user) { /* suspension শেষ হলে ACTIVE করে দেয় */ req.user = user; }
+  } catch { /* ভুল বা মেয়াদোত্তীর্ণ token: signed out ধরা হয় */ }
+}
+next();   <span class="c">// কাউকে আটকায় না; আটকানোর কাজ requireAuth / requireRole-এর</span></pre>
+
+<h2>Snippet 3: role guard (<code>requireRole</code>)</h2>
+<pre>export const requireRole = (...roles: Role[]) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ error: "Please sign in." });
+  if (!roles.includes(req.user.role)) return res.status(403).json({ error: "Not allowed for your role." });
+  next();
+};</pre>
+<p>এটা একটা <b>function যা middleware ফেরত দেয়</b> (higher-order function)। <code>requireRole("FARMER", "DEALER")</code> লিখলে দুই role-ই ঢুকতে পারে। 401 = তুমি কে জানি না; 403 = জানি, কিন্তু অনুমতি নেই।</p>
+
+<h2>Snippet 4: DB connection (<code>lib/db.ts</code>)</h2>
+<pre>import "dotenv/config";                                    <span class="c">// .env থেকে DATABASE_URL</span>
+import { PrismaPg } from "@prisma/adapter-pg";             <span class="c">// pg driver-এর adapter</span>
+import { PrismaClient } from "../generated/prisma/client.js"; <span class="c">// schema থেকে বানানো client</span>
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+export const prisma = new PrismaClient({ adapter });       <span class="c">// পুরো app একটাই client (connection pool)</span></pre>
+
+<h2>Snippet 5: bid route (<code>routes/market.ts</code>), সবচেয়ে জরুরি</h2>
+<pre>marketRouter.post("/:id/bid", requireActive, async (req, res) => {
+  const p = z.object({ pricePerKg: z.coerce.number().positive().max(100000) }).safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: "Enter a valid price per kg." });
+  const r = await prisma.$transaction(async (tx) => {
+    await lock(tx, id);                          <span class="c">// SELECT … FOR UPDATE</span>
+    const l = await tx.listing.findFirst({ where: { AND: [{ id }, visibleTo(me)] }, include: { bids: { orderBy: { pricePerKg: "desc" }, take: 1 } } });
+    if (!l) return { ok: false, status: 404, error: "Listing not found in your area." };
+    if (l.mode !== "BID" || l.status !== "OPEN" || l.bidEndsAt &lt;= new Date()) return { ok: false, status: 409, … };
+    const top = l.bids[0];
+    const min = top ? Number(top.pricePerKg) + Number(l.minIncrement ?? 0.5) : Number(l.pricePerKg);
+    if (price &lt; min) return { ok: false, status: 400, … };
+    if (top &amp;&amp; top.dealerId === me.id) return { ok: false, status: 409, error: "You already have the highest bid." };
+    await tx.bid.create({ data: { listingId: id, dealerId: me.id, pricePerKg: price } });
+    return { ok: true, l, prevTop: top };
+  });
+  …notify(farmer "New bid"), notify(prevTop "You were outbid"), pingListing(id); res.json({ ok: true });
+});</pre>
+<ul>
+  <li><b>2–3:</b> Zod দিয়ে দাম যাচাই (<code>coerce</code> text-কে number বানায়)।</li>
+  <li><b>4–5:</b> Transaction শুরু, listing row lock। একই সময়ে আরেকটা bid এই লাইনে অপেক্ষা করবে।</li>
+  <li><b>6:</b> <code>visibleTo(me)</code> যোগ করে খোঁজা, তাই অন্য এলাকার listing-এ bid করা যায় না (404, “নেই” বলে, যাতে তথ্য ফাঁস না হয়)।</li>
+  <li><b>10:</b> সর্বনিম্ন bid নিয়ম। <b>12:</b> নিজের সাথে নিজে প্রতিযোগিতা আটকানো।</li>
+  <li><b>শেষ লাইন:</b> Notification আর socket ping transaction-এর <b>বাইরে</b>, যাতে lock বেশিক্ষণ ধরে না থাকে।</li>
+</ul>
+
+<h2>Snippet 6: sweeper loop (<code>jobs/sweeper.ts</code>)</h2>
+<pre>setInterval(async () => {
+  if (running) return;          <span class="c">// আগেরটা শেষ না হলে নতুনটা চালায় না</span>
+  running = true;
+  try {
+    await closeBidding(); await expireOffers(); await expireCounters();
+    await transportWindows(); await failures();
+    if (tick++ % 12 === 0) await expireListings();   <span class="c">// প্রায় মিনিটে একবার</span>
+  } catch (e) { console.error("jobs:", e); }
+  finally { running = false; }
+}, 5000);</pre>
+<p><code>closeBidding</code>-এ সর্বোচ্চ bid বাছাই: <code>orderBy: [{ pricePerKg: "desc" }, { createdAt: "asc" }]</code>, মানে সমান দাম হলে <b>আগে যে দিয়েছে</b> সে জেতে।</p>
+
+<h2>Snippet 7: frontend API wrapper (<code>lib/api.ts</code>)</h2>
+<pre>export async function api&lt;T&gt;(path: string, opts: { method?: string; body?: unknown } = {}): Promise&lt;T&gt; {
+  const done = slowWatch();                                        <span class="c">// 4 সেকেন্ড পর "server জাগছে"</span>
+  const res = await fetch("/api" + path, {
+    method: opts.method ?? (opts.body ? "POST" : "GET"),             <span class="c">// body থাকলে POST</span>
+    headers: opts.body ? { "content-type": "application/json" } : undefined,
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+    credentials: "include",                                         <span class="c">// cookie পাঠাও</span>
+  }).finally(done);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(data.error ?? "Something went wrong.", res.status, data.fields);
+  return data as T;                                                 <span class="c">// T = generic type</span>
+}</pre>
+
+<h2>Snippet 8: proxy (<code>next.config.ts</code>) আর Session (<code>Session.tsx</code>)</h2>
+<pre>{ source: "/api/:path*", destination: `${API}/api/:path*` },        <span class="c">// browser ভাবে একই site</span>
+{ source: "/uploads/:path*", destination: `${API}/uploads/:path*` },
+
+const Ctx = createContext&lt;SessionValue | null&gt;(null);
+export function SessionProvider({ children }) {
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [loading, setLoading] = useState(true);
+  const refresh = useCallback(async () => {
+    try { const r = await api("/auth/me"); setUser(r.user); setUnread(r.unread); }
+    catch { setUser(null); } finally { setLoading(false); }
+  }, []);
+  useEffect(() => { refresh(); }, [refresh]);                        <span class="c">// প্রথমবার খুললেই একবার</span>
+  return &lt;Ctx.Provider value={{ user, unread, loading, refresh, setUser }}&gt;{children}&lt;/Ctx.Provider&gt;;
+}</pre>
+
+<h2>Snippet 9: frontend role guard (<code>Shell.tsx</code>) আর live hook (<code>live.ts</code>)</h2>
+<pre>useEffect(() => {
+  if (loading) return;                                                <span class="c">// /auth/me-র উত্তরের অপেক্ষা</span>
+  if (!user) router.replace("/login?next=" + encodeURIComponent(path)); <span class="c">// login-এর পরে এখানেই ফেরে</span>
+  else if (user.role !== role) router.replace(HOME[user.role]);       <span class="c">// ভুল role → নিজের home</span>
+}, …);
+
+export function useListingLive(listingIds, fn) {
+  useEffect(() => {
+    const s = getSocket();
+    const watch = () => ids.forEach((id) => s.emit("watch", id));     <span class="c">// room listing:ID-এ ঢোকা</span>
+    watch(); s.on("connect", watch);                                  <span class="c">// reconnect হলে আবার</span>
+    const on = (m) => { if (ids.includes(m.id)) ref.current(m.id); }; <span class="c">// "বদলেছে" → re-fetch</span>
+    s.on("listing", on);
+    return () => { s.off("listing", on); … s.emit("unwatch", id); };  <span class="c">// cleanup: memory leak নয়</span>
+  }, [key]);
+}</pre>
+<h2>Snippet 10: server-এর ping (<code>lib/realtime.ts</code>)</h2>
+<pre>export function pingListing(id, kind = "changed") { io?.to("listing:" + id).emit("listing", { id, kind }); }
+export function pingUser(userId, event, data = {}) { io?.to("user:" + userId).emit(event, data); }
+export function pingMarket() { io?.emit("market"); }       <span class="c">// সবাইকে: market বদলেছে</span></pre>
+
+<h1><span>11</span>Examiner-এর প্রশ্ন ও উত্তর (88টা)</h1>
+<p class="mini">প্রতিটায়: <b style="color:#22663a">বলো</b> = মুখে বলার ছোট উত্তর · <b style="color:#1b2f57">বিস্তারিত</b> = আরও জিজ্ঞেস করলে + FreshNest উদাহরণ · <b style="color:#b55514">Follow-up</b> = পরের সম্ভাব্য প্রশ্ন → উত্তর।</p>
+
+<h2>ক. প্রজেক্ট ও ধারণা</h2>
+<div class="qa"><div class="q"><i>1.</i>FreshNest কী, কোন সমস্যা সমাধান করে?</div>
+<p class="s"><b>বলো:</b> বাংলাদেশের কৃষক যেন মধ্যস্বত্বভোগী ছাড়া সরাসরি verified dealer-এর কাছে তাজা পণ্য বিক্রি করতে পারে, আর verified transporter সময়মতো পৌঁছে দেয়, সেই online marketplace।</p>
+<p class="d"><b>বিস্তারিত:</b> পচনশীল পণ্যের জন্য shelf life দেখে deadline আর কারা দেখবে ঠিক হয়; code দিয়ে হাতবদল; গাড়ি আটকালে emergency sale।</p>
+<p class="f"><b>Follow-up:</b> সাধারণ e-commerce থেকে আলাদা কী? → সেখানে shelf life, bidding window, transport matching আর failure recovery একসাথে নেই।</p></div>
+
+<div class="qa"><div class="q"><i>2.</i>তোমার প্রজেক্টের মূল নতুনত্ব (contribution) কী?</div>
+<p class="s"><b>বলো:</b> তিনটা: shelf life থেকে নিরাপদ deadline আর visibility হিসাব; deal-এর সাথে যুক্ত transport offer আর code-ভিত্তিক হাতবদল; delivery failure হলে admin-approved, ধাপে ধাপে ছড়ানো emergency sale।</p>
+<p class="f"><b>Follow-up:</b> কোনটা সবচেয়ে কঠিন ছিল? → Failure flow, কারণ এখানে driver, admin, farmer, dealer আর background job সবাই যুক্ত, আর সময় খুব কম।</p></div>
+
+<div class="qa"><div class="q"><i>3.</i>User কারা? চারটা role কেন?</div>
+<p class="s"><b>বলো:</b> Farmer (বিক্রেতা), Dealer (ক্রেতা), Transport Provider (পরিবহন), Admin (দেখাশোনা)। প্রত্যেকের কাজ, ঝুঁকি আর অনুমতি আলাদা, তাই আলাদা role।</p>
+<p class="d"><b>বিস্তারিত:</b> সবাই একই <code>User</code> table-এ, <code>role</code> enum দিয়ে আলাদা। Admin-এর ভেতরে Super Admin আর permission-ভিত্তিক admin।</p>
+<p class="f"><b>Follow-up:</b> এক মানুষ দুই role নিতে পারে? → এক phone-এ এক account, তাই না; আলাদা নম্বর লাগবে।</p></div>
+
+<div class="qa"><div class="q"><i>4.</i>Dealer আর Transporter verify করো, Farmer-কে করো না কেন?</div>
+<p class="s"><b>বলো:</b> Dealer টাকা দেয় আর transporter মাল নিয়ে যায়, তাই তাদের দিকে ঝুঁকি বেশি। Farmer বিক্রেতা; গ্রামের কৃষকের জন্য কাগজপত্র বাধা হয়ে দাঁড়াত।</p>
+<p class="d"><b>বিস্তারিত:</b> Register-এ farmer সাথে সাথে <code>ACTIVE</code>, অন্যরা <code>PENDING</code>; <code>requireActive</code> verify না হলে bid বা offer আটকায়। Farmer-এর বিরুদ্ধে rating আর report আছে।</p></div>
+
+<div class="qa"><div class="q"><i>5.</i>Project-এর scope-এ কী আছে, কী নেই?</div>
+<p class="s"><b>বলো:</b> আছে: চার role, phone login, SMS reset, listing, bidding/offer, transport offer, code, failure, rating, report, admin, বাংলা, Android APK। নেই: online payment, GPS tracking, live weather API, AI price prediction।</p></div>
+
+<div class="qa"><div class="q"><i>6.</i>Development কীভাবে করেছ?</div>
+<p class="s"><b>বলো:</b> ধাপে ধাপে: আগে প্রতিটা feature-এর decision লিখে রাখা, তারপর প্রতিটা role-এর clickable HTML prototype, তারপর আসল app (backend + frontend), তারপর তিন ধরনের test, শেষে deploy।</p>
+<p class="d"><b>বিস্তারিত:</b> Decision গুলো <code>docs/decisions/</code>-এ, prototype <code>docs/prototype/</code>-এ। এটা iterative পদ্ধতি: প্রতিটা অংশ বানিয়ে দেখে তারপর পরেরটা।</p></div>
+
+<div class="qa"><div class="q"><i>7.</i>Web app বানালে, mobile app কেন নয়?</div>
+<p class="s"><b>বলো:</b> এক code-এ desktop আর mobile দুটোই চলে (responsive)। আর Capacitor দিয়ে live site-কে wrap করে Android APK বানিয়েছি, তাই site update হলে app-ও update।</p>
+<p class="f"><b>Follow-up:</b> Push notification? → এখন app-এর ভেতরে notification আর SMS; mobile push future work।</p></div>
+
+<div class="qa"><div class="q"><i>8.</i>Business model কী? টাকা কোথা থেকে আসবে?</div>
+<p class="s"><b>বলো:</b> Admin-এর Business page-এ company subscription: কৃষি-সংক্রান্ত company নির্দিষ্ট উপজেলার user-দের কাছে পৌঁছাতে subscription নেয়, default ৳1,500 প্রতি উপজেলা প্রতি মাস (setting-এ বদলানো যায়)।</p>
+<p class="f"><b>Follow-up:</b> Farmer-এর কাছে commission নাও? → না, farmer-এর জন্য free রাখা হয়েছে।</p></div>
+
+<h2>খ. Technology বাছাই</h2>
+<div class="qa"><div class="q"><i>9.</i>Next.js কেন? শুধু React নয় কেন?</div>
+<p class="s"><b>বলো:</b> React শুধু UI library; Next.js তার উপরে routing, build, font optimization আর <code>/api</code> proxy একসাথে দেয়।</p>
+<p class="d"><b>বিস্তারিত:</b> Proxy (<code>rewrites</code>) থাকায় browser-এর কাছে API একই site, তাই login cookie first-party থাকে। Folder-ই route, তাই React Router লাগেনি।</p>
+<p class="f"><b>Follow-up:</b> Vite ব্যবহার করোনি? → না, Next.js নিজের build system চালায়।</p></div>
+
+<div class="qa"><div class="q"><i>10.</i>Express কেন? NestJS বা Django নয় কেন?</div>
+<p class="s"><b>বলো:</b> Express ছোট আর সহজ, middleware দিয়ে auth আর validation বসানো সহজ, আর frontend-এর মতো একই ভাষা (TypeScript)।</p>
+<p class="d"><b>বিস্তারিত:</b> Express 5 async error নিজেই error handler-এ পাঠায়, তাই প্রতিটা route-এ try/catch লাগে না।</p></div>
+
+<div class="qa"><div class="q"><i>11.</i>PostgreSQL কেন? MySQL বা MongoDB নয় কেন?</div>
+<p class="s"><b>বলো:</b> Data অনেক সম্পর্কযুক্ত (user, listing, bid, deal, transport) আর নির্ভুলতা দরকার, তাই relational DB। PostgreSQL-এ transaction আর row lock শক্তিশালী।</p>
+<p class="d"><b>বিস্তারিত:</b> <code>SELECT … FOR UPDATE</code> দিয়ে দুই dealer একসাথে কিনলেও একটাই deal হয়। Array (<code>photos String[]</code>), enum সরাসরি আছে। Neon-এ free managed hosting।</p>
+<p class="f"><b>Follow-up:</b> MySQL দিলে চলত? → হ্যাঁ, মূল কাজ চলত; Prisma দুটোই সমর্থন করে।</p></div>
+
+<div class="qa"><div class="q"><i>12.</i>ORM কী? Prisma কেন?</div>
+<p class="s"><b>বলো:</b> ORM দিয়ে SQL না লিখে code-এর object দিয়ে DB ব্যবহার করা যায়। Prisma type-safe, schema থেকে migration আর client বানায়।</p>
+<p class="d"><b>বিস্তারিত:</b> <code>prisma.bid.create({ data: … })</code>। Field-এর নাম ভুল লিখলে compile-এই ধরা পড়ে। দরকারে raw SQL (<code>$queryRaw</code>) লেখা যায়, যেমন row lock।</p></div>
+
+<div class="qa"><div class="q"><i>13.</i>TypeScript কেন?</div>
+<p class="s"><b>বলো:</b> Type ভুল চালানোর আগেই ধরা পড়ে, বড় code নিরাপদে বদলানো যায়, আর frontend-backend এক ভাষা।</p>
+<p class="f"><b>Follow-up:</b> TS থাকলে Zod কেন? → TS-এর type শুধু compile-এর সময়; বাইরে থেকে আসা data run-এর সময় Zod যাচাই করে।</p></div>
+
+<div class="qa"><div class="q"><i>14.</i>Socket.IO কেন? Polling নয় কেন?</div>
+<p class="s"><b>বলো:</b> Bidding-এ নতুন bid সাথে সাথে দেখাতে হয়। Polling-এ বারবার অপ্রয়োজনীয় request যায়; socket-এ server নিজেই খবর দেয়।</p>
+<p class="d"><b>বিস্তারিত:</b> Socket.IO WebSocket না চললে নিজে polling-এ নামে, reconnect করে, আর room দেয় (<code>listing:ID</code>, <code>user:ID</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>15.</i>JWT কেন? Server session table নয় কেন?</div>
+<p class="s"><b>বলো:</b> JWT signed, তাই আলাদা session table ছাড়াই যাচাই করা যায়। তবে নিরাপত্তার জন্য প্রতি request-এ DB থেকে user আনি।</p>
+<p class="f"><b>Follow-up:</b> তাহলে তো stateless থাকল না? → ঠিক, কিন্তু এর ফলে ban সাথে সাথে কাজ করে; এটা ইচ্ছাকৃত trade-off।</p></div>
+
+<div class="qa"><div class="q"><i>16.</i>Background job-এর জন্য pg-boss/cron/queue নয় কেন?</div>
+<p class="s"><b>বলো:</b> সব state DB-তে থাকে, তাই প্রতি 5 সেকেন্ডে একটা sweeper DB দেখে যা সময় হয়েছে তা করে। প্রতিটা ধাপ idempotent আর lock-সহ, তাই আলাদা queue লাগেনি।</p>
+<p class="f"><b>Follow-up:</b> Server বন্ধ থাকলে? → চালু হলেই sweeper পিছিয়ে থাকা কাজ ধরে ফেলে, কারণ সে “যার সময় পেরিয়েছে” এমন সব row খোঁজে।</p></div>
+
+<div class="qa"><div class="q"><i>17.</i>ছবি Cloudinary-তে কেন, DB বা server-এ নয় কেন?</div>
+<p class="s"><b>বলো:</b> DB-তে ছবি রাখলে DB ভারী হয়; Render-এর disk restart-এ মুছে যায়। তাই ছবি Cloudinary-তে, DB-তে শুধু link।</p>
+<p class="d"><b>বিস্তারিত:</b> <code>CLOUDINARY_URL</code> না থাকলে local <code>uploads/</code> folder (development-এ)।</p></div>
+
+<h2>গ. Frontend</h2>
+<div class="qa"><div class="q"><i>18.</i>Component, props আর state-এর পার্থক্য?</div>
+<p class="s"><b>বলো:</b> Component = UI-এর একটা টুকরো (function)। Props = বাইরে থেকে আসা data, পড়া যায় বদলানো যায় না। State = নিজের data, বদলালে আবার render হয়।</p>
+<p class="d"><b>FreshNest:</b> <code>BidBox({ l, onDone })</code>-এ <code>l</code> (listing) props; <code>price</code>, <code>busy</code> state।</p></div>
+
+<div class="qa"><div class="q"><i>19.</i>useEffect কী? dependency array কী করে?</div>
+<p class="s"><b>বলো:</b> Render-এর পরে কাজ করার hook: API call, timer, socket। Dependency array বলে কখন আবার চলবে; খালি হলে একবার।</p>
+<p class="d"><b>FreshNest:</b> SessionProvider খুললেই <code>/auth/me</code> ডাকে। <code>useListingLive</code> socket-এ listener বসায় আর return-এর cleanup-এ সরায়।</p>
+<p class="f"><b>Follow-up:</b> Cleanup না করলে? → পুরনো listener থেকে যায়, memory leak আর একই কাজ বারবার।</p></div>
+
+<div class="qa"><div class="q"><i>20.</i>Context কী? Redux নয় কেন?</div>
+<p class="s"><b>বলো:</b> Context দিয়ে props না পাঠিয়ে অনেক component-কে একই data দেওয়া যায়। আমার global data মাত্র দুটো (login user আর toast), তাই Redux-এর মতো ভারী জিনিস লাগেনি।</p>
+<p class="d"><b>FreshNest:</b> <code>SessionProvider</code>/<code>useSession</code>, <code>ToastProvider</code>/<code>useToast</code>, দুটোই <code>Shell</code>-এ বসানো।</p></div>
+
+<div class="qa"><div class="q"><i>21.</i>Routing কীভাবে হয়?</div>
+<p class="s"><b>বলো:</b> Next.js App Router: folder-এর নামই URL। <code>app/farmer/create/page.tsx</code> = <code>/farmer/create</code>। প্রতিটা role-এর <code>layout.tsx</code> সব page-কে <code>Shell</code>-এ মোড়ায়।</p>
+<p class="f"><b>Follow-up:</b> Page বদলাতে? → <code>&lt;Link&gt;</code> বা <code>router.replace()</code>; পুরো page reload হয় না।</p></div>
+
+<div class="qa"><div class="q"><i>22.</i>Protected route কীভাবে বানিয়েছ?</div>
+<p class="s"><b>বলো:</b> দুই স্তরে। Frontend-এ <code>Shell</code>: login না থাকলে <code>/login?next=…</code>, ভুল role হলে নিজের home। কিন্তু আসল পাহারা backend-এ: <code>requireAuth</code>, <code>requireRole</code>, <code>requireActive</code>।</p>
+<p class="f"><b>Follow-up:</b> কেউ frontend bypass করে API সরাসরি ডাকলে? → Backend 401/403 দেবে; frontend-এর check শুধু সুবিধার জন্য।</p></div>
+
+<div class="qa"><div class="q"><i>23.</i>Form validation কীভাবে?</div>
+<p class="s"><b>বলো:</b> Browser-এ সাধারণ check (required, min), কিন্তু চূড়ান্ত যাচাই server-এ Zod দিয়ে। ভুল হলে server field অনুযায়ী error পাঠায়, field-এর নিচে দেখাই।</p>
+<p class="d"><b>FreshNest:</b> Register-এ password ছোট হলে <code>400</code> + <code>fields.password</code>; <code>FieldErr</code> component দেখায়।</p></div>
+
+<div class="qa"><div class="q"><i>24.</i>API call আর error কীভাবে সামলাও?</div>
+<p class="s"><b>বলো:</b> সব call একটা <code>api()</code> function দিয়ে: fetch, JSON, cookie সহ। Response ঠিক না হলে <code>ApiError</code> throw করে; page সেটা ধরে toast দেখায়।</p>
+<p class="d"><b>বিস্তারিত:</b> 4 সেকেন্ডে উত্তর না এলে “server জাগছে” notice, কারণ Render free tier ঘুমিয়ে থাকে।</p></div>
+
+<div class="qa"><div class="q"><i>25.</i>"use client" কী? Server rendering ব্যবহার করেছ?</div>
+<p class="s"><b>বলো:</b> "use client" মানে component browser-এ চলবে, কারণ state, effect বা browser API লাগে। Dashboard সব client component, কারণ data user-ভিত্তিক আর live বদলায়।</p>
+<p class="f"><b>Follow-up:</b> তাহলে Next.js-এর সুবিধা কী নিলে? → Routing, layout, build, font, proxy। SSR বেশি কাজে লাগত public page-এ (SEO), আমাদের মূল অংশ login-এর পরে।</p></div>
+
+<div class="qa"><div class="q"><i>26.</i>Page live update কীভাবে হয়?</div>
+<p class="s"><b>বলো:</b> Socket থেকে “বদলেছে” খবর এলে page আবার API থেকে data আনে। Socket নিজে data পাঠায় না।</p>
+<p class="d"><b>FreshNest:</b> Market page <code>useListingLive(ids, …)</code>; notification bell <code>useLiveEvent("notification", …)</code>।</p></div>
+
+<div class="qa"><div class="q"><i>27.</i>বাংলা ভাষা কীভাবে করেছ?</div>
+<p class="s"><b>বলো:</b> English | বাংলা switch। <code>Translator.tsx</code> একটা MutationObserver দিয়ে page-এর text দেখে <code>bn.ts</code> dictionary থেকে বাংলা বসায়। ভাষা user-এর profile-এ save হয়। Admin English-এ থাকে।</p></div>
+
+<div class="qa"><div class="q"><i>28.</i>Responsive design কীভাবে?</div>
+<p class="s"><b>বলো:</b> CSS media query: 1024px-এর নিচে menu পাশ থেকে slide করে আসে, 640px-এর নিচে সব এক column। Desktop-এর design বদলায় না।</p></div>
+
+<h2>ঘ. Backend</h2>
+<div class="qa"><div class="q"><i>29.</i>Middleware কী? তোমার middleware-এর ক্রম বলো।</div>
+<p class="s"><b>বলো:</b> Request আর route-এর মাঝে চলা function, যে request দেখে, বদলায়, আটকায় বা <code>next()</code> দিয়ে এগিয়ে দেয়। ক্রম: cors → express.json → cookieParser → static uploads → loadUser → router → 404 → error handler।</p>
+<p class="f"><b>Follow-up:</b> loadUser আগে কেন? → সব route-এ <code>req.user</code> লাগে; সে কাউকে আটকায় না, আটকায় পরের guard।</p></div>
+
+<div class="qa"><div class="q"><i>30.</i>তোমার API কি RESTful?</div>
+<p class="s"><b>বলো:</b> মূলত REST: resource-ভিত্তিক URL, HTTP method, JSON, stateless request। তবে কাজের জন্য action endpoint আছে, যেমন <code>POST /trips/:id/pickup</code>, কারণ এগুলো শুধু data update না, নিয়মসহ একটা ঘটনা।</p></div>
+
+<div class="qa"><div class="q"><i>31.</i>401 আর 403-এর পার্থক্য? অনুমতি না থাকলে 404 কেন দাও?</div>
+<p class="s"><b>বলো:</b> 401 = কে তুমি জানি না (login নেই)। 403 = জানি, কিন্তু অনুমতি নেই। অন্যের deal বা অন্য এলাকার listing-এ 404 দিই, যাতে জিনিসটা আছে কি না সেটাও ফাঁস না হয়।</p></div>
+
+<div class="qa"><div class="q"><i>32.</i>409 আর 429 কখন দাও?</div>
+<p class="s"><b>বলো:</b> 409 Conflict: অবস্থা মেলে না, যেমন bidding বন্ধ, transport আগেই ঠিক, তুমি আগে থেকেই সর্বোচ্চ। 429 Too Many: 5 বার ভুল code বা বেশি SMS চাওয়া।</p></div>
+
+<div class="qa"><div class="q"><i>33.</i>Error handling কীভাবে?</div>
+<p class="s"><b>বলো:</b> জানা ভুল route নিজে <code>4xx</code> + <code>{ error, fields }</code> দিয়ে ফেরত দেয়। অজানা ভুল throw হলে Express 5 global error handler-এ পাঠায়, সেখান থেকে 500, আর বড় file বা ভাঙা JSON-এ 400।</p>
+<p class="f"><b>Follow-up:</b> User কি stack trace দেখে? → না, শুধু সাধারণ বার্তা; বিস্তারিত server log-এ।</p></div>
+
+<div class="qa"><div class="q"><i>34.</i>Environment variable কেন? কোনগুলো আছে?</div>
+<p class="s"><b>বলো:</b> Secret আর পরিবেশভেদে বদলানো মান code-এর বাইরে রাখতে। <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>WEB_ORIGIN</code>, <code>PORT</code>, <code>CLOUDINARY_URL</code>, <code>SMS_MODE</code>, <code>SMS_ALLOW</code>, <code>BULKSMS_API_KEY</code>…</p>
+<p class="d"><b>বিস্তারিত:</b> Local-এ <code>.env</code> (git-এ নেই), online-এ Render/Vercel-এর settings-এ।</p></div>
+
+<div class="qa"><div class="q"><i>35.</i>Service layer কেন রেখেছ?</div>
+<p class="s"><b>বলো:</b> একই নিয়ম কয়েক জায়গায় লাগে, তাই এক জায়গায় রাখি। যেমন <code>bookTransport</code> dealer accept আর transporter counter-accept দুই জায়গা থেকেই ডাকা হয়; <code>deadlineWindow</code> preview আর create দুটোতেই।</p></div>
+
+<div class="qa"><div class="q"><i>36.</i>File upload কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Form <code>multipart/form-data</code>-তে পাঠায়; Multer file পড়ে, type আর 5 MB সীমা যাচাই করে; তারপর Cloudinary-তে রাখি, DB-তে link।</p>
+<p class="d"><b>বিস্তারিত:</b> Listing আর avatar ছবি public; NID, লাইসেন্স, failure ছবি private, <code>/api/files/...</code> দিয়ে শুধু অনুমতিপ্রাপ্তরা দেখে।</p></div>
+
+<div class="qa"><div class="q"><i>37.</i>SMS কীভাবে পাঠাও? Test-এ কি আসল SMS যায়?</div>
+<p class="s"><b>বলো:</b> BulkSMSBD-এর HTTP API <code>fetch</code> দিয়ে ডাকি। <code>SMS_MODE=live</code> না হলে আসল SMS যায় না, শুধু log হয়; test-এ তাই কোনো SMS যায় না। <code>SMS_ALLOW</code> দিয়ে কোন নম্বরে যাবে সীমা রাখা যায়।</p></div>
+
+<div class="qa"><div class="q"><i>38.</i>Node তো single thread, তাহলে অনেক user একসাথে কীভাবে?</div>
+<p class="s"><b>বলো:</b> Event loop। DB query বা network-এর মতো I/O async: Node অপেক্ষা না করে পরের request ধরে, কাজ শেষ হলে callback চালায়। ভারী হিসাব কম, তাই এক thread-এ যথেষ্ট।</p>
+<p class="f"><b>Follow-up:</b> CPU-ভারী কাজ হলে? → সেটা event loop আটকায়; তখন worker thread বা আলাদা service লাগে।</p></div>
+
+<h2>ঙ. Database</h2>
+<div class="qa"><div class="q"><i>39.</i>কয়টা table? প্রধান কোনগুলো?</div>
+<p class="s"><b>বলো:</b> Code-এ 22টা (রিপোর্টে 21, পরে PasswordReset যোগ)। প্রধান: User, Listing, Bid, Offer, Deal, Vehicle, TransportOffer, DeliveryFailure।</p></div>
+
+<div class="qa"><div class="q"><i>40.</i>Primary key, foreign key, unique-এর উদাহরণ দাও।</div>
+<p class="s"><b>বলো:</b> PK: <code>User.id</code> (cuid)। FK: <code>Bid.listingId → Listing.id</code>, <code>Bid.dealerId → User.id</code>। Unique: <code>User.phone</code>, <code>Vehicle.regNo</code>, <code>Deal.offerId</code>।</p>
+<p class="f"><b>Follow-up:</b> cuid কেন, 1,2,3 নয় কেন? → অনুমান করা যায় না, তাই URL-এ id বদলে অন্যের data খোঁজা কঠিন; সুন্দর নম্বরের জন্য আলাদা <code>code</code> (FN-1001)।</p></div>
+
+<div class="qa"><div class="q"><i>41.</i>Relationship-এর ধরনগুলো FreshNest থেকে বলো।</div>
+<p class="s"><b>বলো:</b> 1:N: এক farmer অনেক listing, এক listing অনেক bid। 1:1: Deal ↔ Offer (<code>offerId</code> unique)। M:N: Listing ↔ District (target জেলা), District ↔ District (প্রতিবেশী)।</p></div>
+
+<div class="qa"><div class="q"><i>42.</i>Normalization কোন পর্যায়ে?</div>
+<p class="s"><b>বলো:</b> মূলত 3NF: প্রতিটা ঘরে একটা মান, প্রতিটা তথ্য এক জায়গায় (জেলার নাম শুধু District-এ, Listing-এ শুধু <code>upazilaId</code>)।</p>
+<p class="d"><b>ইচ্ছাকৃত ব্যতিক্রম:</b> Deal-এ দাম আর পরিমাণ আবার রাখা হয়, কারণ deal-এর মুহূর্তের মান ইতিহাস হিসেবে স্থির থাকতে হবে।</p></div>
+
+<div class="qa"><div class="q"><i>43.</i>Transaction কী? কোথায় ব্যবহার করেছ?</div>
+<p class="s"><b>বলো:</b> কয়েকটা DB কাজ একসাথে: সব হবে, নয়তো কোনোটাই না (ACID)। Bid, buy-now, transport booking, bidding বন্ধ করা, trip cancel-এ।</p>
+<p class="d"><b>উদাহরণ:</b> Buy-now-এ listing SOLD আর deal তৈরি একই transaction-এ; মাঝখানে ভুল হলে listing OPEN-ই থাকে।</p></div>
+
+<div class="qa"><div class="q"><i>44.</i>দুই dealer একই মুহূর্তে buy-now চাপলে কী হয়?</div>
+<p class="s"><b>বলো:</b> Transaction-এর শুরুতে <code>SELECT … FOR UPDATE</code> row lock নেয়। প্রথমজন lock পায়, deal হয়, listing SOLD। দ্বিতীয়জন অপেক্ষা করে, তারপর দেখে listing আর OPEN নেই, পায় 409।</p>
+<p class="f"><b>Follow-up:</b> Lock ছাড়া কী হতো? → দুজনেই OPEN দেখত, দুইটা deal হতো (race condition)।</p></div>
+
+<div class="qa"><div class="q"><i>45.</i>Index কেন দিয়েছ?</div>
+<p class="s"><b>বলো:</b> বারবার যে column দিয়ে খুঁজি সেগুলো দ্রুত করতে। যেমন Listing-এ <code>(status, scope)</code> market-এর জন্য, Bid-এ <code>(listingId, pricePerKg)</code> সর্বোচ্চ bid পেতে, Notification-এ <code>(userId, read)</code>।</p>
+<p class="f"><b>Follow-up:</b> Index-এর অসুবিধা? → Insert/update একটু ধীর, জায়গা বেশি।</p></div>
+
+<div class="qa"><div class="q"><i>46.</i>দাম Decimal কেন, float নয় কেন?</div>
+<p class="s"><b>বলো:</b> Float-এ 0.1 + 0.2 ঠিক 0.3 হয় না; টাকায় এমন ভুল চলে না। তাই <code>Decimal(10,2)</code>, মানে 2 দশমিক পর্যন্ত নির্ভুল।</p></div>
+
+<div class="qa"><div class="q"><i>47.</i>জিনিস মুছে না ফেলে status বদলাও কেন?</div>
+<p class="s"><b>বলো:</b> ইতিহাস রাখতে: report, rating, admin-এর সিদ্ধান্ত, cancel গোনা সবকিছুতে পুরনো data লাগে। তাই WITHDRAWN, CANCELLED, EXPIRED, NO_SALE ইত্যাদি status।</p></div>
+
+<div class="qa"><div class="q"><i>48.</i>Migration কী?</div>
+<p class="s"><b>বলো:</b> Schema বদলের SQL ইতিহাস। <code>schema.prisma</code> বদলালে <code>prisma migrate dev</code> নতুন migration file বানায়; deploy-এ <code>prisma migrate deploy</code> সেটা online DB-তে চালায় (Render-এর start command-এ আছে)।</p></div>
+
+<div class="qa"><div class="q"><i>49.</i>Join কীভাবে করো?</div>
+<p class="s"><b>বলো:</b> Prisma-র <code>include</code> দিয়ে; Prisma ভেতরে SQL join বা আলাদা query চালায়। যেমন deal-এর সাথে listing, product, upazila, district, dealer একসাথে (<code>dealInclude</code>)।</p></div>
+
+<h2>চ. Security</h2>
+<div class="qa"><div class="q"><i>50.</i>Authentication আর Authorization-এর পার্থক্য?</div>
+<p class="s"><b>বলো:</b> Authentication = তুমি কে (phone + password, তারপর JWT cookie)। Authorization = তুমি কী করতে পারো (role, status, admin permission, আর data কার)।</p>
+<p class="d"><b>FreshNest:</b> <code>loadUser</code> + <code>requireAuth</code> authentication; <code>requireRole</code>, <code>requireActive</code>, <code>requirePermission</code> আর “নিজের deal কি না” check authorization।</p></div>
+
+<div class="qa"><div class="q"><i>51.</i>Password কীভাবে রাখো? Salt কী?</div>
+<p class="s"><b>বলো:</b> bcrypt hash, cost 10। Salt হলো প্রতিটা password-এর সাথে মেশানো random মান, তাই একই password-এর hash-ও আলাদা হয় আর আগে থেকে বানানো hash table (rainbow table) কাজ করে না। bcrypt salt নিজেই hash-এর ভেতরে রাখে।</p>
+<p class="f"><b>Follow-up:</b> Password ভুলে গেলে admin দেখে দিতে পারে? → না, hash থেকে ফেরত আনা যায় না; SMS code দিয়ে নতুন password।</p></div>
+
+<div class="qa"><div class="q"><i>52.</i>JWT কী? ভেতরে কী থাকে? কেউ বদলে দিলে?</div>
+<p class="s"><b>বলো:</b> তিন অংশ: header.payload.signature। Payload-এ শুধু <code>sub</code> (user id) আর মেয়াদ। কেউ বদলালে signature মিলবে না, <code>jwt.verify</code> ব্যর্থ, user signed-out ধরা হয়।</p>
+<p class="f"><b>Follow-up:</b> JWT কি encrypted? → না, শুধু signed; তাই ভেতরে গোপন কিছু রাখি না।</p></div>
+
+<div class="qa"><div class="q"><i>53.</i>Token cookie-তে কেন, localStorage-এ নয় কেন?</div>
+<p class="s"><b>বলো:</b> httpOnly cookie JavaScript পড়তে পারে না, তাই কোনো script ঢুকলেও (XSS) token চুরি কঠিন। localStorage যেকোনো script পড়তে পারে।</p></div>
+
+<div class="qa"><div class="q"><i>54.</i>Logout কীভাবে? Ban করা user-এর token তো এখনো valid?</div>
+<p class="s"><b>বলো:</b> Logout cookie মুছে দেয়। আর প্রতি request-এ <code>loadUser</code> DB থেকে user আনে, <code>requireAuth</code> BANNED দেখলে 403 দেয়; তাই token থাকলেও ban সাথে সাথে কাজ করে।</p>
+<p class="f"><b>Follow-up:</b> Token চুরি হলে? → 7 দিন পর্যন্ত চলবে; token blacklist/refresh rotation future work।</p></div>
+
+<div class="qa"><div class="q"><i>55.</i>SQL injection কীভাবে আটকাও?</div>
+<p class="s"><b>বলো:</b> Prisma সব query parameterized করে: user-এর মান SQL text-এ জোড়া লাগে না, আলাদা parameter হিসেবে যায়। Raw SQL-ও tagged template <code>$queryRaw`… ${id}`</code>, যেটাও parameterized।</p>
+<p class="f"><b>Follow-up:</b> <code>$queryRawUnsafe</code> ব্যবহার করেছ? → না।</p></div>
+
+<div class="qa"><div class="q"><i>56.</i>XSS আর CSRF কী? কীভাবে সামলাও?</div>
+<p class="s"><b>বলো:</b> XSS = page-এ ক্ষতিকর script ঢোকানো; React সব text escape করে দেখায়, আর cookie httpOnly। CSRF = অন্য site থেকে user-এর নামে request; cookie <code>sameSite: lax</code> আর CORS-এ শুধু আমাদের site।</p></div>
+
+<div class="qa"><div class="q"><i>57.</i>CORS কী?</div>
+<p class="s"><b>বলো:</b> Browser-এর নিয়ম: অন্য domain-এর API ডাকতে server-এর অনুমতি লাগে। আমার server শুধু <code>WEB_ORIGIN</code>-এর তালিকার site-কে cookie সহ অনুমতি দেয় (<code>credentials: true</code>)।</p>
+<p class="f"><b>Follow-up:</b> তাহলে proxy কেন? → Proxy থাকায় browser-এর কাছে API একই site, cookie first-party; CORS মূলত socket আর development-এর জন্য।</p></div>
+
+<div class="qa"><div class="q"><i>58.</i>Pickup/delivery code কেন? কেউ অনুমান করলে?</div>
+<p class="s"><b>বলো:</b> হাতবদলের প্রমাণ: farmer-এর code ছাড়া driver “তুলেছি” বলতে পারে না, dealer-এর code ছাড়া “পৌঁছেছি” বলতে পারে না। 4 অঙ্ক, কিন্তু 5 বার ভুল হলে lock (429), তাই অনুমান কার্যত অসম্ভব।</p>
+<p class="f"><b>Follow-up:</b> Lock হলে? → Farmer/dealer app থেকে code পড়ে শোনাবে; admin reset করতে পারে।</p></div>
+
+<div class="qa"><div class="q"><i>59.</i>Forgot password কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Phone দিলে 6 অঙ্কের code SMS-এ যায়। DB-তে code-এর hash রাখি। 5 মিনিট মেয়াদ, 5 বার ভুল চেষ্টা, 60 সেকেন্ড পর নতুন code, এক নম্বরে ঘণ্টায় 3টা। ঠিক code দিলে নতুন password bcrypt করে রাখি।</p></div>
+
+<div class="qa"><div class="q"><i>60.</i>Admin-দের অনুমতি কীভাবে ভাগ করা?</div>
+<p class="s"><b>বলো:</b> একজন Super Admin সব পারে, অন্য admin-দের permission দেয়: VERIFY, DEALS, REPORTS, ANNOUNCE, ANALYTICS। Route-এ <code>requirePermission("DEALS")</code>। Product, season, setting, team শুধু Super Admin।</p>
+<p class="d"><b>বিস্তারিত:</b> দুই admin একই case-এ কাজ না করতে 15 মিনিটের case lock (423 “Being handled by …”), আর সব সিদ্ধান্ত <code>AdminLog</code>-এ।</p></div>
+
+<div class="qa"><div class="q"><i>61.</i>কোন security জিনিস এখনো নেই?</div>
+<p class="s"><b>বলো:</b> Login-এ rate limiting (SMS-এ আছে), helmet header, two-factor login, refresh token rotation। এগুলো future work হিসেবে রেখেছি।</p></div>
+
+<h2>ছ. Business logic</h2>
+<div class="qa"><div class="q"><i>62.</i>Bidding কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Farmer base price, minimum বাড়তি (default ৳0.50/kg) আর শেষ সময় দেয়; চাইলে buy-now দাম। Dealer পুরো lot-এর জন্য ৳/kg-এ bid করে; প্রতিটা আগের সর্বোচ্চ + বাড়তি। সময় শেষে সর্বোচ্চ bid নিজে থেকেই deal।</p>
+<p class="f"><b>Follow-up:</b> কেউ bid না করলে? → Listing NO_SALE; farmer একবার relist করতে পারে (সময় বাড়ানো, দাম কমানো, বা own price)।</p></div>
+
+<div class="qa"><div class="q"><i>63.</i>দুইজন একই দাম দিলে কে জেতে?</div>
+<p class="s"><b>বলো:</b> আসলে একই দাম দেওয়াই যায় না, কারণ নতুন bid আগের সর্বোচ্চের চেয়ে কমপক্ষে বাড়তি পরিমাণ বেশি হতে হয়। তবু sweeper-এ নিয়ম আছে: দাম বেশি আগে, সমান হলে যে আগে দিয়েছে (<code>createdAt asc</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>64.</i>শেষ মুহূর্তের bid (sniping) সামলাও?</div>
+<p class="s"><b>বলো:</b> এখন সময় বাড়ানোর নিয়ম নেই; শেষ সময় স্থির। Future work: শেষ কয়েক মিনিটে bid এলে কিছু সময় বাড়ানো।</p></div>
+
+<div class="qa"><div class="q"><i>65.</i>Own price mode আর offer কীভাবে?</div>
+<p class="s"><b>বলো:</b> Farmer দাম ঠিক করে দেয়। Dealer কত kg আর কত দামে চায় offer দেয়; farmer accept, reject বা counter করে, dealer counter মানতে পারে। Accept হলে সেই পরিমাণের deal (<code>OFFER</code>), বাকিটা বিক্রির জন্য থাকে।</p></div>
+
+<div class="qa"><div class="q"><i>66.</i>Buy now কীভাবে?</div>
+<p class="s"><b>বলো:</b> Bidding listing-এ farmer চাইলে buy-now দাম দেয়। Dealer সেই দামে পুরো lot সাথে সাথে কিনতে পারে, যতক্ষণ bid সেই দামে পৌঁছায়নি। Transaction-এ listing SOLD + deal (<code>BUY_NOW</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>67.</i>Listing কে দেখবে কীভাবে ঠিক হয় (scope)?</div>
+<p class="s"><b>বলো:</b> তিনটা scope: নিজের উপজেলা, জেলা, সারা দেশ। Farmer চাইলে নির্দিষ্ট জেলা/উপজেলা যোগ করতে পারে। <code>visibleTo(dealer)</code> dealer-এর জায়গা দিয়ে এই নিয়মের query বানায়; market আর bid দুই জায়গায় একই নিয়ম।</p>
+<p class="f"><b>Follow-up:</b> System কি scope suggest করে? → হ্যাঁ: shelf &gt; 14 দিন আর normal storage হলে সারা দেশ, ≤ 2 দিন হলে উপজেলা, বাকি জেলা।</p></div>
+
+<div class="qa"><div class="q"><i>68.</i>“Freshness calculation” কী? সূত্র বলো।</div>
+<p class="s"><b>বলো:</b> Bidding কতক্ষণ চলতে পারবে তার হিসাব, যাতে dealer-এর কাছে পৌঁছানোর পরও 40% shelf life থাকে। সবচেয়ে দেরি = harvest + shelf × 60% − (12 ঘণ্টা transport window + যাত্রার সময়)। সর্বনিম্ন = এখন + 12 ঘণ্টা (দেশজুড়ে 24)।</p>
+<p class="d"><b>উদাহরণ:</b> Shelf 10 দিন, DISTRICT: 144 ঘণ্টা − 18 ঘণ্টা = harvest-এর 126 ঘণ্টা পর পর্যন্ত। সবচেয়ে দেরি যদি সর্বনিম্নের আগে পড়ে (<code>tooShort</code>), farmer-কে scope ছোট করতে বা own price নিতে বলে।</p>
+<p class="f"><b>Follow-up:</b> 40% কেন? → Dealer-কে আবার বিক্রির সময় দিতে; এটা admin setting, বদলানো যায়।</p></div>
+
+<div class="qa"><div class="q"><i>69.</i>Shelf life আর storage তথ্য কোথা থেকে আসে?</div>
+<p class="s"><b>বলো:</b> Admin-এর Product তালিকায় প্রতিটা পণ্যের shelf life আর storage (normal, ventilated, refrigerated) থাকে। তালিকায় না থাকলে farmer নিজে নাম, shelf life, storage দেয় (<code>productInfo()</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>70.</i>কোন গাড়ি লাগবে কীভাবে ঠিক হয়?</div>
+<p class="s"><b>বলো:</b> উপজেলা বা জেলার ভেতরে normal গাড়িই যথেষ্ট; দূরের যাত্রায় পণ্যের দরকারি গাড়ি (যেমন টমেটো দূরে ventilated)। গাড়ির facility দরকারের সমান বা ভালো হতে হবে, capacity যথেষ্ট হতে হবে। Farmer ভালো গাড়ি চাইতে পারে, খারাপ নয়।</p></div>
+
+<div class="qa"><div class="q"><i>71.</i>Transport offer window আর dealer-এর counter কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Deal হলে 12 ঘণ্টা transporter-রা offer দেয় (দাম, pickup সময়, গাড়ি)। Dealer যেকোনো offer accept করতে পারে, অথবা শুধু দামে একবার counter; transporter 2 ঘণ্টার মধ্যে মানলে সেটাই booked।</p>
+<p class="f"><b>Follow-up:</b> কেউ offer না দিলে? → Window শেষে dealer-কে জানানো হয়; একবার window বাড়ানো যায়, তারপর farmer-এর সাথে কথা বা কারণসহ cancel।</p></div>
+
+<div class="qa"><div class="q"><i>72.</i>একই গাড়ি দুই জায়গায় একই সময়ে book হওয়া কীভাবে আটকাও?</div>
+<p class="s"><b>বলো:</b> Booking-এর সময় Deal row lock নিই, <code>vehicleBusy()</code> দেখে গাড়ি ওই সময় ফাঁকা কি না। Book হলে একই গাড়ির সময় মেলে এমন সব pending offer নিজে থেকে WITHDRAWN হয়।</p></div>
+
+<div class="qa"><div class="q"><i>73.</i>Pickup থেকে delivery পর্যন্ত flow বলো।</div>
+<p class="s"><b>বলো:</b> Booking-এ দুটো আলাদা 4 অঙ্কের code তৈরি; farmer pickup code SMS-এও পায়। মাল তুললে farmer code বলে, driver লেখে → IN_TRANSIT, dealer SMS-এ delivery code পায়। পৌঁছালে dealer মাল দেখে code দেয় → COMPLETED, farmer SMS পায়, তারপর rating।</p></div>
+
+<div class="qa"><div class="q"><i>74.</i>Delivery failure হলে পুরো flow বলো।</div>
+<p class="s"><b>বলো:</b> Driver ছবিসহ report করে (কারণ, জায়গা, অবস্থা, কত kg ভালো, গাড়ি চলে কি না) → admin approve (30 মিনিটে না হলে urgent alert) → deal FAILED → farmer emergency sale শুরু করে (system সময় আর দাম কমানো suggest করে) → প্রথমে ওই উপজেলার dealer, 1 ঘণ্টা bid না এলে জেলা, তারপর প্রতিবেশী জেলা → সর্বোচ্চ bid নিজে EMERGENCY deal → গাড়ি চললে একই গাড়ি দেয়, না চললে local transport, pickup code দিয়ে হাতবদল।</p>
+<p class="f"><b>Follow-up:</b> Farmer সাড়া না দিলে? → “auto” বেছে রাখলে approve-এর 30 মিনিট পর system suggestion অনুযায়ী নিজেই শুরু করে।</p></div>
+
+<div class="qa"><div class="q"><i>75.</i>দুই admin একই failure একসাথে approve করলে?</div>
+<p class="s"><b>বলো:</b> দুই স্তরে আটকানো: case lock (একজন ধরলে অন্যজন 423 পায়), আর update-এ শর্ত <code>where: { id, status: "PENDING" }</code>; দ্বিতীয়জনের update 0 row বদলায়, সে 409 পায়।</p></div>
+
+<div class="qa"><div class="q"><i>76.</i>Unit (kg, mon, ton) কীভাবে সামলাও?</div>
+<p class="s"><b>বলো:</b> Farmer listing-এ unit বাছে, কিন্তু DB-তে সব kg আর ৳/kg-এ। 1 mon = 40 kg, 1 ton = 1000 kg। Dealer farmer-এর unit-এ দাম দেখে আর দেয়; পাঠানোর আগে <code>toPerKg()</code> বদলে নেয়।</p></div>
+
+<div class="qa"><div class="q"><i>77.</i>Season warning কী?</div>
+<p class="s"><b>বলো:</b> শীত, গ্রীষ্ম, বর্ষা (admin বদলাতে পারে)। Normal গাড়ির offer-এ ঝুঁকির মৌসুমে WEATHER_RISK, ভালো আবহাওয়ায় COST_SAVING tag। শুধু সতর্ক করে, আটকায় না। Live weather API future work।</p></div>
+
+<div class="qa"><div class="q"><i>78.</i>Rating আর report কীভাবে?</div>
+<p class="s"><b>বলো:</b> Deal শেষে পক্ষগুলো একে অপরকে rating দেয়। Report-এ কারণ dropdown (দাম বদল, আসেনি, ভুল মান, খারাপ ব্যবহার, ভুয়া review, অন্য), deal-এর সাথে নিজে যুক্ত, ঐচ্ছিক মন্তব্য/ছবি। Admin দেখে warning বা suspension দেয়; সেটা user-এর private “Account standing”-এ দেখায়।</p></div>
+
+<h2>জ. Realtime আর background</h2>
+<div class="qa"><div class="q"><i>79.</i>Sweeper কী কী করে? দুবার চললে কি দুইটা deal হবে?</div>
+<p class="s"><b>বলো:</b> প্রতি 5 সেকেন্ডে: bidding বন্ধ করে deal, offer ও counter expire, transport window শেষের খবর, failure escalate, emergency auto-start ও widen, মিনিটে একবার listing expire। দুবার চললেও না, কারণ lock নিয়ে আবার দেখে status এখনো OPEN কি না (idempotent)।</p></div>
+
+<div class="qa"><div class="q"><i>80.</i>Socket কীভাবে নিরাপদ? কেউ অন্যের room-এ ঢুকলে?</div>
+<p class="s"><b>বলো:</b> Connect-এর সময় 2 মিনিটের ticket (JWT) লাগে, তা থেকে server user চেনে আর শুধু তার নিজের <code>user:ID</code> room-এ ঢোকায়। Listing room-এ শুধু “changed” আসে, কোনো data না; data আনতে আবার API, যেখানে permission check।</p></div>
+
+<div class="qa"><div class="q"><i>81.</i>Notification কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> <code>notify()</code> Notification table-এ row লেখে আর <code>pingUser</code> দিয়ে user-এর খোলা tab-এ সাথে সাথে পাঠায়; bell-এ unread সংখ্যা বাড়ে। গুরুত্বপূর্ণ জিনিস (code, reset) SMS-এও যায়।</p></div>
+
+<h2>ঝ. Testing</h2>
+<div class="qa"><div class="q"><i>82.</i>কী কী test করেছ?</div>
+<p class="s"><b>বলো:</b> তিন স্তরে। Vitest: 81টা (20 unit + 61 API), এখন code-এ 87। Postman/Newman: 42 request, 119 assertion। Selenium: আসল browser-এ 7টা পুরো flow (এখন 8)। আর রিপোর্টে 40টা system test case, সব pass। Backend line coverage প্রায় 79%।</p></div>
+
+<div class="qa"><div class="q"><i>83.</i>Unit, integration (API) আর E2E test-এর পার্থক্য?</div>
+<p class="s"><b>বলো:</b> Unit = একটা function একা (যেমন <code>deadlineWindow</code>, unit বদল)। API/integration = আসল route + test DB (যেমন কম bid দিলে 400)। E2E = user-এর মতো browser চালিয়ে পুরো flow (register থেকে delivery)।</p>
+<p class="f"><b>Follow-up:</b> 100% coverage নয় কেন? → বাকি অংশের বেশিরভাগ SMS/Cloudinary-র মতো বাইরের service আর বিরল error path।</p></div>
+
+<div class="qa"><div class="q"><i>84.</i>Test-এর জন্য আলাদা database কেন?</div>
+<p class="s"><b>বলো:</b> Test data তৈরি আর মোছে; আসল data নষ্ট হতে দেওয়া যায় না, আর প্রতিবার একই অবস্থা থেকে শুরু হলে test নির্ভরযোগ্য।</p></div>
+
+<h2>ঞ. Deployment</h2>
+<div class="qa"><div class="q"><i>85.</i>কোথায় deploy করেছ? কীভাবে যুক্ত?</div>
+<p class="s"><b>বলো:</b> Frontend Vercel-এ (freshnest-bd.vercel.app), API Render-এ, database Neon-এ (Singapore), ছবি Cloudinary-তে। Vercel <code>/api</code> request Render-এ proxy করে; socket সরাসরি Render-এ।</p>
+<p class="f"><b>Follow-up:</b> প্রথমবার এত ধীর কেন? → Render free tier কিছুক্ষণ ব্যবহার না হলে ঘুমায়, জাগতে কয়েক সেকেন্ড লাগে; তাই “server জাগছে” notice।</p></div>
+
+<div class="qa"><div class="q"><i>86.</i>Android APK কীভাবে বানিয়েছ?</div>
+<p class="s"><b>বলো:</b> Capacitor দিয়ে live site-কে একটা Android app-এ wrap করেছি; GitHub Actions APK build করে। Site update হলে app-এ নিজে থেকে নতুন version।</p></div>
+
+<h2>ট. সীমাবদ্ধতা আর ভবিষ্যৎ</h2>
+<div class="qa"><div class="q"><i>87.</i>Limitation কী কী? ভবিষ্যতে কী করবে?</div>
+<p class="s"><b>বলো:</b> Online payment নেই, GPS tracking নেই, live weather API নেই, mobile push নেই, free hosting তাই প্রথম load ধীর। Future: bKash/SSLCommerz, GPS, weather API, দাম prediction, push notification, login rate limit।</p></div>
+
+<div class="qa"><div class="q"><i>88.</i>10,000 user একসাথে এলে কী হবে? কীভাবে scale করবে?</div>
+<p class="s"><b>বলো:</b> API stateless (state DB-তে), তাই কয়েকটা instance চালানো যায়। তখন লাগবে: Socket.IO-র জন্য Redis adapter (সব instance-এ খবর পৌঁছাতে), sweeper একটাই worker-এ, DB connection pooling আর read replica, ছবি CDN থেকে। এখনকার setup ছোট-মাঝারি ব্যবহারের জন্য।</p></div>
+
+<h1><span>12</span>না জানলে কীভাবে উত্তর দেবে (bluff না করে)</h1>
+<ol class="steps">
+  <li><b>প্রশ্নটা নিজের ভাষায় আবার বলো:</b> “আপনি জানতে চাইছেন, দুইজন একসাথে কিনলে কী হয়, তাই তো?” এতে ভাবার সময় পাও, আর ভুল বোঝা এড়ানো যায়।</li>
+  <li><b>যা জানো সেখান থেকে শুরু করো:</b> “এই অংশটা FreshNest-এ এভাবে আছে…”, তারপর সীমা পর্যন্ত যাও।</li>
+  <li><b>সীমা স্বীকার করো:</b> “এই নির্দিষ্ট জিনিসটা আমি আমাদের প্রজেক্টে ব্যবহার করিনি, তাই নিশ্চিত করে বলতে পারব না। আমার ধারণা হলো …”</li>
+  <li><b>প্রজেক্টের দিকে ফেরো:</b> “আমাদের ক্ষেত্রে একই সমস্যা আমরা … দিয়ে সমাধান করেছি।”</li>
+  <li><b>Future work বলে শেষ করো (যদি মানানসই হয়):</b> “এটা যোগ করলে system আরও ভালো হবে, future work-এ রেখেছি।”</li>
+</ol>
+<div class="grid2">
+  <div class="ok"><b>ভালো বাক্য:</b><br>• “I am not fully sure, but my understanding is …”<br>• “We did not implement that; in FreshNest we handled it by …”<br>• “That is a good point; it is a limitation, and we listed it as future work.”<br>• “Let me show it in the code / in the app.”</div>
+  <div class="no"><b>যা করবে না:</b><br>• বানিয়ে বলা (“হ্যাঁ, payment আছে” — নেই)<br>• অন্য প্রজেক্টের কথা নিজের বলে চালানো (Vite, MySQL, AuthProvider)<br>• Examiner-এর সাথে তর্ক<br>• লম্বা অপ্রাসঙ্গিক উত্তর; 30–60 সেকেন্ডে শেষ করে থামো</div>
+</div>
+<div class="note"><b>Demo-তে কিছু কাজ না করলে:</b> শান্ত থাকো। “Free server ঘুমিয়ে ছিল, কয়েক সেকেন্ড লাগবে” (Render)। অথবা local-এ চালানো app দেখাও, বা video/screenshot। আগে থেকেই একবার site খুলে server জাগিয়ে রাখো।</div>
+
+<h1><span>13</span>Final Pack</h1>
+<h2>Top 30: অবশ্যই জানতে হবে (Q নম্বর দেখো)</h2>
+<div class="two">
+<ol>
+  <li>FreshNest কী, কোন সমস্যা (Q1)</li>
+  <li>নতুনত্ব (Q2)</li>
+  <li>চার role, farmer verify নয় কেন (Q3, Q4)</li>
+  <li>Scope: কী আছে, কী নেই (Q5)</li>
+  <li>Stack আর প্রতিটা কেন (Section 2, Q9–Q13)</li>
+  <li>Architecture diagram বলা (Section 3)</li>
+  <li>একটা request-এর পুরো যাত্রা: bid (Section 3)</li>
+  <li>Component, props, state (Q18)</li>
+  <li>useEffect, Context (Q19, Q20)</li>
+  <li>Routing, protected route (Q21, Q22)</li>
+  <li>Middleware আর তার ক্রম (Q29)</li>
+  <li>REST, HTTP method, status code (Q30–Q32)</li>
+  <li>Error handling (Q33)</li>
+  <li>কয়টা table, প্রধান কোনগুলো (Q39)</li>
+  <li>PK, FK, relationship (Q40, Q41)</li>
+  <li>Normalization (Q42)</li>
+  <li>Transaction আর race condition (Q43, Q44)</li>
+  <li>Authentication বনাম authorization (Q50)</li>
+  <li>Password hashing (Q51)</li>
+  <li>JWT, cookie (Q52, Q53)</li>
+  <li>SQL injection (Q55)</li>
+  <li>Bidding (Q62)</li>
+  <li>Scope/visibility (Q67)</li>
+  <li>Freshness calculation (Q68)</li>
+  <li>Transport offer আর counter (Q71)</li>
+  <li>Pickup/delivery code (Q58, Q73)</li>
+  <li>Delivery failure flow (Q74)</li>
+  <li>Sweeper (Q79)</li>
+  <li>Testing (Q82, Q83)</li>
+  <li>Limitation, future work (Q87)</li>
+</ol>
+</div>
+
+<h2>Top 20 tricky প্রশ্ন (ছোট উত্তরসহ)</h2>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:40%">প্রশ্ন</th><th>উত্তর</th></tr>
+  <tr><td>1</td><td>Frontend-এ role check থাকলে backend-এ আবার কেন?</td><td>Frontend যে কেউ বদলাতে বা bypass করতে পারে; নিরাপত্তা সবসময় server-এ।</td></tr>
+  <tr><td>2</td><td>JWT stateless হলে প্রতিবার DB-তে যাও কেন?</td><td>Ban/suspend সাথে সাথে কার্যকর করতে; ইচ্ছাকৃত trade-off।</td></tr>
+  <tr><td>3</td><td>দুই dealer একই মিলিসেকেন্ডে কিনলে?</td><td>Row lock; একজনই পায়, অন্যজন 409।</td></tr>
+  <tr><td>4</td><td>Server ঠিক bidding শেষের সময় বন্ধ থাকলে?</td><td>চালু হলেই sweeper সময় পেরোনো সব listing ধরে deal বানায়।</td></tr>
+  <tr><td>5</td><td>Sweeper দুবার একসাথে চললে?</td><td><code>running</code> flag, আর lock + status check (idempotent)।</td></tr>
+  <tr><td>6</td><td>অন্যের deal id জানলে দেখতে পারবে?</td><td>না; query-তে নিজের id শর্ত, না মিললে 404।</td></tr>
+  <tr><td>7</td><td>Socket দিয়ে কেউ অন্যের bid দেখতে পারবে?</td><td>Socket শুধু “changed” বলে; data API থেকে permission সহ।</td></tr>
+  <tr><td>8</td><td>Driver farmer-এর code ছাড়াই IN_TRANSIT করতে পারবে?</td><td>না; ভুল code 400, 5 বারে 429 lock।</td></tr>
+  <tr><td>9</td><td>Float-এ দাম রাখোনি কেন?</td><td>Rounding ভুল; Decimal(10,2)।</td></tr>
+  <tr><td>10</td><td>Deal-এ দাম আবার রাখা কি normalization ভাঙে না?</td><td>ইচ্ছাকৃত: ইতিহাসের snapshot, পরে বদলানো যাবে না।</td></tr>
+  <tr><td>11</td><td>Prisma raw SQL-এ injection হবে না?</td><td>Tagged template parameterized; Unsafe version ব্যবহার করিনি।</td></tr>
+  <tr><td>12</td><td>Render ঘুমালে bidding কি থেমে যায়?</td><td>কেউ না ঢুকলে server ঘুমাতে পারে; জাগলেই sweeper পিছিয়ে থাকা কাজ করে। Production-এ paid always-on instance লাগবে।</td></tr>
+  <tr><td>13</td><td>Next.js নিলে SSR কোথায়?</td><td>Dashboard client-side; Next.js থেকে routing, build, proxy নিয়েছি (সৎ উত্তর)।</td></tr>
+  <tr><td>14</td><td>21 না 22 table?</td><td>রিপোর্টে 21; SMS reset-এর জন্য পরে PasswordReset যোগ হয়ে 22।</td></tr>
+  <tr><td>15</td><td>Test 81 না 87?</td><td>রিপোর্ট লেখার সময় 81; SMS feature-এর পর 87।</td></tr>
+  <tr><td>16</td><td>Farmer ভুয়া হলে?</td><td>Report, rating, admin warning/suspend/ban; cancel গোনা হয়।</td></tr>
+  <tr><td>17</td><td>Failure report ভুয়া হলে?</td><td>ছবি বাধ্যতামূলক, admin approve না করলে কিছু হয় না; reject করা যায়, transporter-এর failure গোনা থাকে।</td></tr>
+  <tr><td>18</td><td>Emergency sale-এ কেউ bid না করলে?</td><td>প্রতি ঘণ্টায় পরের tier (উপজেলা → জেলা → প্রতিবেশী জেলা); farmer নিজেও widen করতে পারে।</td></tr>
+  <tr><td>19</td><td>Payment কীভাবে হয়?</td><td>Platform-এর বাইরে; online payment future work।</td></tr>
+  <tr><td>20</td><td>এটা কি সত্যিই বাস্তবে চলবে?</td><td>Live deployed, তিন স্তরে tested; বাস্তবে চালাতে paid hosting, payment আর মাঠ-পর্যায়ের pilot লাগবে।</td></tr>
+</table>
+
+<h1 class="newpage"><span>✓</span>Last-minute Revision Sheet (এক পাতা)</h1>
+<div class="grid2">
+  <div class="card"><div class="t">Stack</div>Next.js 16 + React 19 + TS (Vercel) · Express 5 + Node + TS (Render) · PostgreSQL + Prisma 7 (Neon) · Socket.IO · Zod · bcrypt · JWT cookie <code>fn_session</code> 7d · Multer + Cloudinary · BulkSMSBD · Capacitor APK · Vitest/Postman/Selenium</div>
+  <div class="card"><div class="t">Architecture</div>Browser → Vercel (Next.js, <code>/api</code> rewrite) → Render (cors → json → cookie → loadUser → router → guard → Zod → service → Prisma) → Neon। Socket সরাসরি Render-এ (2 মিনিটের ticket)। Sweeper প্রতি 5 s।</div>
+  <div class="card"><div class="t">Guards</div><code>requireAuth</code> 401 · <code>requireRole</code> 403 · <code>requireActive</code> 403 (PENDING/REJECTED/SUSPENDED) · <code>requirePermission</code> (VERIFY, DEALS, REPORTS, ANNOUNCE, ANALYTICS) · <code>requireSuperAdmin</code></div>
+  <div class="card"><div class="t">Status codes</div>200/201 ঠিক · 400 input · 401 login নেই · 403 অনুমতি নেই · 404 নেই/অন্যের · 409 conflict · 423 case lock · 429 অনেক চেষ্টা · 500 server</div>
+  <div class="card"><div class="t">Deal status</div>AWAITING_TRANSPORT → TRANSPORT_CONFIRMED → IN_TRANSIT → COMPLETED; পাশে FAILURE_REQUESTED → FAILED; CANCELLED। Source: BID, BUY_NOW, OFFER, EMERGENCY।</div>
+  <div class="card"><div class="t">Freshness</div>latestSafe = harvest + shelf × 60% − (12 h + travel 3/6/24 h) · min = now + 12 h (nation 24) · scope: &gt;14 দিন + normal → NATION, ≤2 → UPAZILA, বাকি DISTRICT</div>
+  <div class="card"><div class="t">Transport</div>12 h offer window · facility ≥ দরকার · dealer accept বা 1টা counter (2 h) · booking-এ clash offer WITHDRAWN · 4 অঙ্কের pickup ও delivery code, 5 ভুলে lock</div>
+  <div class="card"><div class="t">Failure</div>Driver report (ছবি) → admin approve (30 মিনিটে alert, case lock) → deal FAILED → farmer emergency sale (suggest: ≤1 দিন 1 h/35%, ≤2 দিন 3 h/25%, ≤4 দিন 6 h/15%, বেশি 12 h/10%) → tier 1→2→3 প্রতি 1 h → EMERGENCY deal → same vehicle বা local transport</div>
+  <div class="card"><div class="t">Database</div>22 table (রিপোর্টে 21) · cuid PK · phone unique · Decimal দাম · index · cascade · M:N: প্রতিবেশী জেলা, target জেলা · transaction + <code>FOR UPDATE</code></div>
+  <div class="card"><div class="t">Security</div>bcrypt 10 · httpOnly + sameSite lax + secure · CORS whitelist · Zod · Prisma parameterized · private file check · SMS reset (6 অঙ্ক, 5 মিনিট, 5 চেষ্টা, 3/ঘণ্টা) · নেই: login rate limit, helmet, 2FA</div>
+  <div class="card"><div class="t">সংখ্যা</div>40 FR · 64 জেলা, 495 উপজেলা · Vitest 81 (এখন 87) · Postman 42/119 · Selenium 7 (এখন 8) · ~79% coverage · 40 TC · 1 mon = 40 kg · ৳1,500/উপজেলা/মাস</div>
+  <div class="card"><div class="t">নেই (সৎভাবে)</div>Vite, MySQL, Redux, React Router, AuthProvider, AppDataProvider, DEMO_MODE, controllers folder, payment, GPS, weather API, push notification, anti-sniping</div>
+</div>
+
+<h1><span>14</span>Mock Defense কীভাবে হবে</h1>
+<p>এই PDF পড়ার পর chat-এ “mock defense শুরু করো” লিখলে আমি examiner হয়ে <b>একবারে একটা প্রশ্ন</b> করব। তুমি উত্তর দেবে (বাংলা বা English), আমি বলব কোনটা ঠিক, কী বাদ পড়েছে, আর ভালো উত্তরটা কেমন হতো। সহজ থেকে কঠিন: প্রজেক্ট → stack → architecture → database → security → business logic → tricky। শেষে কোন অংশে দুর্বল সেটা বলে দেব, সেগুলো আবার পড়বে।</p>
+<div class="ok"><b>শেষ কথা:</b> তুমি নিজে এই system-এর প্রতিটা সিদ্ধান্ত নিয়েছ। আত্মবিশ্বাস নিয়ে বলো, উদাহরণ দাও FreshNest থেকে, আর না জানলে সৎভাবে বলো। শুভকামনা!</div>
+
+</body>
+</html>

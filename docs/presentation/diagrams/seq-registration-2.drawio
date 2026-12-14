@@ -1,0 +1,24 @@
+<mxfile host="FreshNest report">
+<diagram id="Registration and verification 2" name="Registration and verification 2">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ld" value="Dealer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="516" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="315" y="18" width="160" height="516" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="600" y="18" width="160" height="516" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1000" y="18" width="160" height="516" as="geometry"/></mxCell>
+<mxCell id="la" value="Admin" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1253" y="18" width="34" height="516" as="geometry"/></mxCell>
+<mxCell id="c1" value="Upload NID and trade licence" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="150" as="sourcePoint"/><mxPoint x="395" y="150" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c2" value="POST /api/profile/docs" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="395" y="192" as="sourcePoint"/><mxPoint x="680" y="192" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="Save private documents" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="234" as="sourcePoint"/><mxPoint x="1080" y="234" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="Open Verification" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1270" y="276" as="sourcePoint"/><mxPoint x="395" y="276" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c5" value="GET /api/admin/verification" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="395" y="318" as="sourcePoint"/><mxPoint x="680" y="318" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c6" value="Find pending users" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="360" as="sourcePoint"/><mxPoint x="1080" y="360" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c7" value="Users + documents" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1080" y="402" as="sourcePoint"/><mxPoint x="680" y="402" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c8" value="Application list" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="444" as="sourcePoint"/><mxPoint x="395" y="444" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c9" value="Show documents" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="395" y="486" as="sourcePoint"/><mxPoint x="1270" y="486" as="targetPoint"/></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

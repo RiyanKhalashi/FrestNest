@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>FreshNest Viva প্রশ্নোত্তর</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm 13mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 9.5pt; line-height: 1.38; color: #1f2937; }
+  h1 { font-size: 17pt; margin: 0; color: #1b2f57; line-height: 1.2; }
+  .sub { color: #5b677a; font-size: 9pt; margin: 2px 0 8px; }
+  .row { display: flex; gap: 8px; margin-bottom: 6px; }
+  .box { border-radius: 6px; padding: 7px 10px; }
+  .pitch { background: #1b2f57; color: #fff; flex: 1.35; }
+  .pitch b { color: #f3a46b; }
+  .pitch p { margin: 3px 0 0; font-size: 9pt; line-height: 1.38; }
+  .nums { background: #f2f4f8; flex: 1; font-size: 8.6pt; line-height: 1.36; }
+  .nums b { color: #1b2f57; }
+  .nums ul { margin: 3px 0 0; padding-left: 14px; }
+  h2 { font-size: 11pt; color: #fff; background: #1b2f57; margin: 7px 0 4px; padding: 2px 9px; border-radius: 4px; break-after: avoid; }
+  h2 span { color: #f3a46b; margin-right: 6px; }
+  .qa { break-inside: avoid; margin: 0 0 3.5px; }
+  .q { font-weight: 700; color: #1b2f57; }
+  .q i { font-style: normal; color: #b55514; margin-right: 4px; }
+  .a { margin: 0 0 0 20px; }
+  .tip { background: #fdf0e6; border-radius: 6px; padding: 6px 10px; margin-top: 8px; break-inside: avoid; }
+  .tip b { color: #b55514; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+<h1>FreshNest — Viva প্রশ্নোত্তর (বাংলায় বোঝানো)</h1>
+<div class="sub">ডিফেন্স: ১৩ ডিসেম্বর ২০২৬ · প্রথমে এক লাইনে উত্তর দাও, তারপর FreshNest থেকে একটা উদাহরণ দাও, পারলে test case বা demo দেখাও।</div>
+
+<div class="row">
+  <div class="box pitch">
+    <b>৩০ সেকেন্ডের পরিচিতি (এটা English-এ মুখস্থ রাখো)</b>
+    <p>“FreshNest is an online agricultural marketplace for Bangladesh. Farmers sell fresh produce to verified dealers, by open bidding or at their own price, and verified transport providers deliver it. The system uses each product's shelf life and location to decide who sees a listing, a safe deadline and the right vehicle. Four-digit pickup and delivery codes confirm every handover, and if a vehicle breaks down, an admin-approved emergency sale sells the produce near the vehicle. It is built with Next.js, Express, PostgreSQL and Prisma, runs on Vercel, Render and Neon, and has an Android app.”</p>
+  </div>
+  <div class="box nums">
+    <b>যে সংখ্যাগুলো মনে রাখবে</b>
+    <ul>
+      <li>4 role · 40 FR · 6 ধরনের NFR · 64 district, 495 upazila</li>
+      <li>Database: রিপোর্টে 21 টেবিল (PasswordReset সহ এখন 22)</li>
+      <li>Vitest 81 test (20 unit + 61 API), 352 assertion · এখন code-এ 87</li>
+      <li>Postman 42 request, 119 assertion · Selenium 7 flow (এখন 8)</li>
+      <li>79% line coverage · 40 system test case (TC-01–40), সব PASS</li>
+      <li>Background job প্রতি 5 সেকেন্ড · bidding কমপক্ষে 12 ঘণ্টা</li>
+      <li>Transport window 12 ঘণ্টা · counter 2 ঘণ্টা · code 4 অঙ্ক, 5 ভুলে lock</li>
+      <li>Failure alert 30 মিনিট · 1 mon = 40 kg · ৳1,500/upazila/মাস</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span>ক</span>প্রজেক্টের ধারণা</h2>
+<div class="qa"><div class="q"><i>1.</i>FreshNest কী, আর কোন সমস্যা সমাধান করে?</div><div class="a">বাংলাদেশের জন্য একটা অনলাইন কৃষি মার্কেটপ্লেস: কৃষক (Farmer) সরাসরি যাচাই করা Dealer-এর কাছে তাজা সবজি/ফল বিক্রি করে, আর যাচাই করা Transport Provider সেটা পৌঁছে দেয়। ছয়টা সমস্যা: লম্বা মধ্যস্বত্বভোগী চেইন (CPD: কাঁচামরিচে 116%, পেঁয়াজে 87% markup), সীমিত বাজার, post-harvest loss (13টা প্রধান ফল-সবজির 23.6–43.5% নষ্ট, বছরে প্রায় ৳3,442 কোটি), অপরিকল্পিত পরিবহন, handover-এ আস্থার অভাব, আর পথে গাড়ি নষ্ট হলে কোনো ব্যবস্থা না থাকা।</div></div>
+<div class="qa"><div class="q"><i>2.</i>নতুনত্ব কী? সাধারণ বিক্রির সাইট থেকে আলাদা কোথায়?</div><div class="a">প্রতিটা সিদ্ধান্তে পণ্যের <b>shelf life</b> আর <b>location</b> ব্যবহার হয়: কে listing দেখবে, নিরাপদ deadline কত, কোন গাড়ি লাগবে (normal / ventilated / refrigerated)। আর পুরো deal শেষ পর্যন্ত platform-এ থাকে: বিক্রি → পরিবহন → pickup code → delivery code → review, delivery fail হলে emergency sale। সাধারণ সাইটে শুধু পণ্য দেখানো আর ফোন নম্বর থাকে।</div></div>
+<div class="qa"><div class="q"><i>3.</i>User কারা?</div><div class="a">Primary: Farmer, Dealer, Transport Provider। Secondary: Admin (একজন Super Admin, যিনি অন্য admin-দের permission দেন) আর agri company (login করে না; admin তাদের subscription চালায়)।</div></div>
+<div class="qa"><div class="q"><i>4.</i>Dealer আর Transporter verify করো, Farmer-কে করো না কেন?</div><div class="a">Farmer বিক্রেতা, তার ঝুঁকি কম, আর অনেক কৃষকের কাগজ থাকে না, তাই সহজে ঢুকতে পারে। Dealer টাকা দেয় আর Transporter পণ্য নিয়ে যায়, তাই জালিয়াতির ঝুঁকি বেশি: Dealer দেয় NID + trade licence, Transporter দেয় NID + driving licence, আর প্রতিটা গাড়ির registration। Admin approve না করা পর্যন্ত trade করতে পারে না (TC-03)।</div></div>
+<div class="qa"><div class="q"><i>5.</i>Scope-এ কী আছে, কী নেই?</div><div class="a">আছে: 4 role, phone + password login, SMS-এ password reset, listing ও visibility, open bidding ও own price, transport offer, handover code, delivery failure ও emergency sale, review ও report, admin panel ও analytics, responsive website আর Android app। নেই: online payment, GPS tracking, live weather, iPhone app, marketplace event-এর SMS/push, আর farmer/dealer-এর নিজে বাইরে থেকে গাড়ি ঠিক করা।</div></div>
+
+<h2><span>খ</span>বিক্রি: bidding, offer, visibility</h2>
+<div class="qa"><div class="q"><i>6.</i>Selling mode কয়টা?</div><div class="a">দুইটা। <b>Open bidding:</b> পুরো lot-এর জন্য dealer-রা bid করে, deadline শেষে সর্বোচ্চ bid নিজে থেকেই জেতে। <b>Own price:</b> farmer দাম দেয়, dealer নিজের quantity, price আর reply time দিয়ে offer পাঠায়; farmer accept, reject বা একবার counter করে। প্রতিটা accept হওয়া offer আলাদা deal।</div></div>
+<div class="qa"><div class="q"><i>7.</i>Bidding-এর নিয়ম কী?</div><div class="a">Base price-এর নিচে bid চলবে না; সর্বোচ্চ bid থেকে কমপক্ষে minimum increment বেশি দিতে হবে; যে এগিয়ে আছে সে আবার bid দিতে পারে না; dealer-রা একে অপরকে “Dealer #1, #2” নামে দেখে (anonymous), শুধু farmer আসল নাম দেখে; bidding কমপক্ষে 12 ঘণ্টা।</div></div>
+<div class="qa"><div class="q"><i>8.</i>Buy Now কী? দুইজন একই মুহূর্তে চাপলে কী হয়?</div><div class="a">ঐচ্ছিক দাম; চাপলেই bidding শেষ, deal তৈরি। দুইজন একসাথে চাপলে কাজটা database <b>transaction</b>-এর ভেতরে listing-এর row <b>lock</b> করে হয়, তাই প্রথমজন deal পায়, দ্বিতীয়জন 409 error পায়, একটার বেশি deal হয় না (TC-08)। এটাকে race condition ঠেকানো বলে।</div></div>
+<div class="qa"><div class="q"><i>9.</i>কোনো bid না এলে? Offer-এর উত্তর না দিলে?</div><div class="a">Bid না এলে listing NO_SALE হয়, farmer একবার নতুন দাম বা mode দিয়ে relist করতে পারে। Offer-এর reply time পার হলে background job সেটাকে EXPIRED করে। Quantity শেষ হলে বাকি offer CANCELLED হয়।</div></div>
+<div class="qa"><div class="q"><i>10.</i>Visibility (scope) কীভাবে কাজ করে?</div><div class="a">তিন স্তর: শুধু farmer-এর upazila, farmer-এর district আর বেছে নেওয়া কয়েকটা district, অথবা সারা দেশ। Shelf life আর harvest date দেখে system scope আর নিরাপদ deadline <b>suggest</b> করে (কম টেকে → কাছাকাছি; বেশি টেকে → সারা দেশ), farmer বদলাতে পারে। Dealer শুধু নিজের এলাকার listing দেখে, কাছেরটা আগে। বাইরের dealer link দিয়ে খুললেও 404 পায় (TC-05)।</div></div>
+<div class="qa"><div class="q"><i>11.</i>Shelf life কোথা থেকে আসে? Unit কীভাবে রাখো?</div><div class="a">Admin product list রাখে: প্রতিটা পণ্যের shelf life (দিন) আর storage need। তালিকায় না থাকলে farmer নিজে নাম, shelf life আর storage দেয়। Harvest date + shelf life পার হলে listing EXPIRED। Farmer প্রতি listing-এ kg, mon বা ton বেছে নেয়; database-এ সব kg-তে থাকে (1 mon = 40 kg, 1 ton = 1,000 kg), দেখায় farmer-এর unit-এ। এতে হিসাব এক জায়গায় থাকে।</div></div>
+
+<h2><span>গ</span>পরিবহন ও handover</h2>
+<div class="qa"><div class="q"><i>12.</i>Transport কীভাবে বুক হয়?</div><div class="a">Deal হলে Transport Provider pickup district/upazila দিয়ে deal খোঁজে, আর শুধু সেই deal দেখে যেটা তার গাড়ির capacity আর facility-তে মানায়। প্রতি deal-এ একজন provider একটা offer দেয়: একটা গাড়ি, দাম, pickup ও delivery সময়। Dealer একটা বেছে নেয়, অথবা একবার কম দামে counter করে; provider 2 ঘণ্টার মধ্যে accept করলে booked। Booking হলেই দুটো code তৈরি হয়।</div></div>
+<div class="qa"><div class="q"><i>13.</i>একই গাড়ি দুই জায়গায় বুক হওয়া আটকাও কীভাবে?</div><div class="a">Offer পাঠানোর সময় check হয় গাড়িটা ঐ সময়ে ফাঁকা কিনা, আর booking transaction-এ row lock থাকে। Overlapping সময়ে একই গাড়ি দিলে 400 “already booked” (TC-21)।</div></div>
+<div class="qa"><div class="q"><i>14.</i>Transport offer window আর season tag কী?</div><div class="a"><b>Window:</b> dealer ঠিক করে কতক্ষণ offer নেবে, default 12 ঘণ্টা, কিন্তু পণ্য নিরাপদ থাকার সময়ের বেশি না; একবার বাড়ানো যায়। Provider booked trip বাতিল করলে deal আবার offer-এর জন্য খোলে। <b>Season:</b> calendar-এ শীত (নভে–ফেব্রু), গ্রীষ্ম (মার্চ–মে), বর্ষা (জুন–অক্টো); Super Admin বদলাতে পারে। শীতে normal গাড়ি “cost-saving” tag পায়, গরম/বর্ষায় খোলা গাড়িতে সতর্কতা। শুধু সতর্ক করে, কখনো block করে না।</div></div>
+<div class="qa"><div class="q"><i>15.</i>Pickup আর delivery code কেন লাগে?</div><div class="a">Booking-এ দুটো 4-অঙ্কের code হয়: pickup code শুধু farmer দেখে, delivery code শুধু dealer। Driver loading-এর সময় farmer-এর code দেয় (deal IN_TRANSIT), পৌঁছে dealer-এর code দেয় (COMPLETED)। এতে প্রমাণ থাকে কে কখন পণ্য নিল আর পেল। 5 বার ভুল হলে code lock হয়, admin reset করে (TC-23)।</div></div>
+<div class="qa"><div class="q"><i>16.</i>Deal cancel করা যায়?</div><div class="a">Transport বুক হওয়ার আগে farmer বা dealer কারণ লিখে সাথে সাথে cancel করতে পারে, quantity আবার বিক্রিতে ফেরে। বুক হওয়ার পরে cancel একটা <b>request</b> হয়, admin approve বা reject করে; একসাথে একটাই request।</div></div>
+
+<h2><span>ঘ</span>Delivery failure ও emergency sale</h2>
+<div class="qa"><div class="q"><i>17.</i>পথে গাড়ি নষ্ট হলে কী হয়?</div><div class="a">Driver delivery failure report দেয়: কারণ (breakdown, accident, রাস্তা বন্ধ, বন্যা, হরতাল), ছবি, পণ্যের অবস্থা, কতটুকু ব্যবহারযোগ্য, গাড়ি চলতে পারে কিনা। Admin কারণসহ approve বা reject করে; 30 মিনিটে কেউ না দেখলে deals-admin-দের কাছে urgent alert যায়। Approve হলে deal FAILED হয়, farmer emergency sale-এর সময় আর দাম কমানোর হার ঠিক করে।</div></div>
+<div class="qa"><div class="q"><i>18.</i>Emergency sale কীভাবে কাজ করে?</div><div class="a">গাড়ি যে upazila-য় আটকে, সেখানকার dealer দিয়ে শুরু (tier 1); bid না এলে পুরো district (tier 2), তারপর পাশের district-গুলো (tier 3)। সর্বোচ্চ bid নতুন EMERGENCY deal হয়। গাড়ি চলতে পারলে সেই গাড়িই পৌঁছায়, না পারলে local transport handover code দিয়ে নেয়। Farmer 30 মিনিট কিছু না করলে suggested মান দিয়ে sale নিজেই শুরু হয় (TC-30–32)।</div></div>
+
+<h2><span>ঙ</span>Admin, trust ও business</h2>
+<div class="qa"><div class="q"><i>19.</i>Admin কী কী করে?</div><div class="a">Dealer, Transporter আর গাড়ি verify করে; delivery failure আর cancellation request decide করে; report দেখে warn, suspend, ban বা fake review hide করে; product list, season calendar আর setting চালায়; announcement পাঠায়; upazila-ভিত্তিক market analytics (CSV) দেখে; company subscription চালায়। Super Admin admin যোগ করে permission দেয়: VERIFY, DEALS, REPORTS, ANNOUNCE, ANALYTICS। Demo-র জন্য 6 পাতার simple mode আছে।</div></div>
+<div class="qa"><div class="q"><i>20.</i>Case lock আর activity log কেন?</div><div class="a">একজন admin একটা case খুললে অন্যদের জন্য সেটা lock হয় (“being handled by X”, অন্যরা 423 পায়), যাতে দুজন একসাথে উল্টো সিদ্ধান্ত না নেয়। 15 মিনিট কিছু না হলে নিজে খুলে যায়; শুধু Super Admin অন্যের lock খুলতে পারে। প্রতিটা admin কাজ log হয় (TC-36)।</div></div>
+<div class="qa"><div class="q"><i>21.</i>Review, report আর account standing?</div><div class="a">Deal complete হলে farmer dealer আর transporter-কে, dealer farmer-কে star + comment দেয়, প্রতি deal-এ একজন একটাই। Report শুধু deal-এর partner-এর বিরুদ্ধে, কারণের তালিকা থেকে (দাম পাল্টানো, না আসা, খারাপ মান, খারাপ ব্যবহার, fake review), deal-এর সাথে link করা। Warning ও suspension দেখায় “Account standing”, যেটা শুধু user নিজে দেখে। Ban শুধু Super Admin তুলতে পারে।</div></div>
+<div class="qa"><div class="q"><i>22.</i>Business model কী? টাকা আসবে কোথা থেকে?</div><div class="a">Farmer, Dealer, Transporter-এর জন্য ফ্রি। আয় আসবে agri company (বীজ/সার কোম্পানি) থেকে: upazila-র মাসিক market report subscription (প্রতি upazila মাসে ৳1,500) আর sponsored offer, যা শুধু “Receive offers” চালু করা farmer-রা পায়। কোম্পানি কখনো farmer-এর ফোন নম্বর পায় না, শুধু upazila পর্যায়ের তথ্য পায়।</div></div>
+
+<h2><span>চ</span>Technology ও architecture</h2>
+<div class="qa"><div class="q"><i>23.</i>Tech stack কী, আর কেন বেছেছ?</div><div class="a">Frontend: Next.js 16 + React 19 + TypeScript। Backend: Node.js + Express 5 + TypeScript (REST API)। Database: PostgreSQL + Prisma 7। Live update: Socket.IO। Validation: Zod। Security: JWT (httpOnly cookie) + bcrypt। File: Cloudinary। SMS: BulkSMSBD। Mobile: Capacitor। কারণ: দুই দিকেই এক ভাষা (TypeScript), সম্পর্কযুক্ত data আর transaction লাগে, সব open-source আর free।</div></div>
+<div class="qa"><div class="q"><i>24.</i>System architecture কেমন?</div><div class="a">3-tier। Presentation: Next.js website (Vercel); Android app একই site দেখায়। Application: Express REST API (Render)। Data: PostgreSQL (Neon, Singapore) + Cloudinary। প্রতিটা request: cookie পড়া → database থেকে user আনা (suspension সাথে সাথে কাজ করে) → role, verification আর permission check → Zod দিয়ে input check → Prisma (দরকারে transaction + row lock) → notification আর Socket.IO signal।</div></div>
+<div class="qa"><div class="q"><i>25.</i>MongoDB না নিয়ে PostgreSQL কেন? Prisma কী?</div><div class="a">Data একে অপরের সাথে যুক্ত (User → Listing → Bid/Offer → Deal → TransportOffer)। Foreign key, transaction আর row lock দরকার, যাতে একই lot দুজন না জেতে আর একই গাড়ি দুবার বুক না হয়; relational database এটা নির্ভরযোগ্যভাবে করে। Prisma হলো ORM: schema থেকে type-safe query বানায়, আর migration দিয়ে database-এর গঠন version control-এ রাখে।</div></div>
+<div class="qa"><div class="q"><i>26.</i>Page refresh ছাড়া live update কীভাবে হয়?</div><div class="a">Server Socket.IO দিয়ে শুধু একটা ছোট “changed” signal পাঠায়; খোলা page তখন API থেকে নিজের data আবার আনে, permission check সহ। তাই socket দিয়ে কোনো private data যায় না। Socket-এ ঢুকতে একটা short-lived ticket লাগে।</div></div>
+<div class="qa"><div class="q"><i>27.</i>Bidding শেষ, offer expire এগুলো সময়মতো কে করে?</div><div class="a">API-র ভেতরে একটা background job প্রতি 5 সেকেন্ডে চলে; আগেরটা চলতে থাকলে সেবার skip করে। প্রতিবার database থেকে বর্তমান অবস্থা পড়ে, তাই একই কাজ দুবার হয় না, আর server restart হলেও কিছু হারায় না। এজন্য আলাদা job queue service লাগেনি।</div></div>
+<div class="qa"><div class="q"><i>28.</i>Login আর security কীভাবে?</div><div class="a">Phone number + password; password <b>bcrypt</b> hash করে রাখা, browser-এ কখনো যায় না। Login হলে signed <b>JWT</b> একটা <b>httpOnly cookie</b>-তে থাকে (page-এর JavaScript পড়তে পারে না, তাই XSS-এ চুরি কঠিন), 7 দিন চলে। প্রতিটা route role, verification আর admin permission check করে; সব input Zod দিয়ে যাচাই; NID আর failure-এর ছবি শুধু মালিক, deal-এর লোক আর admin দেখে, অন্যরা 404 (TC-35); ছবি সর্বোচ্চ 5 MB; সব secret environment variable-এ।</div></div>
+<div class="qa"><div class="q"><i>29.</i>SMS দিয়ে password reset কীভাবে কাজ করে?</div><div class="a">Phone দিলে 6-অঙ্কের code SMS-এ যায় (BulkSMSBD)। Database-এ code-এর শুধু hash থাকে; মেয়াদ 5 মিনিট, 5 বার ভুল চেষ্টা, 60 সেকেন্ড পর নতুন code, ঘণ্টায় সর্বোচ্চ 3টা। পরে pickup/delivery code-ও SMS-এ পাঠানোর ব্যবস্থা যোগ করেছি। Demo account-এর নম্বর কাল্পনিক, তাই live SMS এখন শুধু আমার নিজের নম্বরে যায়।</div></div>
+<div class="qa"><div class="q"><i>30.</i>Deployment আর Android app কীভাবে?</div><div class="a">GitHub-এ push করলে Vercel (website) আর Render (API) নিজেরাই deploy করে; database Neon-এ, ছবি Cloudinary-তে; Android APK GitHub Actions বানায়। App বানানো Capacitor দিয়ে, যেটা ভেতরে live website দেখায়, তাই website update হলেই app update। Free plan-এ API 15 মিনিট idle থাকলে ঘুমায়, তাই প্রথমবার “Starting the server” দেখায়। Live: freshnest-bd.vercel.app।</div></div>
+<div class="qa"><div class="q"><i>31.</i>Bangla আছে? ফোনে কেমন দেখায়?</div><div class="a">রিপোর্টে interface English বলা। পরে farmer, dealer, transporter-এর জন্য English | বাংলা switch যোগ করেছি; admin English থাকে, আর নাম, code ও user-এর লেখা অনুবাদ হয় না। Layout responsive: 1024px-এর নিচে slide-in menu, ফোনে এক column।</div></div>
+
+<h2><span>ছ</span>Design ও diagram</h2>
+<div class="qa"><div class="q"><i>32.</i>Database-এ কয়টা টেবিল? মূল টেবিল কোনগুলো?</div><div class="a">রিপোর্টে 21টা; SMS reset-এর জন্য PasswordReset যোগ করায় এখন 22টা। সব user একটা <b>User</b> টেবিলে, role দিয়ে আলাদা (FARMER, DEALER, TRANSPORTER, ADMIN), কারণ login, notification, review, report সবার একই, আর এক phone-এ একটাই account। মূল টেবিল: Listing, Bid, Offer, Deal, TransportOffer, Vehicle, DeliveryFailure, CancelRequest, Review, Report। Dashed line = many-to-many (যেমন District-এর neighbour district)।</div></div>
+<div class="qa"><div class="q"><i>33.</i>একটা deal কোন কোন অবস্থা পার হয়?</div><div class="a">AWAITING_TRANSPORT → TRANSPORT_CONFIRMED → IN_TRANSIT (pickup code) → COMPLETED (delivery code)। পাশাপাশি FAILURE_REQUESTED → FAILED (তারপর emergency sale), আর যেকোনো সময় নিয়ম মেনে CANCELLED।</div></div>
+<div class="qa"><div class="q"><i>34.</i>কোন কোন diagram করেছ?</div><div class="a">Block diagram, use case diagram ও use case description, 4টা activity diagram (প্রতি role-এর একটা), 8টা sequence diagram (login, registration, password reset, bidding, offer, transport booking, pickup ও delivery, delivery failure), ER diagram, deployment diagram, Gantt chart।</div></div>
+<div class="qa"><div class="q"><i>35.</i>Use case-এ «include» আর generalization মানে কী?</div><div class="a">«include» = একটা use case চললে অন্যটা সবসময় চলে: “Create listing” হলে “Suggest scope and deadline” হবেই; “Choose or counter transport” হলে “Make handover codes”। («extend» হলে সেটা ঐচ্ছিক হতো।) Generalization: Farmer, Dealer, Transport Provider, Admin সবাই “User”, তাই login, profile, notification-এর মতো common use case সবাই পায়।</div></div>
+<div class="qa"><div class="q"><i>36.</i>Activity আর sequence diagram-এর পার্থক্য কী?</div><div class="a">Activity: কাজের ধাপ আর সিদ্ধান্ত (diamond), swimlane-এ user বনাম system। Sequence: সময়ের ক্রমে কে কাকে কী message পাঠায় (User, Web App, Server, Database, Timer); solid arrow request, dashed arrow reply, “alt” box মানে বিকল্প ফলাফল।</div></div>
+<div class="qa"><div class="q"><i>37.</i>Class diagram নেই কেন?</div><div class="a">Code class-ভিত্তিক না; Express route, service function আর Prisma model দিয়ে বানানো। Data-র গঠন ER diagram-এ আর অংশগুলোর মধ্যে interaction sequence diagram-এ দেখানো হয়েছে।</div></div>
+
+<h2><span>জ</span>Testing</h2>
+<div class="qa"><div class="q"><i>38.</i>কীভাবে test করেছ?</div><div class="a">তিনটা tool। <b>Vitest:</b> 20টা unit test (visibility, vehicle, season, code, unit conversion) আর 61টা API test, যেগুলো আসল Express API আর PostgreSQL-এ demo account দিয়ে চলে; মোট 81, 352 assertion। <b>Postman (Newman):</b> 7 folder-এ 42 request, 119 assertion, প্রতিটা 2 সেকেন্ডের কম। <b>Selenium:</b> Chrome-এ 7টা end-to-end flow। সব PASS, backend-এর 79% line coverage, TypeScript error নেই। এখন code-এ 87টা test আর 8টা flow, কারণ SMS-এর test যোগ হয়েছে।</div></div>
+<div class="qa"><div class="q"><i>39.</i>Unit, integration আর end-to-end test-এর পার্থক্য? Black box না white box?</div><div class="a">Unit: একটা function একা, database ছাড়া। Integration/API: request → route → database একসাথে। End-to-end: user-এর মতো browser চালিয়ে পুরো system। দুই ধরনই আছে: system test case, Postman আর Selenium হলো <b>black box</b> (input দিয়ে expected output মেলানো); unit test আর coverage হলো <b>white box</b>।</div></div>
+<div class="qa"><div class="q"><i>40.</i>12 ঘণ্টা অপেক্ষা না করে সময়ের নিয়ম test করলে কীভাবে? Concurrency?</div><div class="a">Test database-এ deadline অতীতে সরিয়ে 6.5 সেকেন্ড অপেক্ষা করে; আসল 5 সেকেন্ডের job তখন কাজ করে, তারপর ফল check হয়। Concurrency: দুই dealer একসাথে Buy Now চাপে, check করা হয় একটাই deal হয়েছে। Security: ভুল role, permission ছাড়া admin, suspended বা banned user দিয়ে request পাঠানো।</div></div>
+<div class="qa"><div class="q"><i>41.</i>কোনো bug পেয়েছ? একটা test case বলো।</div><div class="a">হ্যাঁ: transport offer window 12 ঘণ্টার বদলে 18 ঘণ্টা খোলা থাকত, কারণ database default time zone-এর জন্য 6 ঘণ্টা সরে যাচ্ছিল। এখন সময়টা code-এ admin setting থেকে বসে, আর TC-17 এটা check করে। উদাহরণ: TC-05, Bogura-র listing-এ Joypurhat যোগ করলে Bogura আর Joypurhat-এর dealer দেখে, Dhaka-র dealer 404 পায় → PASS।</div></div>
+
+<h2><span>ঝ</span>Project management</h2>
+<div class="qa"><div class="q"><i>42.</i>কোন development model অনুসরণ করেছ?</div><div class="a">Incremental, সাথে prototyping। আগে requirement ঠিক করা, তারপর প্রতি role-এর clickable HTML prototype দেখে design বদলানো, তারপর phase ভাগ করে বানানো (marketplace → transport → delivery failure → admin), প্রতিটা phase-এর শেষে test আর deliverable। Proposal 23 মার্চ, mid-defense 22 জুলাই, deployment নভেম্বর।</div></div>
+<div class="qa"><div class="q"><i>43.</i>Requirement কীভাবে সংগ্রহ করেছ? Feasibility?</div><div class="a">Supervisor meeting, scenario walkthrough (এক মৌসুমে farmer-dealer-transporter, আর admin office-এর একদিন), prototype review, প্রকাশিত গবেষণা (CPD, BAU), use case analysis। Feasibility: technical আর economic “highly feasible” (পরিচিত open-source stack, free hosting); operational, schedule আর legal “feasible” (MIT/Apache license, public geocode data, payment নেই তাই payment license লাগে না)।</div></div>
+<div class="qa"><div class="q"><i>44.</i>FR আর NFR-এর পার্থক্য কী?</div><div class="a">FR = system কী করবে (যেমন FR15 open bidding, FR29 handover code)। NFR = কতটা ভালোভাবে করবে: performance (index, ছোট live signal), reliability (transaction, restart-safe job), security (bcrypt, httpOnly cookie), usability (warning আছে, block নেই), portability, maintainability।</div></div>
+
+<h2><span>ঞ</span>সীমাবদ্ধতা, ভবিষ্যৎ ও কঠিন প্রশ্ন</h2>
+<div class="qa"><div class="q"><i>45.</i>Limitation কী কী?</div><div class="a">Online payment নেই; event-এর SMS/push নেই, শুধু in-app; দূরত্ব আনুমানিক (neighbour তালিকা দিয়ে), GPS নেই; আবহাওয়া calendar থেকে, live না; free hosting, load test হয়নি; NID হাতে যাচাই; শুধু Android, offline চলে না; আসল কৃষকদের সাথে field test হয়নি।</div></div>
+<div class="qa"><div class="q"><i>46.</i>ভবিষ্যতে কী করবে? Payment রাখোনি কেন?</div><div class="a">bKash/Nagad payment, যেখানে delivery code দেওয়া পর্যন্ত টাকা আটকে থাকবে (escrow); গুরুত্বপূর্ণ event-এ SMS/push; live weather; GPS আর রাস্তার দূরত্ব; iPhone app ও Google Play; পুরোনো deal থেকে দামের পরামর্শ; automatic NID যাচাই; এক district-এ field trial। Payment gateway-এর জন্য merchant account আর আইনি অনুমতি লাগে, যা এই সময় আর scope-এর বাইরে; তাই এখন dealer platform-এর বাইরে টাকা দেয়।</div></div>
+<div class="qa"><div class="q"><i>47.</i>কৃষক প্রযুক্তি না বুঝলে বা smartphone না থাকলে?</div><div class="a">Screen সহজ, ধাপ কম, বাংলা switch আছে, সতর্কবার্তা আছে কিন্তু কিছু আটকায় না, login শুধু phone number দিয়ে (email লাগে না)। Agri entrepreneur বা পরিবারের কেউ চালাতে পারে। ভবিষ্যতে SMS notification এটাকে আরও সহজ করবে।</div></div>
+<div class="qa"><div class="q"><i>48.</i>Deal-এর পরে dealer দাম কমাতে চাইলে বা না এলে?</div><div class="a">Farmer report করে (“price changed” বা “no show”), admin warn বা suspend করে, আর review-তেও সেটা দেখা যায়। Transport বুক হওয়ার পর কেউ একা cancel করতে পারে না, admin-এর অনুমতি লাগে।</div></div>
+<div class="qa"><div class="q"><i>49.</i>Fake account বা fake review ঠেকাও কীভাবে?</div><div class="a">Dealer আর Transporter document দিয়ে verify হয়; এক phone-এ একটাই account। Review শুধু completed deal-এর partner দিতে পারে, প্রতি deal-এ একটা; report এলে admin review hide করতে পারে।</div></div>
+<div class="qa"><div class="q"><i>50.</i>তোমার কাজ কী ছিল? সবচেয়ে কঠিন কী ছিল?</div><div class="a">Requirement, design, frontend, backend, database, deployment, testing আর রিপোর্ট, পুরোটা আমার। সবচেয়ে কঠিন ছিল: একসাথে দুই dealer-এর race condition (transaction + row lock দিয়ে সমাধান), সময়ের নিয়মগুলো restart-safe রাখা, আর delivery failure থেকে emergency sale পর্যন্ত পুরো flow।</div></div>
+
+<h2><span>ট</span>ছোট ধারণা-প্রশ্ন (basic concept)</h2>
+<div class="qa"><div class="q"><i>51.</i>REST API কী? Status code কোনগুলো ব্যবহার করেছ?</div><div class="a">HTTP দিয়ে resource-ভিত্তিক request: GET পড়ে, POST তৈরি করে, PATCH বদলায়, DELETE মোছে; উত্তর JSON-এ। Status: 200 ঠিক, 201 তৈরি, 400 ভুল input, 401 login নেই, 403 অনুমতি নেই, 404 নেই বা দেখার অধিকার নেই, 409 এই অবস্থায় সম্ভব না, 423 অন্য admin-এর lock।</div></div>
+<div class="qa"><div class="q"><i>52.</i>Authentication আর authorization-এর পার্থক্য?</div><div class="a">Authentication = তুমি কে (phone + password, তারপর JWT cookie)। Authorization = তুমি কী করতে পারো (role, verification status, admin permission-এর guard)।</div></div>
+<div class="qa"><div class="q"><i>53.</i>Transaction আর row lock কী?</div><div class="a">Transaction: কয়েকটা database কাজ হয় একসাথে সব হবে, নয়তো একটাও না (ACID)। Row lock: একজন একটা row বদলানোর সময় অন্যজনকে অপেক্ষা করতে হয়। Bid, Buy Now, offer accept আর vehicle booking-এ দুটোই ব্যবহার করেছি।</div></div>
+<div class="qa"><div class="q"><i>54.</i>Normalization কীভাবে মেনেছ?</div><div class="a">প্রতিটা তথ্য একবারই রাখা: district, upazila, product আলাদা টেবিলে; Deal শুধু id দিয়ে Listing, Farmer, Dealer-কে refer করে, নাম বা দাম আবার লেখে না। ফলে duplicate আর অসঙ্গতি কম।</div></div>
+<div class="qa"><div class="q"><i>55.</i>শুধু React না নিয়ে Next.js কেন? TypeScript কেন?</div><div class="a">Next.js দেয় routing, দ্রুত page বদল, প্রতি role-এর আলাদা page আর Vercel-এ সহজ deploy; ভেতরে React-ই চলে। TypeScript-এ type-এর ভুল চালানোর আগেই ধরা পড়ে (<code>npm run typecheck</code>), Prisma থেকে type আসে, আর frontend-backend এক ভাষায়।</div></div>
+<div class="qa"><div class="q"><i>56.</i>React Native না করে Capacitor কেন?</div><div class="a">Capacitor-এ একই website app হিসেবে চলে: আলাদা code লাগে না, website update মানেই app update। একজন developer-এর জন্য এতে অনেক সময় বাঁচে।</div></div>
+<div class="qa"><div class="q"><i>57.</i>“Nearest first” কীভাবে ঠিক করো?</div><div class="a">প্রতিটা upazila আর district-এর পাশের এলাকার তালিকা (bangladesh-geocode data) দিয়ে: নিজের এলাকা আগে, তারপর পাশেরগুলো, তারপর বাকিরা। এটা রাস্তার আসল দূরত্ব না, তাই limitation-এ লেখা আছে।</div></div>
+
+<div class="tip"><b>উত্তর দেওয়ার কৌশল:</b> প্রশ্ন না বুঝলে আবার জিজ্ঞেস করো। আগে এক লাইনে সোজা উত্তর, তারপর FreshNest থেকে একটা উদাহরণ (TC নম্বর বা screen)। না জানলে বানিয়ে বোলো না; বলো “This is in future work” বা “I will check and improve it”। Demo-তে farmer → dealer → transporter → admin ক্রমে একটা deal শেষ পর্যন্ত দেখাও।</div>
+</body>
+</html>

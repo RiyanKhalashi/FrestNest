@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Mock Viva 1: Technology ও Architecture</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 10.2pt; line-height: 1.5; color: #1f2937; }
+  h1 { font-size: 15pt; color: #fff; background: #1b2f57; margin: 0 0 8px; padding: 6px 12px; border-radius: 6px; break-after: avoid; }
+  h2 { font-size: 11.5pt; color: #1b2f57; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 3px 0 5px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 20px; }
+  li { margin: 1px 0; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+  code { font-size: 8.9pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+  pre { font-size: 8.6pt; line-height: 1.4; background: #0f1b33; color: #e6ebf5; padding: 7px 10px; border-radius: 5px; margin: 4px 0 6px; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.4pt; line-height: 1.4; break-inside: avoid; }
+  th { background: #1b2f57; color: #fff; text-align: left; padding: 4px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #dfe3ea; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7fb; }
+  .newpage { break-before: page; }
+
+  /* the five boxes of every question: easy to tell apart */
+  .q { background: #1b2f57; color: #fff; border-radius: 6px; padding: 7px 11px; margin: 6px 0; break-inside: avoid; }
+  .q .n { display: inline-block; background: #ec7c30; color: #fff; font-weight: 700; border-radius: 4px; padding: 0 7px; margin-right: 6px; font-size: 9.5pt; }
+  .q .score { float: right; background: #fff; color: #1b2f57; font-weight: 800; border-radius: 12px; padding: 0 9px; font-size: 10pt; }
+  .q .en { font-size: 10.6pt; font-style: italic; display: block; margin-top: 3px; }
+  .box { border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; border-left: 6px solid; }
+  .box .h { font-weight: 800; font-size: 10.4pt; margin-bottom: 2px; }
+  .said { background: #f1f2f4; border-color: #8a94a6; }
+  .said .t { font-style: italic; color: #374151; }
+  .wrong { background: #fdecec; border-color: #c0392b; }
+  .wrong .h { color: #a62a1e; }
+  .right { background: #e9f6ee; border-color: #1f7a4d; }
+  .right .h { color: #17623d; }
+  .story { background: #fff6e0; border-color: #d99a1c; }
+  .story .h { color: #8a5a00; }
+  .model { background: #eaf1fb; border-color: #1b2f57; }
+  .model .h { color: #1b2f57; }
+  .model .say { font-size: 10.2pt; line-height: 1.55; }
+  .one { background: #1b2f57; color: #fff; border-radius: 6px; padding: 5px 11px; margin: 6px 0 4px; font-weight: 600; break-inside: avoid; }
+  .one b { color: #ffd59a; }
+  .one code { background: rgba(255,255,255,.16); color: #ffd59a; }
+  .x { color: #c0392b; font-weight: 700; }
+  .ok { color: #1f7a4d; font-weight: 700; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; break-inside: avoid; }
+  .vs .box { margin: 0; }
+  .cover { text-align: center; padding: 6px 0 4px; }
+  .cover .big { font-size: 22pt; font-weight: 800; color: #1b2f57; line-height: 1.2; }
+  .cover .mid { font-size: 12.5pt; color: #b55514; font-weight: 600; margin: 4px 0 8px; }
+  .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; font-size: 8.8pt; margin: 6px 0 8px; }
+  .legend div { border-radius: 5px; padding: 3px 6px; border-left: 5px solid; text-align: center; font-weight: 600; }
+  .timeline td { font-size: 9.2pt; }
+  .tag { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 8.8pt; font-weight: 700; color: #fff; }
+  .tag.a { background: #1f7a4d; } .tag.b { background: #c0392b; }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ cover + summary -->
+<div class="cover">
+  <div class="big">Mock Viva ১: Technology ও Architecture</div>
+  <div class="mid">যা জিজ্ঞেস করা হয়েছিল, তুমি যা বলেছিলে, কোথায় ভুল, আর সঠিক উত্তর</div>
+</div>
+
+<div class="legend">
+  <div class="said" style="background:#f1f2f4;border-color:#8a94a6">তুমি যা বলেছিলে</div>
+  <div style="background:#fdecec;border-color:#c0392b;color:#a62a1e">❌ ভুল / বাদ পড়েছে</div>
+  <div style="background:#e9f6ee;border-color:#1f7a4d;color:#17623d">✅ সঠিক ধারণা</div>
+  <div style="background:#fff6e0;border-color:#d99a1c;color:#8a5a00">🍳 গল্পে বুঝি</div>
+  <div style="background:#eaf1fb;border-color:#1b2f57;color:#1b2f57">🎤 বোর্ডে যা বলবে</div>
+</div>
+
+<h2>স্কোর</h2>
+<table>
+  <tr><th style="width:8%">#</th><th>বিষয়</th><th style="width:14%">মার্ক</th></tr>
+  <tr><td>১</td><td>কোন technology, আর কেন</td><td>4 / 10</td></tr>
+  <tr><td>২</td><td>System architecture</td><td>5 / 10</td></tr>
+  <tr><td>৩</td><td>API আর REST API</td><td>2 / 10</td></tr>
+  <tr><td>৪</td><td>Login ও authentication</td><td>2 / 10</td></tr>
+  <tr><td>৫</td><td>ORM (Prisma), আর PostgreSQL বনাম MongoDB</td><td>3 / 10</td></tr>
+  <tr><td>৬</td><td>Race condition (দুজন একসাথে Buy Now চাপলে)</td><td>উত্তর দেওয়া হয়নি</td></tr>
+</table>
+<p>এই প্রশ্নগুলো বোর্ডে আসার সম্ভাবনা খুব বেশি। নিচের উত্তরগুলো একবার পড়ে <b>মডেল উত্তরগুলো জোরে জোরে বলে অভ্যাস করো</b>। তাহলে প্রতিটাতেই ৮–৯ পাওয়া সম্ভব।</p>
+
+<h2>৮টা সবচেয়ে বড় ভুল ধারণা: এক নজরে</h2>
+<table>
+  <tr><th style="width:46%">❌ তুমি যা ভেবেছিলে</th><th>✅ আসলে যা</th></tr>
+  <tr><td>দুই দিকেই JavaScript, তাই system fast</td><td>একই ভাষা ব্যবহার করলে system fast হয় না। সুবিধা হলো <b>development সহজ</b>, আর TypeScript <b>আগেই ভুল ধরে</b>।</td></tr>
+  <tr><td>সবগুলোই JavaScript framework</td><td>TypeScript = <b>language</b>, Node.js = <b>runtime</b>, React = <b>library</b>, Next.js আর Express = <b>framework</b></td></tr>
+  <tr><td>Server database থেকে API দিয়ে আনে</td><td>API হলো <b>frontend ↔ backend</b>-এর মাঝে। Backend database-এ যায় <b>Prisma</b> (SQL) দিয়ে।</td></tr>
+  <tr><td>API মানে request পাঠানো</td><td>API হলো দুটো program কীভাবে কথা বলবে তার <b>নিয়ম</b> (মেনু কার্ড)</td></tr>
+  <tr><td>REST API আগে থেকে validity check করে</td><td>Validity check হলো <b>validation (Zod)</b>। REST মানে <b>URL + HTTP method + stateless + JSON/status code</b>।</td></tr>
+  <tr><td>Socket.IO login-এর পর dashboard-এ নিয়ে যায়</td><td>Login-এর পর server <b>200</b> দেয়, তারপর <b>frontend</b> নিজেই dashboard খোলে। Socket.IO শুধু <b>live update</b>-এর জন্য।</td></tr>
+  <tr><td>JSON একটা file</td><td>JSON হলো data পাঠানোর একটা <b>format</b></td></tr>
+  <tr><td>ORM একটা formula, যেটা check করে পাঠায়</td><td>ORM হলো <b>দোভাষী</b>: code-এর object ↔ database-এর table</td></tr>
+</table>
+
+<div class="one">🎯 উত্তর দেওয়ার কৌশল: প্রশ্নে কয়টা অংশ আছে <b>গুনে নাও</b>, তারপর প্রতিটার উত্তর দাও। ক্রম রাখো: <b>কী → কীভাবে → কেন</b>। শেষে FreshNest থেকে <b>একটা উদাহরণ</b> দাও।</div>
+
+<!-- ================================================================ Q1 -->
+<h1 class="newpage">প্রশ্ন ১: কোন technology, আর কেন</h1>
+<div class="q"><span class="n">Q1</span><span class="score">4 / 10</span>
+  <span class="en">"What technologies did you use to build FreshNest? Tell us your frontend, backend and database, and why you chose them."</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">"Frontend-এর জন্য TypeScript, Next.js আর React use করেছি, backend-এর জন্য Node.js, Express আর TypeScript। কারণ frontend আর backend দুই দিকেই JavaScript-এর framework use করায় system অনেক fast হয়েছে।"</div></div>
+
+<div class="box wrong"><div class="h">❌ ভুল / বাদ পড়েছে</div>
+  <ul>
+    <li><b>Database বলোনি।</b> প্রশ্নেই database চাওয়া ছিল: <b>PostgreSQL</b>, যেটা <b>Prisma</b> দিয়ে ব্যবহার হয়।</li>
+    <li><b>"একই JavaScript, তাই fast": ভুল কারণ।</b> একই ভাষা হলেই system fast হয় না।</li>
+    <li><b>"সবই JavaScript framework": ভুল।</b> এখানে কয়েক রকম জিনিস আছে (নিচের টেবিল দেখো)।</li>
+    <li>Live update-এর <b>Socket.IO</b>-র নামও বলা উচিত ছিল।</li>
+  </ul></div>
+
+<div class="box right"><div class="h">✅ সঠিক কারণগুলো</div>
+  <ul>
+    <li>দুই দিকে একই ভাষা (<b>TypeScript</b>) → এক ভাষায় পুরো কাজ, তাই <b>development সহজ আর দ্রুত</b>, আর types দুই দিকে মেলে</li>
+    <li>TypeScript code চালানোর <b>আগেই</b> type-এর ভুল ধরে → bug কম</li>
+    <li>Node.js-এর <b>non-blocking event loop</b> একসাথে অনেক request সামলায় → live bidding-এর জন্য ভালো</li>
+    <li><b>Next.js</b>: folder দিয়ে routing, দ্রুত page, Vercel-এ সহজে deploy</li>
+    <li><b>Express</b>: REST API বানানোর সহজ ও জনপ্রিয় framework</li>
+    <li><b>PostgreSQL</b>: data সম্পর্কে ভরা, আর <b>transaction ও row lock</b> দরকার (প্রশ্ন ৫ ও ৬ দেখো)</li>
+  </ul></div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: "করিম ভাইয়ের রেস্টুরেন্ট"</div>
+<table>
+  <tr><th style="width:15%">নাম</th><th style="width:20%">আসলে কী</th><th>গল্পে</th><th style="width:24%">FreshNest-এ</th></tr>
+  <tr><td><b>JavaScript</b></td><td>Language</td><td>রাঁধুনি যে <b>ভাষায়</b> রেসিপি লেখেন</td><td>মূল ভাষা</td></tr>
+  <tr><td><b>TypeScript</b></td><td>Language (types যোগ করা JS)</td><td>প্রতিটা কৌটায় <b>লেবেল</b>। চিনির বদলে লবণ নিতে গেলে রান্নার <b>আগেই</b> ধরা পড়ে।</td><td><code>quantityKg: number</code>-এ text দিলে আগেই error</td></tr>
+  <tr><td><b>Node.js</b></td><td><b>Runtime</b> (framework না!)</td><td>আগে রাঁধুনি শুধু browser-এর রান্নাঘরে রাঁধতে পারতেন। Node.js হলো <b>server-এর নতুন রান্নাঘর</b>। আর এর ওয়েটার এক টেবিলের অর্ডার দিয়ে দাঁড়িয়ে না থেকে পরের টেবিলে যায় (non-blocking)।</td><td>Backend চালায় (Render-এ)</td></tr>
+  <tr><td><b>Express</b></td><td>Framework (Node-এর জন্য)</td><td>রেডিমেড <b>অর্ডার কাউন্টার</b>: কোন অর্ডার কোন রাঁধুনির কাছে যাবে (routes), দরজায় দারোয়ান (middleware)</td><td><code>POST /api/auth/login</code> ইত্যাদি</td></tr>
+  <tr><td><b>React</b></td><td><b>Library</b></td><td><b>Lego ব্লক</b> দিয়ে মেনু-বোর্ড বানানো। একটা দাম বদলালে শুধু সেই ব্লকটাই বদলায়।</td><td>Button, ListingCard, BidBox</td></tr>
+  <tr><td><b>Next.js</b></td><td>Framework (React-এর ওপর)</td><td>Lego দিয়ে বানানো <b>পুরো বাড়ি</b>, পানি-বিদ্যুৎসহ: folder মানেই page, server আগেই page বানিয়ে পাঠায়</td><td>Frontend (Vercel-এ)</td></tr>
+</table>
+<p><b>Library আর framework-এর পার্থক্য:</b> <b>Library-কে তুমি ডাকো</b> (React)। <b>Framework তোমাকে ডাকে</b> (Next.js নিয়ম ঠিক করে দেয় file কোথায় থাকবে, আর নিজেই তোমার page চালায়)।</p></div>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে (৩০–৪০ সেকেন্ড)</div>
+  <div class="say">"For the frontend I used <b>Next.js with React and TypeScript</b>. The backend is <b>Node.js with Express</b>, also in TypeScript. The database is <b>PostgreSQL</b>, accessed through <b>Prisma ORM</b>. For live updates I used <b>Socket.IO</b>, Cloudinary for photos and BulkSMSBD for SMS.<br>
+  I chose TypeScript on both sides because one language and its type checking catch errors before the code runs. Next.js gives routing and fast pages, and Express is simple for a REST API. I chose PostgreSQL because my data is relational, and I need <b>transactions with row locks</b>, so two dealers can never win the same lot."</div></div>
+
+<div class="box model"><div class="h">🎤 যদি জিজ্ঞেস করে: "Is Node.js a framework?"</div>
+  <div class="say">"No sir. Node.js is a <b>runtime</b>. It lets JavaScript run outside the browser, on the server. <b>Express</b> is the framework I built on top of it. In the same way, React is a <b>library</b> for UI components, and <b>Next.js</b> is a framework on top of React. It adds routing by folders, server rendering and the build setup."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>TS = ভাষা · Node = runtime · React = library · Next.js, Express = framework · PostgreSQL + Prisma = database</b></div>
+
+<!-- ================================================================ Q2 -->
+<h1 style="margin-top:14px">প্রশ্ন ২: System architecture</h1>
+<div class="q"><span class="n">Q2</span><span class="score">5 / 10</span>
+  <span class="en">"Explain the architecture of your system. What are the main parts, where does each part run, and how do they talk to each other?"</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">"It's 3-tier architecture, যেখানে client request পাঠায় আর server database থেকে API-র মাধ্যমে আবার client-কে send করে, তারপর client সেটা দেখায়।"</div></div>
+
+<div class="vs">
+<div class="box wrong"><div class="h">❌ ভুল / বাদ পড়েছে</div>
+  <ul>
+    <li>তিনটা tier-এর <b>নাম</b> বলোনি</li>
+    <li><b>কোনটা কোথায় চলে</b> (Vercel / Render / Neon), বলোনি</li>
+    <li><b>কীভাবে কথা বলে</b> (REST, Socket.IO, Prisma), বলোনি</li>
+    <li><span class="x">ভুল:</span> "database থেকে API দিয়ে আনে"। Backend database-এ যায় <b>Prisma</b> দিয়ে, API দিয়ে না।</li>
+  </ul></div>
+<div class="box right"><div class="h">✅ সঠিক</div>
+  <ul>
+    <li><b>Presentation tier:</b> Next.js frontend → <b>Vercel</b> (Android app একই website খোলে)</li>
+    <li><b>Application tier:</b> Express backend → <b>Render</b> (সব business rule + প্রতি ৫ সেকেন্ডের background job)</li>
+    <li><b>Data tier:</b> PostgreSQL → <b>Neon</b>, যোগাযোগ <b>Prisma</b> দিয়ে</li>
+    <li>Frontend ↔ backend: <b>REST API (HTTPS, JSON)</b>। Live: <b>Socket.IO</b></li>
+  </ul></div>
+</div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: একই রেস্টুরেন্ট</div>
+<table>
+  <tr><th>রেস্টুরেন্টে</th><th>FreshNest-এ</th><th style="width:20%">কোথায় চলে</th></tr>
+  <tr><td><b>খাবার ঘর</b>: কাস্টমার বসে, মেনু দেখে</td><td>Frontend (Next.js)</td><td>Vercel</td></tr>
+  <tr><td><b>ওয়েটার</b>: অর্ডার নেয়, খাবার আনে</td><td>REST API (HTTPS + JSON)</td><td></td></tr>
+  <tr><td><b>রান্নাঘর</b>: আসল কাজ, নিয়ম মেনে</td><td>Backend (Node.js + Express)</td><td>Render</td></tr>
+  <tr><td><b>স্টোর রুম</b>, আর তার <b>চাবি</b></td><td>PostgreSQL, আর Prisma</td><td>Neon (Singapore)</td></tr>
+  <tr><td>হলে <b>মাইকে ঘোষণা</b>: "৫ নম্বর টেবিলের খাবার রেডি!"</td><td>Socket.IO (নতুন bid এলে নিজে থেকেই জানায়)</td><td></td></tr>
+  <tr><td>বাইরের <b>ফটো স্টুডিও</b> আর <b>ডাকঘর</b></td><td>Cloudinary (ছবি), BulkSMSBD (SMS)</td><td></td></tr>
+  <tr><td>রান্নাঘরের <b>দেয়াল ঘড়ি</b>: প্রতি ৫ সেকেন্ডে দেখে কিছুর সময় শেষ হলো কিনা</td><td>Background job (bidding বন্ধ, offer expire)</td><td>Backend-এর ভেতরেই</td></tr>
+</table></div>
+
+<pre>
+ [Browser / Android app]
+          │  HTTPS (REST, JSON)  +  Socket.IO (live)
+          ▼
+ [Frontend: Next.js — Vercel]
+          │  /api/... requests
+          ▼
+ [Backend: Express on Node.js — Render] ──► Cloudinary (photos)
+          │  Prisma (SQL)                  └─► BulkSMSBD (SMS)
+          ▼
+ [Database: PostgreSQL — Neon]
+</pre>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে (৪৫ সেকেন্ড)</div>
+  <div class="say">"FreshNest uses a <b>three-tier architecture</b>. The <b>presentation tier</b> is the Next.js frontend on <b>Vercel</b>. The Android app uses Capacitor and opens the same website. The <b>application tier</b> is the Express backend on Node.js, on <b>Render</b>. It holds all the business rules, and a background job checks deadlines every 5 seconds. The <b>data tier</b> is <b>PostgreSQL</b> on <b>Neon</b>, accessed through <b>Prisma</b>.<br>
+  The frontend talks to the backend through a <b>REST API over HTTPS using JSON</b>. For live updates, like a new highest bid, the server pushes a signal with <b>Socket.IO</b>. Photos go to Cloudinary and SMS codes go through BulkSMSBD."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>৩ tier = Next.js (Vercel) → Express (Render) → PostgreSQL (Neon)। REST দিয়ে কথা, Socket.IO দিয়ে live।</b></div>
+
+<!-- ================================================================ Q3 -->
+<h1 style="margin-top:14px">প্রশ্ন ৩: API আর REST API</h1>
+<div class="q"><span class="n">Q3</span><span class="score">2 / 10</span>
+  <span class="en">"What exactly is an API? What makes an API 'REST'? Give one example of a request from FreshNest: the method, the URL, and what comes back."</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">"API হলো request send করা, আর REST API হলো আগে থেকেই এর validity check করে।"</div></div>
+
+<div class="vs">
+<div class="box wrong"><div class="h">❌ ভুল</div>
+  <ul>
+    <li><span class="x">"API = request send করা"</span>: Request পাঠানো API ব্যবহারের একটা <b>কাজ</b> মাত্র, API নিজে না।</li>
+    <li><span class="x">"REST = validity check"</span>: Validity check হলো <b>validation</b> (FreshNest-এ <b>Zod</b>)। এটা REST-এর সংজ্ঞা না।</li>
+    <li>কোনো <b>উদাহরণ</b> দাওনি।</li>
+  </ul></div>
+<div class="box right"><div class="h">✅ সঠিক</div>
+  <ul>
+    <li><b>API</b> = দুটো program কীভাবে কথা বলবে, তার <b>নির্দিষ্ট নিয়ম / চুক্তি</b></li>
+    <li><b>REST</b> = API বানানোর একটা ধরন, যার ৪টা নিয়ম: <b>URL</b> দিয়ে জিনিস চেনা, <b>HTTP method</b> দিয়ে কাজ বোঝানো, <b>stateless</b>, আর <b>JSON + status code</b>-এ উত্তর</li>
+  </ul></div>
+</div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: মেনু কার্ড আর ওয়েটার</div>
+  <p>রেস্টুরেন্টে তুমি সরাসরি রান্নাঘরে ঢুকতে পারো না। হাতে থাকে একটা <b>মেনু কার্ড</b>, তাতে লেখা কী কী চাওয়া যায়, কীভাবে চাইতে হবে, আর কী ফেরত পাবে। <b>এই নিয়মটাই API।</b> FreshNest-এ frontend database ছুঁতে পারে না, শুধু backend-এর API দিয়েই চাইতে পারে।</p>
+<table>
+  <tr><th style="width:26%">REST-এর নিয়ম</th><th>মানে</th><th style="width:30%">রেস্টুরেন্টে</th></tr>
+  <tr><td>১. URL দিয়ে জিনিস চেনা</td><td><code>/api/listings</code>, <code>/api/deals</code></td><td>মেনুতে খাবারের নাম</td></tr>
+  <tr><td>২. HTTP method দিয়ে কাজ</td><td><code>GET</code> পড়া · <code>POST</code> নতুন বানানো · <code>PATCH/PUT</code> বদলানো · <code>DELETE</code> মোছা</td><td>দেখাও / অর্ডার দাও / বদলাও / বাতিল করো</td></tr>
+  <tr><td>৩. Stateless</td><td>প্রতিটা request-এ নিজের পরিচয় থাকে (session cookie)। Server আগের কথা মনে রাখে না।</td><td>ওয়েটার তোমাকে মনে রাখে না, প্রতিবার টোকেন দেখাতে হয়</td></tr>
+  <tr><td>৪. JSON + status code</td><td><code>200</code> ঠিক · <code>201</code> তৈরি · <code>400</code> ভুল input · <code>401</code> login নেই · <code>403</code> অনুমতি নেই · <code>404</code> নেই · <code>409</code> conflict</td><td>"আসছে" / "শেষ" / "এটা আপনার জন্য না"</td></tr>
+</table></div>
+
+<div class="box right"><div class="h">✅ FreshNest-এর উদাহরণ (তোমার sequence diagram থেকে)</div>
+<pre>
+POST /api/auth/login            Body (JSON): { phone, password }
+  ✔ ঠিক হলে → 200 OK + session cookie (httpOnly)
+  ✘ ভুল হলে → 401 Unauthorized
+
+POST /api/market/:id/bid        Body: { pricePerKg }   + cookie নিজে থেকেই যায়
+  ✔ ঠিক হলে          → 200 OK  + সবার কাছে live update (Socket.IO)
+  ✘ দাম কম / সময় শেষ → 400 / 409
+</pre></div>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে</div>
+  <div class="say">"An <b>API</b> is a set of rules that lets one program talk to another. In FreshNest the frontend never touches the database. It can only ask the backend through its API.<br>
+  <b>REST</b> is a style for web APIs: every resource has a <b>URL</b>, like <code>/api/listings</code>; the <b>HTTP method</b> says the action (GET, POST, PATCH, DELETE); it is <b>stateless</b>, so each request carries its own identity, which in my case is the session cookie; and the answer is <b>JSON with a status code</b>.<br>
+  For example, <code>POST /api/auth/login</code> with phone and password returns <b>200</b> with a session cookie, or <b>401</b> if the password is wrong."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>API = নিয়ম (মেনু কার্ড)। REST = URL + HTTP method + stateless + JSON/status code। Validation = Zod (আলাদা জিনিস)।</b></div>
+
+<!-- ================================================================ Q4 -->
+<h1 style="margin-top:14px">প্রশ্ন ৪: Login ও authentication</h1>
+<div class="q"><span class="n">Q4</span><span class="score">2 / 10</span>
+  <span class="en">"How does login and authentication work in FreshNest? How do you store passwords, what is inside the cookie, and why a cookie instead of localStorage?"</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">"প্রথমে API HTTP-র মাধ্যমে REST API আকারে JSON file server-কে send করে, এরপর backend সেটা check করে, আবার REST API-র মাধ্যমে Socket.IO দিয়ে page refresh করে dashboard-এ নিয়ে যায়।"</div></div>
+
+<div class="vs">
+<div class="box wrong"><div class="h">❌ ভুল / বাদ পড়েছে</div>
+  <ul>
+    <li>প্রশ্নের <b>৩টা অংশের একটারও</b> উত্তর আসেনি: password রাখা, cookie-র ভেতরে কী, localStorage কেন না</li>
+    <li><span class="x">"Socket.IO দিয়ে dashboard-এ নিয়ে যায়"</span>: ভুল। Login-এর সাথে Socket.IO-র কোনো সম্পর্ক নেই।</li>
+    <li><span class="x">"JSON file"</span>: JSON file না, data পাঠানোর একটা <b>format</b></li>
+  </ul></div>
+<div class="box right"><div class="h">✅ সঠিক</div>
+  <ul>
+    <li>Password → শুধু <b>bcrypt hash</b> (cost 10) রাখা হয়</li>
+    <li>Cookie (<code>fn_session</code>) → <b>JWT</b>, যাতে শুধু <b>user id</b> + <b>৭ দিনের মেয়াদ</b>, গোপন key দিয়ে সই করা</li>
+    <li><b>httpOnly cookie</b> JavaScript পড়তে পারে না → XSS দিয়ে চুরি করা কঠিন</li>
+    <li>Login ঠিক হলে <b>200</b> → <b>frontend</b> dashboard খোলে</li>
+  </ul></div>
+</div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: মেলার হাতের ব্যান্ড</div>
+  <ul>
+    <li><b>bcrypt = কিমা মেশিন।</b> মাংস থেকে কিমা হয়, কিন্তু কিমা থেকে আর মাংস হয় না। Database-এ থাকে শুধু hash। Login-এর সময় দেওয়া password <b>আবার মেশিনে দিয়ে মেলানো</b> হয় (<code>bcrypt.compare</code>)। প্রতিবার একটু random <b>salt</b> মেশায়, তাই একই password-এর hash-ও আলাদা দেখায়।</li>
+    <li><b>JWT = গোপন সিল দেওয়া হাতের ব্যান্ড।</b> গেটে একবার টিকিট দেখালে ব্যান্ড পাও, তারপর প্রতিটা স্টলে শুধু ব্যান্ড দেখালেই চলে। এতে লেখা থাকে শুধু তুমি কে (<code>sub</code> = user id) আর মেয়াদ। Password থাকে না। Server-এর গোপন key ছাড়া কেউ নকল সিল বানাতে পারে না।</li>
+    <li><b>localStorage = খোলা টেবিলে রাখা ব্যান্ড।</b> Page-এ কোনো খারাপ script ঢুকলে (XSS) নিয়ে যেতে পারে। <b>httpOnly cookie = তালাবদ্ধ পকেট।</b> কোনো script পড়তে পারে না, কিন্তু browser প্রতিটা request-এ নিজেই পাঠায়। সাথে আরও দুটো তালা: <code>secure</code> (শুধু HTTPS) আর <code>sameSite: lax</code> (অন্য website-এর form থেকে যায় না → CSRF থেকে রক্ষা)।</li>
+    <li><b>পাহারাদার (middleware):</b> <code>loadUser</code> সিল যাচাই করে user আনে → <code>requireAuth</code> (ব্যান্ড নেই → <b>401</b>, banned → <b>403</b>) → <code>requireRole</code> (ভুল role → <b>403</b>)</li>
+  </ul></div>
+
+<div class="box right"><div class="h">✅ Login-এর সঠিক ধাপ</div>
+  <ol>
+    <li>User phone আর password দেয় → frontend পাঠায় <code>POST /api/auth/login</code> (JSON)</li>
+    <li><b>Zod</b> input-এর format চেক করে</li>
+    <li>Phone দিয়ে user খোঁজে → <code>bcrypt.compare</code></li>
+    <li>ভুল হলে → <b>401</b> ("Wrong phone number or password")</li>
+    <li>ঠিক হলে → JWT বানিয়ে <b>httpOnly cookie</b>-তে রাখে → <b>200</b></li>
+    <li><b>Frontend</b> role দেখে dashboard খোলে</li>
+    <li>এরপর থেকে প্রতিটা request-এ cookie নিজে থেকেই যায়</li>
+  </ol>
+  <p><b>Bonus:</b> Frontend <code>/api</code> call করে নিজের Vercel domain-এই, আর Next.js <b>rewrites</b> দিয়ে সেটা Render-এ পাঠিয়ে দেয়, তাই cookie একই site-এর থাকে। Socket.IO সরাসরি Render-এ যায়, তাই সেখানে আলাদা একটা <b>২ মিনিটের socket ticket</b> ব্যবহার হয়।</p></div>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে</div>
+  <div class="say">"Passwords are never stored. I keep only a <b>bcrypt hash</b> with cost 10, and at login I compare with <code>bcrypt.compare</code>. A wrong password gives <b>401</b>.<br>
+  On success the server creates a <b>JWT</b> that holds only the user's id and a <b>7-day expiry</b>, signed with a secret key. It goes into an <b>httpOnly cookie</b>, which is also <code>secure</code> and <code>sameSite: lax</code>.<br>
+  I chose a cookie over localStorage because <b>JavaScript cannot read an httpOnly cookie</b>, so an XSS script cannot steal the session, and the browser sends it automatically.<br>
+  On every request, a middleware verifies the token and loads the user. Then it checks the role and the account status: <b>401</b> if not logged in, <b>403</b> if the role is wrong or the user is banned."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>bcrypt hash (কিমা) → JWT (সিল দেওয়া ব্যান্ড) → httpOnly cookie (তালাবদ্ধ পকেট) → middleware (পাহারাদার)।</b></div>
+
+<!-- ================================================================ Q5 -->
+<h1 style="margin-top:14px">প্রশ্ন ৫: ORM (Prisma), আর PostgreSQL বনাম MongoDB</h1>
+<div class="q"><span class="n">Q5</span><span class="score">3 / 10</span>
+  <span class="en">"What is an ORM, and what does Prisma do for you? Why did you choose a relational database like PostgreSQL instead of MongoDB?"</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">"Prisma দিয়ে backend database access করে, আর ORM একটা formula যেটা check করে পাঠায়।"</div></div>
+
+<div class="vs">
+<div class="box wrong"><div class="h">❌ ভুল / বাদ পড়েছে</div>
+  <ul>
+    <li><span class="ok">ঠিক:</span> Prisma দিয়ে backend database access করে।</li>
+    <li><span class="x">"ORM একটা formula, check করে"</span>: ভুল। ORM formula না, আর check করা (validation) <b>Zod</b>-এর কাজ।</li>
+    <li><b>PostgreSQL কেন, MongoDB কেন না</b>: এর উত্তরই আসেনি।</li>
+  </ul></div>
+<div class="box right"><div class="h">✅ সঠিক</div>
+  <ul>
+    <li><b>ORM (Object-Relational Mapping)</b> = code-এর <b>object</b> ↔ database-এর <b>table</b>-এর মাঝে অনুবাদক</li>
+    <li>Raw SQL না লিখে TypeScript-এ লেখা যায়: <code>prisma.listing.findMany(...)</code></li>
+  </ul></div>
+</div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: দোভাষী, আর হিসাবের খাতা</div>
+  <p>Backend কথা বলে TypeScript-এ (ধরো বাংলায়), database বোঝে শুধু SQL (ধরো চাইনিজ)। <b>Prisma হলো দোভাষী।</b></p>
+<pre>
+TypeScript:  prisma.listing.findMany({ where: { status: "OPEN" } })
+SQL:         SELECT * FROM "Listing" WHERE status = 'OPEN';
+</pre>
+<table>
+  <tr><th style="width:24%">Prisma-র কাজ</th><th>গল্পে</th><th style="width:36%">FreshNest-এ</th></tr>
+  <tr><td>১. Schema</td><td>দুজনের মানা <b>অভিধান</b></td><td><code>schema.prisma</code>, <b>22টা model</b></td></tr>
+  <tr><td>২. Migration</td><td>তাক বদলালে <b>লিখিত রেকর্ড</b></td><td>নতুন column / table যোগের রেকর্ড</td></tr>
+  <tr><td>৩. Type-safe client</td><td>দোভাষী ভুল শব্দ ধরে ফেলে</td><td>ভুল field-এর নাম লিখলে আগেই error</td></tr>
+  <tr><td>৪. Transaction</td><td>হয় সব হবে, নয় কোনোটাই না</td><td><code>prisma.$transaction(...)</code></td></tr>
+</table>
+  <p><b>Bonus:</b> Prisma parameter আলাদা করে পাঠায় → <b>SQL injection</b> থেকে রক্ষা। দরকার হলে raw SQL-ও লেখা যায়, যেমন row lock: <code>SELECT ... FOR UPDATE</code>।</p>
+  <p><b>PostgreSQL = সাজানো হিসাবের খাতা:</b> নির্দিষ্ট কলাম, এক পাতা থেকে আরেক পাতার রেফারেন্স, লেখার সময় পাতায় তালা। <b>MongoDB = কাগজের বস্তা:</b> যেমন খুশি লেখা যায়, কিন্তু সম্পর্ক রাখা আর একসাথে কয়েকটা কাগজ নিরাপদে বদলানো কঠিন।</p></div>
+
+<div class="box right"><div class="h">✅ FreshNest-এ কেন PostgreSQL</div>
+  <ol>
+    <li><b>Data সম্পর্কে ভরা:</b> User → Listing → Bid/Offer → Deal → TransportOffer → Vehicle → DeliveryFailure/Review (<b>foreign key, JOIN</b>)</li>
+    <li><b>ভুল সম্পর্ক আটকানো:</b> এমন bid বানানো যায় না যার listing বা dealer নেই</li>
+    <li><b>Unique নিয়ম:</b> একই phone দুইবার না, একই vehicle registration number দুইবার না</li>
+    <li><b>সবচেয়ে বড় কারণ, ACID transaction + row lock:</b> একসাথে দুটো Buy Now → একটাই deal। একই গাড়ি একই সময়ে দুইবার book হবে না।</li>
+    <li><b>Analytics:</b> upazila ধরে হিসাব SQL-এ সহজ</li>
+  </ol></div>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে</div>
+  <div class="say">"An <b>ORM</b>, Object-Relational Mapping, translates between objects in my TypeScript code and tables in the database, so I don't write raw SQL for every query. <b>Prisma</b> gives me a <b>schema file</b> with my 22 models, <b>migrations</b> to change the database safely, a <b>type-safe client</b>, so a wrong field name fails at compile time, and <b>transactions</b>. It also uses parameterised queries against SQL injection.<br>
+  I chose <b>PostgreSQL</b> because FreshNest's data is <b>relational</b>: users, listings, bids, deals and transport offers all point to each other. I need <b>foreign keys</b>, <b>unique constraints</b>, and above all <b>ACID transactions with row locks</b>, so two dealers can never win the same lot and a vehicle is never booked twice. MongoDB suits flexible, unconnected documents, but my data is strongly connected and needs strict consistency."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>ORM = দোভাষী (code ↔ table)। PostgreSQL = সম্পর্ক + transaction + lock। MongoDB = flexible কিন্তু আলগা।</b></div>
+
+<!-- ================================================================ Q6 -->
+<h1 style="margin-top:14px">প্রশ্ন ৬: Race condition (দুজন একসাথে Buy Now চাপলে)</h1>
+<div class="q"><span class="n">Q6</span><span class="score">পড়ে নাও</span>
+  <span class="en">"Two dealers press Buy Now at exactly the same moment. Both requests reach your server together. Step by step, how does your code make sure only one deal is created? What is a race condition?"</span></div>
+
+<div class="box said"><div class="h">তুমি যা বলেছিলে</div>
+  <div class="t">এই প্রশ্নের উত্তর এখনো দেওয়া হয়নি। নিচের পুরো উত্তরটা পড়ে নাও, কারণ marketplace project-এ examiner-রা এটা খুব পছন্দ করে।</div></div>
+
+<div class="box right"><div class="h">✅ Race condition কী?</div>
+  <p>যখন <b>দুটো কাজ একসাথে চলে</b> আর ফলাফল নির্ভর করে <b>কে আগে শেষ করল</b> তার ওপর, তখন ভুল ফল হতে পারে। একে বলে race condition।<br>
+  এখানে সুরক্ষা না থাকলে দুটো request-ই listing-কে <b>"OPEN"</b> দেখত, আর দুজনেই deal পেয়ে যেত। মানে <b>এক লটের দুইটা deal</b>। এটা বড় bug।</p></div>
+
+<div class="box story"><div class="h">🍳 গল্পে বুঝি: ট্রেনের শেষ সিট</div>
+  <p>ট্রেনে আর <b>একটাই সিট</b> বাকি। দুই কাউন্টারে দুজন একসাথে টিকিট চাইল। দুই কাউন্টারই খাতা না দেখে বিক্রি করে দিলে এক সিটের দুইটা টিকিট হয়ে যাবে!<br>
+  সমাধান: সিটের হিসাব থাকে <b>স্টেশন মাস্টারের টেবিলে একটাই খাতায়</b>। যে কাউন্টার আগে খাতা হাতে নেয়, সে লেখে। অন্যজন খাতা ফেরত না আসা পর্যন্ত <b>অপেক্ষা করে</b>। খাতা পেয়ে সে দেখে, "সিট বিক্রি হয়ে গেছে"। <b>এই খাতা হাতে নেওয়াটাই হলো row lock।</b></p></div>
+
+<div class="box right"><div class="h">✅ FreshNest-এর code-এ ধাপে ধাপে (<code>POST /api/market/:id/buy-now</code>)</div>
+<pre>
+prisma.$transaction(async (tx) => {
+  await tx.$queryRaw`SELECT id FROM "Listing" WHERE id = ${id} FOR UPDATE`;  // ← খাতা হাতে নেওয়া (row lock)
+  const l = await tx.listing.findFirst(...);           // নতুন করে পড়া
+  if (l.status !== "OPEN" ...) return 409 "This listing is already closed."
+  await tx.listing.update({ status: "SOLD", remainingKg: 0 });
+  await tx.deal.create({ ... source: "BUY_NOW" });
+});                                                    // commit → lock ছেড়ে দেয়
+</pre>
+<table class="timeline">
+  <tr><th style="width:8%">সময়</th><th><span class="tag a">Dealer A</span></th><th><span class="tag b">Dealer B</span></th></tr>
+  <tr><td>১</td><td>Transaction শুরু → <code>FOR UPDATE</code> → <b>lock পেল</b></td><td>Transaction শুরু → <code>FOR UPDATE</code> → <b>অপেক্ষা</b> (lock A-এর হাতে)</td></tr>
+  <tr><td>২</td><td>Listing পড়ল: OPEN ✔ → <b>SOLD</b> করল → <b>Deal তৈরি</b></td><td>…এখনো অপেক্ষা…</td></tr>
+  <tr><td>৩</td><td><b>Commit</b> → lock ছেড়ে দিল → <b>200 OK</b></td><td>এবার lock পেল</td></tr>
+  <tr><td>৪</td><td></td><td>নতুন করে পড়ল: <b>SOLD</b> → <b>409</b> "already closed" → কিছুই বদলায় না</td></tr>
+  <tr><td>৫</td><td colspan="2">এরপর farmer আর অন্য bidder-রা notification পায়, আর Socket.IO দিয়ে সবার page update হয়</td></tr>
+</table>
+  <ul>
+    <li><b>ACID:</b> <b>A</b>tomicity (হয় সব, নয় কিছুই না) · <b>C</b>onsistency (নিয়ম ভাঙে না) · <b>I</b>solation (একটা transaction আরেকটাকে এলোমেলো করে না) · <b>D</b>urability (commit হলে আর হারায় না)</li>
+    <li>একই lock আছে <b>bid করার সময়</b>, আর ৫ সেকেন্ডের job যখন bidding বন্ধ করে তখনও। তাই শেষ সেকেন্ডের bid আর auto-close কখনো ধাক্কা খায় না।</li>
+    <li>Transport booking-এ <b>Deal row lock</b> করা হয়, তাই একই গাড়ি একই সময়ে দুইবার book হয় না।</li>
+    <li>দুজন admin একসাথে delivery failure approve করতে গেলে <code>updateMany(where status = PENDING)</code> চলে। প্রথমজন পাল্টে দেয়, দ্বিতীয়জনের কাছে আর PENDING থাকে না।</li>
+    <li><b>প্রমাণ:</b> test case <b>TC-08</b> ঠিক এটাই চেক করে। দুজন একসাথে Buy Now চাপে → একটা <b>200</b>, একটা <b>409</b>।</li>
+  </ul></div>
+
+<div class="box model"><div class="h">🎤 বোর্ডে যা বলবে</div>
+  <div class="say">"A <b>race condition</b> happens when two requests run at the same time and the result depends on which finishes first. Without protection, both Buy Now requests could read the listing as OPEN and both create a deal.<br>
+  In FreshNest, Buy Now runs inside a <b>database transaction</b>, and the first thing it does is <b>lock the listing row with <code>SELECT … FOR UPDATE</code></b>. The first request gets the lock, checks the listing is still open, marks it SOLD and creates the deal, then commits. The second request <b>waits at the lock</b>. When it continues, it reads the fresh row, sees SOLD and gets a <b>409</b>. So exactly one deal is created.<br>
+  Bids and the automatic close use the same lock. Test case <b>TC-08</b> checks this: one 200 and one 409."</div></div>
+
+<div class="one">🎯 এক লাইনে: <b>Race condition = একসাথে দুটো কাজ → ভুল ফল। সমাধান = transaction + <code>SELECT … FOR UPDATE</code> (খাতা হাতে নেওয়া) → দ্বিতীয়জন অপেক্ষা করে, তারপর 409 পায়।</b></div>
+
+<!-- ================================================================ cheat sheet -->
+<h1 class="newpage">এক পাতায় সব: defense-এর আগে শেষবার পড়ো</h1>
+<table>
+  <tr><th style="width:22%">প্রশ্ন</th><th>মনে রাখার লাইন</th></tr>
+  <tr><td><b>Tech stack</b></td><td>Next.js + React + TypeScript (Vercel) · Node.js + Express + TypeScript (Render) · PostgreSQL + Prisma (Neon) · Socket.IO · Cloudinary · BulkSMSBD · Capacitor (Android)</td></tr>
+  <tr><td><b>কোনটা কী</b></td><td>TS = language · Node = <b>runtime</b> · React = <b>library</b> · Next.js, Express = <b>framework</b>। Library-কে তুমি ডাকো, framework তোমাকে ডাকে।</td></tr>
+  <tr><td><b>কেন TypeScript দুই দিকে</b></td><td>এক ভাষা → development সহজ। Type check আগেই ভুল ধরে। (<span class="x">"fast" বলবে না</span>)</td></tr>
+  <tr><td><b>Architecture</b></td><td>3-tier: Presentation (Next.js, Vercel) → Application (Express, Render, ৫ সেকেন্ডের job) → Data (PostgreSQL, Neon)। REST (HTTPS, JSON) + Socket.IO live।</td></tr>
+  <tr><td><b>API</b></td><td>দুটো program কথা বলার নিয়ম (মেনু কার্ড)</td></tr>
+  <tr><td><b>REST</b></td><td>URL + HTTP method (GET/POST/PATCH/DELETE) + stateless + JSON/status code (200, 201, 400, 401, 403, 404, 409)</td></tr>
+  <tr><td><b>উদাহরণ</b></td><td><code>POST /api/auth/login</code> → 200 + cookie, বা 401</td></tr>
+  <tr><td><b>Password</b></td><td>bcrypt hash, cost 10 (কিমা মেশিন: ফেরত আনা যায় না)। <code>bcrypt.compare</code> দিয়ে মেলায়।</td></tr>
+  <tr><td><b>Session</b></td><td>JWT (user id + ৭ দিন, গোপন key দিয়ে সই) → httpOnly + secure + sameSite lax cookie</td></tr>
+  <tr><td><b>localStorage কেন না</b></td><td>httpOnly cookie JavaScript পড়তে পারে না → XSS চুরি করতে পারে না</td></tr>
+  <tr><td><b>Middleware</b></td><td>loadUser → requireAuth (401 / banned হলে 403) → requireRole (403)</td></tr>
+  <tr><td><b>ORM / Prisma</b></td><td>দোভাষী (object ↔ table): schema (22 model) · migration · type-safe client · transaction · SQL injection থেকে রক্ষা</td></tr>
+  <tr><td><b>PostgreSQL কেন</b></td><td>Relational data · foreign key · unique · <b>ACID transaction + row lock</b> · analytics। MongoDB = flexible কিন্তু আলগা।</td></tr>
+  <tr><td><b>Race condition</b></td><td>Transaction + <code>SELECT … FOR UPDATE</code> → প্রথমজন deal পায়, দ্বিতীয়জন অপেক্ষা করে তারপর 409। প্রমাণ: TC-08।</td></tr>
+  <tr><td><b>Socket.IO</b></td><td>শুধু live update (নতুন bid, page refresh ছাড়া)। <span class="x">Login-এর কাজ না।</span></td></tr>
+  <tr><td><b>Validation</b></td><td>Zod (input-এর format চেক)। <span class="x">এটা REST বা ORM-এর কাজ না।</span></td></tr>
+</table>
+
+<div class="one">➡️ পরের ধাপ: <b>Mock Viva ২: Software Testing</b> (Vitest, Postman, Selenium, test case, coverage)। প্রস্তুত হলে বলো।</div>
+
+</body>
+</html>

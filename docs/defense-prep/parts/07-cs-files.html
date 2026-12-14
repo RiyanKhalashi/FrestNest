@@ -1,0 +1,178 @@
+<h1><span>9</span>Computer Science-এর মূল ধারণা (FreshNest-এর উদাহরণে)</h1>
+<table>
+  <tr><th style="width:21%">ধারণা</th><th style="width:43%">সহজ মানে</th><th>FreshNest-এ</th></tr>
+  <tr><td>Library বনাম Framework</td><td>Library-কে তুমি ডাকো; framework তোমার code-কে ডাকে (control উল্টো)।</td><td>React, Zod, bcrypt = library। Next.js = framework (কোন file কোন page, সে ঠিক করে)। Express ছোট framework।</td></tr>
+  <tr><td>Compiler বনাম Interpreter</td><td>Compiler পুরো code আগে অনুবাদ করে; interpreter লাইন ধরে চালায়।</td><td>TypeScript compiler (<code>tsc</code>) TS → JS। Node-এর V8 JS চালায় (JIT: interpret + compile দুটোই)।</td></tr>
+  <tr><td>Static বনাম Dynamic typing</td><td>Static: type compile-এ যাচাই। Dynamic: run-এর সময়।</td><td>TS static; JS dynamic। Zod run-time-এ বাইরের data যাচাই করে, কারণ TS-এর type run-এর সময় থাকে না।</td></tr>
+  <tr><td>Sync বনাম Async</td><td>Sync: কাজ শেষ না হলে পরেরটা নয়। Async: অপেক্ষার সময় অন্য কাজ।</td><td>DB query, fetch, SMS সব async; Node এক thread-এ অনেক user সামলায়।</td></tr>
+  <tr><td>Promise, async/await</td><td>Promise = ভবিষ্যতের ফল। <code>await</code> ফল আসা পর্যন্ত function থামায়, thread নয়।</td><td><code>await prisma.bid.create(...)</code>, <code>await api(...)</code>; <code>try/catch</code> দিয়ে error।</td></tr>
+  <tr><td>JSON</td><td>Text-এ data পাঠানোর format (key: value)।</td><td>সব request/response: <code>{ "pricePerKg": 32.5 }</code></td></tr>
+  <tr><td>API বনাম REST</td><td>API = দুই software-এর কথা বলার নিয়ম। REST = HTTP-এ resource (URL) + method দিয়ে API বানানোর style; stateless।</td><td><code>GET /api/deals</code>, <code>POST /api/market/:id/bid</code>। পুরো REST-purist নয়: action-এর জন্য POST endpoint (<code>/pickup</code>, <code>/deliver</code>)।</td></tr>
+  <tr><td>HTTP বনাম HTTPS</td><td>HTTPS = HTTP + TLS encryption।</td><td>Vercel/Render সব HTTPS; cookie <code>secure</code> production-এ।</td></tr>
+  <tr><td>SQL বনাম NoSQL</td><td>SQL: table, fixed schema, join, transaction। NoSQL: document, flexible।</td><td>PostgreSQL (SQL), কারণ data অনেক সম্পর্কযুক্ত আর টাকার হিসাব নির্ভুল লাগে।</td></tr>
+  <tr><td>Monolith বনাম Microservices</td><td>Monolith: এক app-এ সব। Microservices: আলাদা ছোট service।</td><td>Modular monolith: এক Express app, ভেতরে folder ভাগ। ছোট team, সহজ deploy।</td></tr>
+  <tr><td>Scalability</td><td>User বাড়লে system চালাতে পারা।</td><td>Stateless API (state DB-তে), index, transaction lock। বাড়াতে হলে: বেশি instance + Socket.IO Redis adapter + sweeper-কে একটাই worker।</td></tr>
+  <tr><td>Maintainability, Reusability</td><td>সহজে বদলানো; একই code বারবার ব্যবহার।</td><td>rules.ts-এ সব নিয়ম এক জায়গায়; <code>bookTransport</code> দুই জায়গা থেকে ডাকা; <code>Modal</code>, <code>DistrictPicker</code> সব role-এ।</td></tr>
+  <tr><td>Responsive design</td><td>সব screen size-এ ঠিক দেখানো।</td><td>CSS media query: ≤1024px slide-in menu, ≤640px এক column।</td></tr>
+  <tr><td>MVC</td><td>Model (data), View (UI), Controller (request সামলায়)।</td><td>Model = Prisma, View = Next.js, Controller = route handler; এর মাঝে service layer।</td></tr>
+  <tr><td>Git, GitHub</td><td>Git = version control (commit, branch)। GitHub = online repo + Actions।</td><td>Repo GitHub-এ; Render-এর setup <code>render.yaml</code>-এ; GitHub Actions (<code>android.yml</code>) APK বানায়।</td></tr>
+  <tr><td>Client–Server, 3-tier</td><td>Client চায়, server দেয়। Presentation / Application / Data আলাদা।</td><td>Next.js / Express / PostgreSQL।</td></tr>
+  <tr><td>Race condition</td><td>দুইটা কাজ একসাথে একই data বদলালে ভুল ফল।</td><td>দুই dealer একসাথে buy-now। Row lock (<code>FOR UPDATE</code>) একজনকে অপেক্ষা করায়।</td></tr>
+  <tr><td>Idempotent</td><td>একই কাজ দুবার চললেও ফল একই।</td><td>Sweeper আবার চললে <code>if (l.status !== "OPEN") return null</code>, দ্বিতীয় deal হয় না।</td></tr>
+  <tr><td>ACID</td><td>Atomic, Consistent, Isolated, Durable।</td><td>Buy-now: listing SOLD + deal create একসাথে হয়, নয়তো কোনোটাই না।</td></tr>
+  <tr><td>WebSocket বনাম Polling</td><td>Polling: বারবার জিজ্ঞেস। WebSocket: খোলা লাইন, server নিজে খবর দেয়।</td><td>Socket.IO (দরকারে polling-এ নামে)।</td></tr>
+  <tr><td>Hashing বনাম Encryption</td><td>Hash এক দিকের (ফেরত আনা যায় না); encryption চাবি দিয়ে ফেরত আনা যায়।</td><td>Password, reset code = hash। HTTPS = encryption। JWT = signed (encrypted নয়)।</td></tr>
+</table>
+
+<h1><span>10</span>সবচেয়ে জরুরি 20টা file</h1>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">File</th><th>কেন জরুরি</th></tr>
+  <tr><td>1</td><td><code>backend/src/index.ts</code></td><td>App শুরু, middleware ক্রম, router mount, error handler, socket + sweeper চালু</td></tr>
+  <tr><td>2</td><td><code>backend/src/lib/auth.ts</code></td><td>JWT cookie, loadUser, requireAuth/Role/Active/Permission</td></tr>
+  <tr><td>3</td><td><code>backend/src/lib/db.ts</code></td><td>একটাই Prisma client, PostgreSQL adapter</td></tr>
+  <tr><td>4</td><td><code>backend/prisma/schema.prisma</code></td><td>22 table, enum, relation, index (ERD-এর উৎস)</td></tr>
+  <tr><td>5</td><td><code>backend/src/services/rules.ts</code></td><td>Shelf life, scope, deadline, vehicle need, season, visibility</td></tr>
+  <tr><td>6</td><td><code>backend/src/routes/auth.ts</code></td><td>Register, login, logout, me, socket-token, forgot/reset password</td></tr>
+  <tr><td>7</td><td><code>backend/src/routes/listings.ts</code></td><td>Preview, create, edit, withdraw, relist</td></tr>
+  <tr><td>8</td><td><code>backend/src/routes/market.ts</code></td><td>Dealer market, bid, buy-now (transaction + lock)</td></tr>
+  <tr><td>9</td><td><code>backend/src/routes/offers.ts</code></td><td>Own-price offer, counter, accept → deal</td></tr>
+  <tr><td>10</td><td><code>backend/src/services/dealOps.ts</code></td><td><code>bookTransport</code> (code তৈরি, clash withdraw), <code>cancelDeal</code></td></tr>
+  <tr><td>11</td><td><code>backend/src/routes/transport.ts</code></td><td>Transport offer, pickup/deliver code, trip cancel, failure report</td></tr>
+  <tr><td>12</td><td><code>backend/src/services/emergency.ts</code></td><td>Emergency sale: suggest, start, widen, same-vehicle delivery</td></tr>
+  <tr><td>13</td><td><code>backend/src/jobs/sweeper.ts</code></td><td>সময়ভিত্তিক সব কাজ, প্রতি 5 সেকেন্ড</td></tr>
+  <tr><td>14</td><td><code>backend/src/lib/realtime.ts</code></td><td>Socket.IO auth, room, ping function</td></tr>
+  <tr><td>15</td><td><code>backend/src/routes/admin/failures.ts</code></td><td>Failure approve/reject, case lock</td></tr>
+  <tr><td>16</td><td><code>frontend/src/lib/api.ts</code></td><td>সব API call, ApiError, HOME per role</td></tr>
+  <tr><td>17</td><td><code>frontend/src/components/layout/Session.tsx</code></td><td>SessionProvider + useSession (login user)</td></tr>
+  <tr><td>18</td><td><code>frontend/src/components/layout/Shell.tsx</code></td><td>Layout, menu, role guard, providers বসানো</td></tr>
+  <tr><td>19</td><td><code>frontend/src/lib/live.ts</code></td><td>Socket client, useListingLive, useLiveEvent</td></tr>
+  <tr><td>20</td><td><code>frontend/src/app/dealer/market/page.tsx</code> + <code>next.config.ts</code></td><td>Bid/buy-now UI; <code>/api</code> proxy</td></tr>
+</table>
+
+<h2>Snippet 1: login session তৈরি (<code>lib/auth.ts</code>)</h2>
+<pre>export function setSession(res: Response, userId: string) {
+  const token = jwt.sign({ sub: userId }, SECRET, { expiresIn: "7d" });
+  res.cookie(COOKIE, token, { httpOnly: true, sameSite: "lax",
+    secure: process.env.NODE_ENV === "production", maxAge: WEEK, path: "/" });
+}</pre>
+<ul>
+  <li><b>লাইন 2:</b> Token-এর ভেতরে শুধু user id (<code>sub</code>), secret দিয়ে sign, 7 দিন মেয়াদ। Password বা role token-এ নেই।</li>
+  <li><b>লাইন 3–4:</b> Token cookie <code>fn_session</code>-এ। <code>httpOnly</code>: JS পড়তে পারে না। <code>sameSite: "lax"</code>: অন্য site-এর form থেকে যায় না। <code>secure</code>: online-এ শুধু HTTPS।</li>
+</ul>
+
+<h2>Snippet 2: প্রতি request-এ user চেনা (<code>loadUser</code>)</h2>
+<pre>const token = req.cookies?.[COOKIE];
+if (token) {
+  try {
+    const { sub } = jwt.verify(token, SECRET) as { sub: string };  <span class="c">// সই মেলে? মেয়াদ আছে?</span>
+    const user = await prisma.user.findUnique({ where: { id: sub } });  <span class="c">// DB থেকে সর্বশেষ অবস্থা</span>
+    if (user) { /* suspension শেষ হলে ACTIVE করে দেয় */ req.user = user; }
+  } catch { /* ভুল বা মেয়াদোত্তীর্ণ token: signed out ধরা হয় */ }
+}
+next();   <span class="c">// কাউকে আটকায় না; আটকানোর কাজ requireAuth / requireRole-এর</span></pre>
+
+<h2>Snippet 3: role guard (<code>requireRole</code>)</h2>
+<pre>export const requireRole = (...roles: Role[]) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ error: "Please sign in." });
+  if (!roles.includes(req.user.role)) return res.status(403).json({ error: "Not allowed for your role." });
+  next();
+};</pre>
+<p>এটা একটা <b>function যা middleware ফেরত দেয়</b> (higher-order function)। <code>requireRole("FARMER", "DEALER")</code> লিখলে দুই role-ই ঢুকতে পারে। 401 = তুমি কে জানি না; 403 = জানি, কিন্তু অনুমতি নেই।</p>
+
+<h2>Snippet 4: DB connection (<code>lib/db.ts</code>)</h2>
+<pre>import "dotenv/config";                                    <span class="c">// .env থেকে DATABASE_URL</span>
+import { PrismaPg } from "@prisma/adapter-pg";             <span class="c">// pg driver-এর adapter</span>
+import { PrismaClient } from "../generated/prisma/client.js"; <span class="c">// schema থেকে বানানো client</span>
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+export const prisma = new PrismaClient({ adapter });       <span class="c">// পুরো app একটাই client (connection pool)</span></pre>
+
+<h2>Snippet 5: bid route (<code>routes/market.ts</code>), সবচেয়ে জরুরি</h2>
+<pre>marketRouter.post("/:id/bid", requireActive, async (req, res) => {
+  const p = z.object({ pricePerKg: z.coerce.number().positive().max(100000) }).safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: "Enter a valid price per kg." });
+  const r = await prisma.$transaction(async (tx) => {
+    await lock(tx, id);                          <span class="c">// SELECT … FOR UPDATE</span>
+    const l = await tx.listing.findFirst({ where: { AND: [{ id }, visibleTo(me)] }, include: { bids: { orderBy: { pricePerKg: "desc" }, take: 1 } } });
+    if (!l) return { ok: false, status: 404, error: "Listing not found in your area." };
+    if (l.mode !== "BID" || l.status !== "OPEN" || l.bidEndsAt &lt;= new Date()) return { ok: false, status: 409, … };
+    const top = l.bids[0];
+    const min = top ? Number(top.pricePerKg) + Number(l.minIncrement ?? 0.5) : Number(l.pricePerKg);
+    if (price &lt; min) return { ok: false, status: 400, … };
+    if (top &amp;&amp; top.dealerId === me.id) return { ok: false, status: 409, error: "You already have the highest bid." };
+    await tx.bid.create({ data: { listingId: id, dealerId: me.id, pricePerKg: price } });
+    return { ok: true, l, prevTop: top };
+  });
+  …notify(farmer "New bid"), notify(prevTop "You were outbid"), pingListing(id); res.json({ ok: true });
+});</pre>
+<ul>
+  <li><b>2–3:</b> Zod দিয়ে দাম যাচাই (<code>coerce</code> text-কে number বানায়)।</li>
+  <li><b>4–5:</b> Transaction শুরু, listing row lock। একই সময়ে আরেকটা bid এই লাইনে অপেক্ষা করবে।</li>
+  <li><b>6:</b> <code>visibleTo(me)</code> যোগ করে খোঁজা, তাই অন্য এলাকার listing-এ bid করা যায় না (404, “নেই” বলে, যাতে তথ্য ফাঁস না হয়)।</li>
+  <li><b>10:</b> সর্বনিম্ন bid নিয়ম। <b>12:</b> নিজের সাথে নিজে প্রতিযোগিতা আটকানো।</li>
+  <li><b>শেষ লাইন:</b> Notification আর socket ping transaction-এর <b>বাইরে</b>, যাতে lock বেশিক্ষণ ধরে না থাকে।</li>
+</ul>
+
+<h2>Snippet 6: sweeper loop (<code>jobs/sweeper.ts</code>)</h2>
+<pre>setInterval(async () => {
+  if (running) return;          <span class="c">// আগেরটা শেষ না হলে নতুনটা চালায় না</span>
+  running = true;
+  try {
+    await closeBidding(); await expireOffers(); await expireCounters();
+    await transportWindows(); await failures();
+    if (tick++ % 12 === 0) await expireListings();   <span class="c">// প্রায় মিনিটে একবার</span>
+  } catch (e) { console.error("jobs:", e); }
+  finally { running = false; }
+}, 5000);</pre>
+<p><code>closeBidding</code>-এ সর্বোচ্চ bid বাছাই: <code>orderBy: [{ pricePerKg: "desc" }, { createdAt: "asc" }]</code>, মানে সমান দাম হলে <b>আগে যে দিয়েছে</b> সে জেতে।</p>
+
+<h2>Snippet 7: frontend API wrapper (<code>lib/api.ts</code>)</h2>
+<pre>export async function api&lt;T&gt;(path: string, opts: { method?: string; body?: unknown } = {}): Promise&lt;T&gt; {
+  const done = slowWatch();                                        <span class="c">// 4 সেকেন্ড পর "server জাগছে"</span>
+  const res = await fetch("/api" + path, {
+    method: opts.method ?? (opts.body ? "POST" : "GET"),             <span class="c">// body থাকলে POST</span>
+    headers: opts.body ? { "content-type": "application/json" } : undefined,
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+    credentials: "include",                                         <span class="c">// cookie পাঠাও</span>
+  }).finally(done);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(data.error ?? "Something went wrong.", res.status, data.fields);
+  return data as T;                                                 <span class="c">// T = generic type</span>
+}</pre>
+
+<h2>Snippet 8: proxy (<code>next.config.ts</code>) আর Session (<code>Session.tsx</code>)</h2>
+<pre>{ source: "/api/:path*", destination: `${API}/api/:path*` },        <span class="c">// browser ভাবে একই site</span>
+{ source: "/uploads/:path*", destination: `${API}/uploads/:path*` },
+
+const Ctx = createContext&lt;SessionValue | null&gt;(null);
+export function SessionProvider({ children }) {
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [loading, setLoading] = useState(true);
+  const refresh = useCallback(async () => {
+    try { const r = await api("/auth/me"); setUser(r.user); setUnread(r.unread); }
+    catch { setUser(null); } finally { setLoading(false); }
+  }, []);
+  useEffect(() => { refresh(); }, [refresh]);                        <span class="c">// প্রথমবার খুললেই একবার</span>
+  return &lt;Ctx.Provider value={{ user, unread, loading, refresh, setUser }}&gt;{children}&lt;/Ctx.Provider&gt;;
+}</pre>
+
+<h2>Snippet 9: frontend role guard (<code>Shell.tsx</code>) আর live hook (<code>live.ts</code>)</h2>
+<pre>useEffect(() => {
+  if (loading) return;                                                <span class="c">// /auth/me-র উত্তরের অপেক্ষা</span>
+  if (!user) router.replace("/login?next=" + encodeURIComponent(path)); <span class="c">// login-এর পরে এখানেই ফেরে</span>
+  else if (user.role !== role) router.replace(HOME[user.role]);       <span class="c">// ভুল role → নিজের home</span>
+}, …);
+
+export function useListingLive(listingIds, fn) {
+  useEffect(() => {
+    const s = getSocket();
+    const watch = () => ids.forEach((id) => s.emit("watch", id));     <span class="c">// room listing:ID-এ ঢোকা</span>
+    watch(); s.on("connect", watch);                                  <span class="c">// reconnect হলে আবার</span>
+    const on = (m) => { if (ids.includes(m.id)) ref.current(m.id); }; <span class="c">// "বদলেছে" → re-fetch</span>
+    s.on("listing", on);
+    return () => { s.off("listing", on); … s.emit("unwatch", id); };  <span class="c">// cleanup: memory leak নয়</span>
+  }, [key]);
+}</pre>
+<h2>Snippet 10: server-এর ping (<code>lib/realtime.ts</code>)</h2>
+<pre>export function pingListing(id, kind = "changed") { io?.to("listing:" + id).emit("listing", { id, kind }); }
+export function pingUser(userId, event, data = {}) { io?.to("user:" + userId).emit(event, data); }
+export function pingMarket() { io?.emit("market"); }       <span class="c">// সবাইকে: market বদলেছে</span></pre>

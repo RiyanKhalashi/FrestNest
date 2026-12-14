@@ -1,0 +1,24 @@
+<mxfile host="FreshNest report">
+<diagram id="Transport booking 3" name="Transport booking 3">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ltp" value="Transport Provider" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="530" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="285" y="18" width="160" height="530" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="660" y="18" width="160" height="530" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1015" y="18" width="160" height="530" as="geometry"/></mxCell>
+<mxCell id="ld" value="Dealer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1268" y="18" width="34" height="530" as="geometry"/></mxCell>
+<mxCell id="f0" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=26;fontSize=17;fillColor=none;" vertex="1" parent="1"><mxGeometry x="8" y="150" width="1359" height="358" as="geometry"/></mxCell>
+<mxCell id="c1" value="[send one counter-price]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="70" y="153" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c2" value="Lower price" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1285" y="206" as="sourcePoint"/><mxPoint x="365" y="206" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="POST .../transport/:offerId/counter" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="248" as="sourcePoint"/><mxPoint x="740" y="248" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="Counter waits 2 hours, notify" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="740" y="290" as="sourcePoint"/><mxPoint x="1095" y="290" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c5" value="Accept the counter" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="90" y="332" as="sourcePoint"/><mxPoint x="365" y="332" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c6" value="POST /offers/:id/counter/accept" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="365" y="374" as="sourcePoint"/><mxPoint x="740" y="374" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c7" value="Book at counter price, make codes" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="740" y="416" as="sourcePoint"/><mxPoint x="1095" y="416" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c8" value="Transport confirmed" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="740" y="458" as="sourcePoint"/><mxPoint x="365" y="458" as="targetPoint"/></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

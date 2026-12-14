@@ -1,0 +1,112 @@
+<h1><span>2</span>প্রতিটা Technology: কী, কেন, কীভাবে, কোথায়</h1>
+<p>প্রতিটা card-এ ছয়টা প্রশ্নের উত্তর: <i style="color:#b55514;font-style:normal;font-weight:600">কী</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কেন</i> (কোন সমস্যা সমাধান করে) · <i style="color:#b55514;font-style:normal;font-weight:600">কীভাবে</i> · <i style="color:#b55514;font-style:normal;font-weight:600">বিকল্প বনাম</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কোথায়</i> · <i style="color:#b55514;font-style:normal;font-weight:600">কার সাথে কথা বলে</i>।</p>
+
+<div class="grid2">
+<div class="card"><div class="t">TypeScript <small>দুই দিকেই</small></div>
+<div><i>কী:</i> JavaScript + type। Code চালানোর আগে compile হয়ে JS হয়।</div>
+<div><i>কেন:</i> ভুল type (যেমন number-এর জায়গায় string) run করার আগেই ধরা পড়ে। Frontend আর backend একই ভাষা।</div>
+<div><i>কীভাবে:</i> <code>tsc</code>/Next.js type check করে, তারপর type মুছে সাধারণ JS বানায়।</div>
+<div><i>বিকল্প বনাম:</i> শুধু JS-এ বড় project-এ ভুল দেরিতে ধরা পড়ে।</div>
+<div><i>কোথায়:</i> <code>backend/src/**/*.ts</code>, <code>frontend/src/**/*.tsx</code>। Prisma DB থেকে type বানিয়ে দেয়।</div></div>
+
+<div class="card"><div class="t">Node.js <small>runtime</small></div>
+<div><i>কী:</i> Browser-এর বাইরে JavaScript চালানোর runtime (V8 engine)।</div>
+<div><i>কেন:</i> Server-এও JS/TS, তাই এক ভাষায় পুরো stack।</div>
+<div><i>কীভাবে:</i> Single thread + <b>event loop</b>। DB বা network-এর কাজ async; অপেক্ষার সময় অন্য request সামলায়।</div>
+<div><i>বিকল্প বনাম:</i> PHP/Java/Python-ও হতো; Node-এ Socket.IO আর JSON API সহজ।</div>
+<div><i>কোথায়:</i> backend চলে Node 22-এ; Render-এ <code>node dist/index.js</code>।</div></div>
+
+<div class="card"><div class="t">Express 5 <small>backend framework</small></div>
+<div><i>কী:</i> Node-এর জন্য ছোট web framework: routing + middleware।</div>
+<div><i>কেন:</i> URL অনুযায়ী handler, আর মাঝখানে middleware (auth, JSON parse) সহজে বসানো যায়।</div>
+<div><i>কীভাবে:</i> Request একটা middleware chain দিয়ে যায়, শেষে route handler <code>res.json()</code> পাঠায়। Express 5 async error নিজেই error handler-এ পাঠায়।</div>
+<div><i>বিকল্প বনাম:</i> NestJS ভারী; Express সহজ আর পরিচিত।</div>
+<div><i>কোথায়:</i> <code>backend/src/index.ts</code>, <code>routes/*.ts</code>।</div>
+<div><i>কথা বলে:</i> Frontend-এর সাথে JSON over HTTP; DB-র সাথে Prisma দিয়ে।</div></div>
+
+<div class="card"><div class="t">Next.js 16 + React 19 <small>frontend</small></div>
+<div><i>কী:</i> React = UI component বানানোর library। Next.js = React-এর উপরে framework (routing, build, server)।</div>
+<div><i>কেন:</i> Component বারবার ব্যবহার করা যায়; state বদলালে UI নিজে update হয়।</div>
+<div><i>কীভাবে:</i> <code>app/</code> folder-এর <code>page.tsx</code> = একটা page। Dashboard page-গুলো <code>"use client"</code>, মানে browser-এ চলে।</div>
+<div><i>বিকল্প বনাম:</i> React + Vite-এ routing আর proxy আলাদা করে লাগাতে হতো।</div>
+<div><i>কোথায়:</i> <code>frontend/src/app</code>, <code>components</code>, <code>lib</code>। <code>next.config.ts</code> <code>/api/*</code>-কে backend-এ পাঠায়।</div></div>
+
+<div class="card"><div class="t">PostgreSQL <small>database</small></div>
+<div><i>কী:</i> Open-source relational database (SQL, table, row)।</div>
+<div><i>কেন:</i> Deal, bid, টাকা: এগুলোতে নির্ভুলতা লাগে। ACID transaction, foreign key, row lock আছে।</div>
+<div><i>কীভাবে:</i> Data table-এ; relation foreign key দিয়ে; একসাথে কয়েকটা কাজ transaction-এ।</div>
+<div><i>বিকল্প বনাম:</i> MongoDB-তে এত relation আর lock সামলানো কঠিন। MySQL-ও চলত; Postgres-এর array, enum আর Neon-এর free hosting সুবিধা।</div>
+<div><i>কোথায়:</i> local PostgreSQL 18; online Neon (Singapore)।</div></div>
+
+<div class="card"><div class="t">Prisma 7 <small>ORM</small></div>
+<div><i>কী:</i> Object-Relational Mapper। TS code দিয়ে DB-তে query।</div>
+<div><i>কেন:</i> Raw SQL কম লিখতে হয়; type-safe; schema থেকে migration বানায়।</div>
+<div><i>কীভাবে:</i> <code>prisma/schema.prisma</code>-এ model লিখি → <code>prisma migrate</code> table বানায় → <code>prisma generate</code> client বানায়। <code>@prisma/adapter-pg</code> দিয়ে <code>pg</code> driver-এ connect।</div>
+<div><i>বিকল্প বনাম:</i> Sequelize/TypeORM-এর চেয়ে type বেশি নির্ভুল।</div>
+<div><i>কোথায়:</i> <code>lib/db.ts</code> (একটাই <code>prisma</code> client), সব route/service।</div></div>
+
+<div class="card"><div class="t">Zod <small>validation</small></div>
+<div><i>কী:</i> Data-র shape আর নিয়ম লিখে যাচাই করার library।</div>
+<div><i>কেন:</i> Browser থেকে আসা data বিশ্বাস করা যায় না; server-এ যাচাই লাগবেই।</div>
+<div><i>কীভাবে:</i> <code>schema.safeParse(req.body)</code>; ভুল হলে <code>400</code> + কোন field-এ কী ভুল (<code>fields</code>)।</div>
+<div><i>কোথায়:</i> প্রায় সব route: register (password কমপক্ষে 8), bid (<code>pricePerKg</code>), failure report।</div></div>
+
+<div class="card"><div class="t">bcryptjs <small>password hashing</small></div>
+<div><i>কী:</i> Password-কে এক-দিকের hash বানায়, salt সহ।</div>
+<div><i>কেন:</i> DB চুরি হলেও আসল password পাওয়া যাবে না।</div>
+<div><i>কীভাবে:</i> <code>bcrypt.hash(pw, 10)</code> (cost 10); login-এ <code>bcrypt.compare()</code>। ইচ্ছা করে ধীর, তাই brute force কঠিন।</div>
+<div><i>কোথায়:</i> <code>routes/auth.ts</code> (register, login, reset)।</div></div>
+
+<div class="card"><div class="t">JWT + cookie-parser <small>session</small></div>
+<div><i>কী:</i> JSON Web Token: signed token, ভেতরে user id।</div>
+<div><i>কেন:</i> Server-এ session table ছাড়াই কে login করা আছে বোঝা যায়।</div>
+<div><i>কীভাবে:</i> Login-এ <code>JWT_SECRET</code> দিয়ে sign, 7 দিন মেয়াদ, cookie <code>fn_session</code> (httpOnly, sameSite lax, production-এ secure)। প্রতি request-এ <code>loadUser</code> verify করে DB থেকে user আনে।</div>
+<div><i>কোথায়:</i> <code>lib/auth.ts</code>।</div></div>
+
+<div class="card"><div class="t">Socket.IO <small>realtime</small></div>
+<div><i>কী:</i> WebSocket-এর উপর library: server নিজে থেকে browser-কে খবর পাঠাতে পারে।</div>
+<div><i>কেন:</i> Bidding-এ নতুন bid সাথে সাথে দেখানো; বারবার refresh লাগে না।</div>
+<div><i>কীভাবে:</i> User ঢোকে room <code>user:&lt;id&gt;</code>-এ, listing দেখলে <code>listing:&lt;id&gt;</code>-এ। Server শুধু বলে “বদলেছে”; page আবার API থেকে data আনে (permission check সহ)।</div>
+<div><i>কোথায়:</i> <code>backend/src/lib/realtime.ts</code>, <code>frontend/src/lib/live.ts</code>।</div></div>
+
+<div class="card"><div class="t">Sweeper <small>background job</small></div>
+<div><i>কী:</i> API process-এর ভেতরে একটা <code>setInterval</code>, প্রতি কয়েক সেকেন্ডে চলে।</div>
+<div><i>কেন:</i> সময় শেষ হলে নিজে থেকে কাজ: bidding বন্ধ করে deal বানানো, offer expire, transport window শেষ, failure escalate।</div>
+<div><i>কীভাবে:</i> <code>running</code> flag দিয়ে একটার উপর আরেকটা চলে না। প্রতিটা step idempotent আর row lock সহ।</div>
+<div><i>কোথায়:</i> <code>backend/src/jobs/sweeper.ts</code>।</div></div>
+
+<div class="card"><div class="t">Multer + Cloudinary <small>file upload</small></div>
+<div><i>কী:</i> Multer = <code>multipart/form-data</code> (ছবি/ফাইল) পড়ে। Cloudinary = online file storage।</div>
+<div><i>কেন:</i> Listing ছবি, NID, লাইসেন্স, failure-এর প্রমাণ ছবি। Render-এর disk স্থায়ী নয়, তাই cloud-এ রাখা।</div>
+<div><i>কীভাবে:</i> Multer size (5 MB) আর type যাচাই করে; <code>CLOUDINARY_URL</code> থাকলে Cloudinary-তে, না থাকলে local <code>uploads/</code>। NID-এর মতো private file শুধু মালিক/admin দেখতে পায়।</div>
+<div><i>কোথায়:</i> <code>lib/uploads.ts</code>।</div></div>
+
+<div class="card"><div class="t">BulkSMSBD <small>SMS</small></div>
+<div><i>কী:</i> বাংলাদেশি SMS gateway (HTTP API)।</div>
+<div><i>কেন:</i> Password ভুলে গেলে reset code; pickup/delivery code SMS-এ।</div>
+<div><i>কীভাবে:</i> <code>services/sms.ts</code> <code>fetch</code> দিয়ে API ডাকে। <code>SMS_MODE=live</code> না হলে আসল SMS যায় না, শুধু log হয়। <code>SMS_ALLOW</code> দিয়ে কোন নম্বরে যাবে সীমা।</div>
+<div><i>কোথায়:</i> <code>services/sms.ts</code>, <code>dealSms.ts</code>, <code>routes/auth.ts</code>।</div></div>
+
+<div class="card"><div class="t">CORS + dotenv <small>config ও নিরাপত্তা</small></div>
+<div><i>CORS:</i> কোন website API ডাকতে পারবে, সেই তালিকা (<code>WEB_ORIGIN</code>), cookie সহ (<code>credentials: true</code>)।</div>
+<div><i>dotenv:</i> <code>.env</code> file থেকে secret (DB URL, JWT secret, API key) <code>process.env</code>-এ আনে। <code>.env</code> git-এ যায় না।</div>
+<div><i>কোথায়:</i> <code>index.ts</code> (cors), পুরো backend (<code>process.env</code>)।</div></div>
+
+<div class="card"><div class="t">Testing: Vitest, Postman, Selenium</div>
+<div><i>Vitest:</i> unit test (rules যেমন deadline, units) + API test (আলাদা test DB-তে)।</div>
+<div><i>Postman/Newman:</i> API-তে request পাঠিয়ে status আর body যাচাই (42 request, 119 assertion)।</div>
+<div><i>Selenium:</i> আসল browser চালিয়ে পুরো flow (register, listing, bid, transport…)।</div>
+<div><i>কেন তিনটা:</i> ছোট logic, API contract আর user-এর চোখে পুরো flow, তিন স্তরে যাচাই।</div></div>
+
+<div class="card"><div class="t">Deployment</div>
+<div><i>Vercel:</i> Next.js frontend (freshnest-bd.vercel.app)।</div>
+<div><i>Render:</i> Express API + Socket.IO + sweeper (free tier ঘুমায়, তাই প্রথম request ধীর; frontend 4 সেকেন্ড পর “server জাগছে” notice দেখায়)।</div>
+<div><i>Neon:</i> managed PostgreSQL। <i>Cloudinary:</i> ছবি।</div>
+<div><i>GitHub Actions + Capacitor:</i> live site-কে wrap করে Android APK বানায়।</div></div>
+
+<div class="card"><div class="t">CSS ও UI</div>
+<div><i>কী:</i> নিজের লেখা plain CSS (<code>base.css</code>), Plus Jakarta Sans, IBM Plex Mono, বাংলার জন্য Hind Siliguri font।</div>
+<div><i>কেন:</i> Tailwind বা UI library ছাড়াই নিজের design; bundle ছোট।</div>
+<div><i>Responsive:</i> media query: ≤1024px-এ menu পাশ থেকে আসে, ≤640px-এ এক column।</div>
+<div><i>বাংলা:</i> <code>Translator.tsx</code> + <code>bn.ts</code> dictionary; English | বাংলা switch।</div></div>
+</div>

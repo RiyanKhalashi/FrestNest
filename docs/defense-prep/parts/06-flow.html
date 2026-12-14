@@ -1,0 +1,75 @@
+<h1><span>8</span>Business Workflow (শুরু থেকে শেষ)</h1>
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>1. Register</b>Farmer সাথে সাথে ACTIVE; Dealer/Transporter NID/লাইসেন্স দিয়ে PENDING</div><div class="arh">→</div>
+    <div class="bx"><b>2. Verify</b>Admin (VERIFY) approve / re-upload / reject</div><div class="arh">→</div>
+    <div class="bx"><b>3. Listing</b>Product, পরিমাণ, unit, harvest date → system shelf life, storage, scope, deadline suggest করে</div><div class="arh">→</div>
+    <div class="bx"><b>4. Market</b>Scope অনুযায়ী যে dealer দেখতে পায় সে bid / buy now / offer দেয়</div>
+  </div>
+  <div class="ar">↓</div>
+  <div class="lane">
+    <div class="bx"><b>8. Deliver</b>Dealer-এর delivery code → COMPLETED → rating</div><div class="arh">←</div>
+    <div class="bx"><b>7. Pickup</b>Farmer-এর pickup code → IN_TRANSIT; dealer SMS-এ delivery code পায়</div><div class="arh">←</div>
+    <div class="bx"><b>6. Transport</b>12 ঘণ্টা window-এ transporter-রা গাড়িসহ offer → dealer বাছে বা counter দেয় → TRANSPORT_CONFIRMED</div><div class="arh">←</div>
+    <div class="bx"><b>5. Deal</b>Bidding শেষে সর্বোচ্চ bid / buy now / accepted offer → AWAITING_TRANSPORT</div>
+  </div>
+</div>
+
+<h2>ধাপগুলো code-সহ</h2>
+<table>
+  <tr><th style="width:17%">ধাপ</th><th>কী হয়</th><th style="width:27%">API / file</th></tr>
+  <tr><td>Listing তৈরি</td><td>Farmer product বাছে (dropdown) বা নিজের নাম দেয়। Unit kg/mon/ton, ভেতরে kg-তে রাখা। টাইপ করার সময় <b>preview</b> আসে: shelf life, storage, suggested scope, bidding-এর সর্বনিম্ন/নিরাপদ/প্রস্তাবিত শেষ সময়। Mode: <b>BID</b> (base price, min increment, ইচ্ছা হলে buy-now price) বা <b>OWN</b> (নিজের দাম)।</td><td><code>POST /api/listings/preview</code>, <code>POST /api/listings</code>; <code>services/rules.ts</code></td></tr>
+  <tr><td>দেখা যাবে কারা</td><td><b>Scope:</b> UPAZILA (নিজের উপজেলা), DISTRICT (জেলা), NATION (সারা দেশ)। Farmer চাইলে নির্দিষ্ট জেলা/উপজেলা যোগ করতে পারে। <code>visibleTo(dealer)</code> এই নিয়ম দিয়ে query বানায়।</td><td><code>GET /api/market</code></td></tr>
+  <tr><td>Bidding</td><td>পুরো lot এক দামে। প্রতি bid আগের চেয়ে কমপক্ষে ৳0.50/kg বেশি। Buy-now দামে কিনলে সাথে সাথে deal। সময় শেষে sweeper সর্বোচ্চ bid থেকে deal বানায়, bid না থাকলে NO_SALE (farmer relist করতে পারে)।</td><td><code>POST /market/:id/bid</code>, <code>/buy-now</code>; <code>jobs/sweeper.ts</code></td></tr>
+  <tr><td>Own price + offer</td><td>Dealer পরিমাণ আর দাম দিয়ে offer করে; farmer accept / counter / reject। Accept হলে সেই পরিমাণের deal (<code>source: OFFER</code>), বাকি পরিমাণ বিক্রির জন্য থাকে।</td><td><code>routes/offers.ts</code></td></tr>
+  <tr><td>Transport offer</td><td>Deal হলে <b>12 ঘণ্টার window</b>। কাছের transporter-রা নিজের verified গাড়ি দিয়ে offer দেয় (দাম, pickup সময়, deliver-by)। গাড়ির facility পণ্যের দরকারের সমান বা ভালো হতে হবে, capacity যথেষ্ট হতে হবে।</td><td><code>POST /api/transport/deals/:id/offers</code></td></tr>
+  <tr><td>Dealer বাছাই</td><td>Dealer একটা offer accept করে; অথবা শুধু দামে <b>একবার counter</b> দেয়, transporter 2 ঘণ্টার মধ্যে accept করলে সেটাই booked। Booking transaction-এ: বাকি offer NOT_CHOSEN, একই গাড়ির সময় মেলে এমন অন্য offer WITHDRAWN, দুটো আলাদা 4 অঙ্কের code তৈরি। Window শেষে offer না থাকলে dealer একবার বাড়াতে পারে।</td><td><code>POST /deals/:id/transport/:offerId/accept</code>; <code>services/dealOps.ts → bookTransport</code></td></tr>
+  <tr><td>Pickup</td><td>মাল তোলার পর farmer driver-কে pickup code বলে; driver app-এ লেখে → IN_TRANSIT। 5 বার ভুলে 429।</td><td><code>POST /transport/trips/:id/pickup</code></td></tr>
+  <tr><td>Delivery</td><td>Dealer মাল দেখে delivery code দেয় → COMPLETED; farmer SMS পায়। তারপর সবাই সবাইকে rating দেয়।</td><td><code>POST /transport/trips/:id/deliver</code>, <code>/deals/:id/review</code></td></tr>
+  <tr><td>Cancel, report</td><td>Cancel-এ কারণ লাগে; transport ঠিক হওয়ার পর cancel-এ admin approval। Report = কারণ dropdown, deal-এর সাথে নিজে যুক্ত, ঐচ্ছিক মন্তব্য/ছবি; admin দেখে warning/suspend করে।</td><td><code>/deals/:id/cancel</code>, <code>routes/reports.ts</code></td></tr>
+</table>
+
+<h2>“Freshness calculation”: shelf life থেকে deadline (<code>rules.ts → deadlineWindow</code>)</h2>
+<p>Bidding কখন শেষ হতে পারবে, সেটা system হিসাব করে, যাতে dealer-এর হাতে পৌঁছানোর পরও পণ্যের <b>40% shelf life বাকি</b> থাকে (dealer আবার বিক্রি করতে পারবে)।</p>
+<pre><span class="c">// সর্বনিম্ন: এখন থেকে 12 ঘণ্টা (upazila/district) বা 24 ঘণ্টা (nationwide)</span>
+min        = now + minH
+<span class="c">// সবচেয়ে দেরি: harvest + shelf × (1 − 40%) − (transport window 12h + যাত্রার সময়)</span>
+latestSafe = harvest + shelfDays × (1 − 0.40) − (12h + TRAVEL[scope])     <span class="c">// TRAVEL: UPAZILA 3h, DISTRICT 6h, NATION 24h</span>
+recommended ≈ harvest − 1 দিন (তবে min আর latestSafe-এর ভেতরে, 15 মিনিটে গোল)
+expiresAt  = harvest + shelfDays
+tooShort   = latestSafe &lt; min        <span class="c">// তাহলে farmer-কে বলে: scope ছোট করো বা own price-এ বেচো</span></pre>
+<div class="ok"><b>উদাহরণ (মুখে বলার জন্য):</b> Shelf life 10 দিন, harvest 10 Dec সকাল 6টা, scope DISTRICT। ব্যবহারযোগ্য = 10 × 0.6 = 6 দিন = 144 ঘণ্টা। তা থেকে 12 + 6 = 18 ঘণ্টা বাদ → harvest + 126 ঘণ্টা = <b>15 Dec দুপুর 12টা</b> পর্যন্ত bidding চলতে পারে। আর এখন যদি 9 Dec রাত 8টা হয়, তবে সর্বনিম্ন শেষ সময় 10 Dec সকাল 8টা।</div>
+
+<h2>Storage আর vehicle recommendation (<code>productInfo</code>, <code>tripNeed</code>, <code>seasonTag</code>)</h2>
+<ul>
+  <li>প্রতিটা Product-এ shelf life আর storage (NORMAL / VENTILATED / REFRIGERATED) রাখা; farmer নিজের পণ্য দিলে নিজে দেয়।</li>
+  <li><b>Scope suggest:</b> shelf &gt; 14 দিন আর NORMAL → NATION; shelf ≤ 2 দিন → UPAZILA; বাকি → DISTRICT।</li>
+  <li><b>Vehicle:</b> উপজেলা/জেলার ভেতরে NORMAL গাড়িই যথেষ্ট; দূরের (nationwide) যাত্রায় product-এর দরকারি গাড়ি। যেমন টমেটো কাছে NORMAL, দূরে VENTILATED। Farmer ভালো গাড়ি চাইতে পারে, খারাপ নয়। Rank: NORMAL 0 &lt; VENTILATED 1 &lt; REFRIGERATED 2।</li>
+  <li><b>Season:</b> শীত (Nov–Feb), গ্রীষ্ম (Mar–May), বর্ষা (Jun–Oct), admin বদলাতে পারে। NORMAL গাড়ির offer-এ tag: ঝুঁকির মৌসুমে <b>WEATHER_RISK</b>, ভালো আবহাওয়ায় <b>COST_SAVING</b>। শুধু সতর্ক করে, কখনো আটকায় না।</li>
+</ul>
+
+<h1><span>8b</span>Delivery Failure Workflow (রাস্তায় গাড়ি আটকে গেলে)</h1>
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>1. Driver report</b>Reason, অবস্থান (upazila), অবস্থা, ব্যবহারযোগ্য kg, গাড়ি চলতে পারে কি না, প্রমাণ ছবি</div><div class="arh">→</div>
+    <div class="bx"><b>2. Admin</b>(DEALS permission) approve / reject; 30 মিনিটে সাড়া না দিলে urgent alert</div><div class="arh">→</div>
+    <div class="bx"><b>3. Farmer</b>Emergency sale: সময় আর দাম কতটা কমবে (system suggest করে) বা “auto”</div>
+  </div>
+  <div class="ar">↓</div>
+  <div class="lane">
+    <div class="bx"><b>6. Delivery</b>গাড়ি চললে <b>একই গাড়ি</b> নতুন dealer-কে দেয়; না চললে local transport, পুরনো driver pickup code-এ হাতবদল</div><div class="arh">←</div>
+    <div class="bx"><b>5. Deal</b>সময় শেষে সর্বোচ্চ bid → <code>EMERGENCY</code> deal (sweeper)</div><div class="arh">←</div>
+    <div class="bx"><b>4. ছড়ানো</b>Tier 1: আটকে যাওয়া উপজেলা → Tier 2: পুরো জেলা → Tier 3: জেলা + প্রতিবেশী জেলা (1 ঘণ্টা bid না এলে)</div>
+  </div>
+</div>
+<table>
+  <tr><th style="width:15%">ধাপ</th><th style="width:25%">Frontend</th><th style="width:25%">Backend / API</th><th>Database</th></tr>
+  <tr><td>Report</td><td>Transporter → Trips → “Report failure” form (ছবি সহ)</td><td><code>POST /api/transport/trips/:id/failure</code>: Zod, শুধু IN_TRANSIT হলে, ছবি বাধ্যতামূলক, usableKg ≤ deal-এর kg; DEALS admin-দের notify</td><td><code>DeliveryFailure</code> নতুন row (PENDING); <code>Deal.status = FAILURE_REQUESTED</code></td></tr>
+  <tr><td>Escalate</td><td>Admin bell-এ urgent</td><td>Sweeper <code>failures()</code>: 30 মিনিট PENDING থাকলে alert</td><td><code>escalatedAt</code> set</td></tr>
+  <tr><td>Approve</td><td>Admin → Failures page</td><td><code>POST /api/admin/failures/:id/approve</code>: 15 মিনিটের case lock, <code>updateMany where status PENDING</code> (দুই admin একসাথে করলে একজনই পারে), farmer-কে suggestion সহ notify</td><td>Failure APPROVED, <code>Deal.status = FAILED</code>, <code>AdminLog</code>-এ লেখা</td></tr>
+  <tr><td>Sale শুরু</td><td>Farmer → Sales → emergency box</td><td><code>POST /api/emergency/deal/:dealId/start</code> → <code>startEmergency()</code>; বা <code>/auto</code>: 30 মিনিট পর sweeper নিজে শুরু করে</td><td>নতুন <code>Listing</code>: <code>isEmergency</code>, <code>tier 1</code>, <code>failureId</code>, quantity = usableKg, দাম = আগের দাম × (1 − drop%)</td></tr>
+  <tr><td>Suggestion</td><td>Box-এ দেখায়</td><td><code>suggest()</code>: shelf বাকি ≤1 দিন → 1 ঘণ্টা, 35% কম; ≤2 দিন → 3 ঘণ্টা, 25%; ≤4 দিন → 6 ঘণ্টা, 15%; বেশি → 12 ঘণ্টা, 10%</td><td>—</td></tr>
+  <tr><td>Widen</td><td>Farmer “widen” চাপতে পারে</td><td><code>widen()</code>; sweeper 1 ঘণ্টা bid না এলে নিজে</td><td><code>tier</code>, <code>scope</code>, <code>targetDistricts</code> update</td></tr>
+  <tr><td>Bid আর deal</td><td>Dealer Market-এ “Emergency” লেখা listing</td><td>সাধারণ bid route; সময় শেষে sweeper deal বানায় আর <code>setupEmergencyDelivery()</code></td><td><code>Deal</code> (<code>source EMERGENCY</code>); গাড়ি চললে নতুন <code>TransportOffer</code> (দাম 0) আর deal সরাসরি IN_TRANSIT</td></tr>
+</table>
+<div class="note"><b>মনে রাখবে:</b> Farmer নতুন deal বানায় না, dealer “offer” দেয় না; dealer-রা <b>bid</b> করে আর সর্বোচ্চ bid নিজে থেকেই deal হয়। আগের deal <code>FAILED</code> থাকে, নতুন deal আলাদা।</div>

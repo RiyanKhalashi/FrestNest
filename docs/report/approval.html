@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approval</title>
+<style>
+  /* The department's approval page (defense 13-12-2026), filled in and aligned. A4, 1-inch margins, Times New Roman like the report. */
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 25.4mm;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 { margin: 0 0 6mm; text-align: center; font-size: 12pt; font-weight: 700; }
+  .intro { margin: 0; text-align: justify; line-height: 1.5; }
+  h2 { margin: 9mm 0 0; text-align: center; font-size: 12pt; font-weight: 700; }
+  .board {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .examiner {
+    display: grid;
+    grid-template-columns: 1fr 46mm;
+    padding-top: 9mm; /* room to sign above the line */
+    align-items: start;
+  }
+  .sign {
+    width: 92mm;
+    border-top: 1pt dashed #000;
+    padding-top: 1.6mm;
+    line-height: 1.25;
+  }
+  .sign b { display: block; }
+  .role { font-weight: 700; margin-top: -2.4mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>APPROVAL</h1>
+  <p class="intro">This thesis titled on “<b>FreshNest: An Online Agricultural Marketplace Connecting Farmers, Dealers and Transport Providers in Bangladesh</b>”, submitted by <b>Riyan Khalashi (ID: 0242310005341014)</b> to the Department of Software Engineering, Daffodil International University has been accepted as satisfactory for the partial fulfillment of the requirements for the degree of Bachelor of Science in Software Engineering and approval as to its style and contents.</p>
+
+  <h2>BOARD OF EXAMINERS</h2>
+
+  <div class="board">
+    <div class="examiner">
+      <div class="sign"><b>Dr. Md. Abdul Kader</b><b>Associate Professor</b>Department of Software Engineering<br>Faculty of Science and Information Technology<br>Daffodil International University</div>
+      <div class="role">Chairman</div>
+    </div>
+    <div class="examiner">
+      <div class="sign"><b>Tapushe Rabaya Toma</b><b>Assistant Professor</b>Department of Software Engineering<br>Faculty of Science and Information Technology<br>Daffodil International University</div>
+      <div class="role">Internal Examiner 1</div>
+    </div>
+    <div class="examiner">
+      <div class="sign"><b>Khalid Been Md. Badruzzaman Biplob</b><b>Lecturer (Senior Scale)</b>Department of Software Engineering<br>Faculty of Science and Information Technology<br>Daffodil International University</div>
+      <div class="role">Internal Examiner 2</div>
+    </div>
+    <div class="examiner">
+      <div class="sign"><b>Musabbir Hasan Sammak</b><b>Lecturer (Senior Scale)</b>Department of Software Engineering<br>Faculty of Science and Information Technology<br>Daffodil International University</div>
+      <div class="role">Internal Examiner 3</div>
+    </div>
+    <div class="examiner">
+      <div class="sign"><b>Md. Sharif Muktadir</b><b>Managing Director</b>Vendy Ltd.</div>
+      <div class="role">External Examiner</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

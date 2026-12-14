@@ -1,0 +1,81 @@
+<h1><span>6</span>Database ও ERD</h1>
+<p>Database: <b>PostgreSQL</b>, schema লেখা <code>backend/prisma/schema.prisma</code>-এ। Code-এ এখন <b>22টা table</b> (রিপোর্টে 21; পরে SMS reset-এর জন্য <code>PasswordReset</code> যোগ হয়েছে)।</p>
+<table>
+  <tr><th style="width:20%">দল</th><th>Table</th></tr>
+  <tr><td>জায়গা</td><td><code>District</code>, <code>Upazila</code> (64 আর 495টা; প্রতিবেশী জেলা/উপজেলার many-to-many)</td></tr>
+  <tr><td>মানুষ</td><td><code>User</code> (চার role একই table-এ), <code>VerificationDoc</code>, <code>PasswordReset</code>, <code>Notification</code>, <code>Company</code></td></tr>
+  <tr><td>বিক্রি</td><td><code>Product</code>, <code>Listing</code>, <code>Bid</code>, <code>Offer</code>, <code>Deal</code>, <code>CancelRequest</code>, <code>Review</code></td></tr>
+  <tr><td>পরিবহন</td><td><code>Vehicle</code>, <code>TransportOffer</code>, <code>DeliveryFailure</code></td></tr>
+  <tr><td>Admin</td><td><code>Report</code>, <code>Announcement</code>, <code>AdminLog</code>, <code>CaseLock</code>, <code>Setting</code></td></tr>
+</table>
+
+<h2>সংক্ষিপ্ত ERD (মূল table আর সম্পর্ক)</h2>
+<div class="er">
+  <div class="ent"><div class="h">User</div><div class="r"><span class="pk">PK</span> id (cuid)</div><div class="r">phone <b>UNIQUE</b></div><div class="r">passwordHash</div><div class="r">role, status (enum)</div><div class="r">permissions[], isSuperAdmin</div><div class="r"><span class="fk">FK</span> districtId, upazilaId</div></div>
+  <div class="ent"><div class="h">Listing</div><div class="r"><span class="pk">PK</span> id · code UNIQUE</div><div class="r"><span class="fk">FK</span> farmerId → User</div><div class="r"><span class="fk">FK</span> productId → Product</div><div class="r"><span class="fk">FK</span> upazilaId</div><div class="r">quantityKg, pricePerKg (Decimal)</div><div class="r">mode BID/OWN, scope, status</div><div class="r">harvestDate, bidEndsAt</div><div class="r">isEmergency, tier, <span class="fk">FK</span> failureId UNIQUE</div></div>
+  <div class="ent"><div class="h">Bid</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> listingId → Listing</div><div class="r"><span class="fk">FK</span> dealerId → User</div><div class="r">pricePerKg</div><div class="r">INDEX (listingId, pricePerKg)</div></div>
+  <div class="ent"><div class="h">Offer</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> listingId, dealerId</div><div class="r">quantityKg, pricePerKg</div><div class="r">counterPrice</div><div class="r">status (PENDING…)</div></div>
+  <div class="ent"><div class="h">Deal</div><div class="r"><span class="pk">PK</span> id · code UNIQUE</div><div class="r"><span class="fk">FK</span> listingId, farmerId, dealerId</div><div class="r"><span class="fk">FK</span> offerId UNIQUE (1:1)</div><div class="r">source BID/BUY_NOW/OFFER/EMERGENCY</div><div class="r">status (7টা)</div><div class="r">pickupCode, deliveryCode</div></div>
+  <div class="ent"><div class="h">Vehicle</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> ownerId → User</div><div class="r">type, capacityKg</div><div class="r">facility (NORMAL/VENT/REFRIG)</div><div class="r">regNo UNIQUE, docPhoto, status</div></div>
+  <div class="ent"><div class="h">TransportOffer</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> dealId → Deal</div><div class="r"><span class="fk">FK</span> transporterId → User</div><div class="r"><span class="fk">FK</span> vehicleId → Vehicle</div><div class="r">price, pickupAt, deliverBy</div><div class="r">status, counterState</div></div>
+  <div class="ent"><div class="h">DeliveryFailure</div><div class="r"><span class="pk">PK</span> id</div><div class="r"><span class="fk">FK</span> dealId → Deal</div><div class="r"><span class="fk">FK</span> reportedById, upazilaId</div><div class="r">reason, condition, usableKg</div><div class="r">canMove, photo, status</div><div class="r">escalatedAt</div></div>
+</div>
+<table>
+  <tr><th style="width:24%">সম্পর্কের ধরন</th><th>FreshNest-এর উদাহরণ</th></tr>
+  <tr><td><b>One-to-many (1:N)</b></td><td>এক User (farmer) → অনেক Listing; এক Listing → অনেক Bid; এক Deal → অনেক TransportOffer; এক transporter → অনেক Vehicle; এক Listing (own price) → অনেক Deal (আলাদা dealer আলাদা পরিমাণ কেনে)।</td></tr>
+  <tr><td><b>One-to-one (1:1)</b></td><td>Deal ↔ Offer (<code>offerId @unique</code>): একটা accepted offer থেকে একটাই deal। Emergency Listing ↔ DeliveryFailure (<code>failureId @unique</code>)।</td></tr>
+  <tr><td><b>Many-to-many (M:N)</b></td><td>District ↔ District (প্রতিবেশী জেলা), Upazila ↔ Upazila, Listing ↔ District (<code>targetDistricts</code>: farmer কোন কোন জেলায় দেখাবে)। Prisma নিজে join table বানায়।</td></tr>
+  <tr><td><b>একই table-এ দুইবার</b></td><td>Deal-এ <code>farmerId</code> আর <code>dealerId</code> দুটোই User; Review-এ <code>from</code> আর <code>to</code>; Report-এ <code>by</code> আর <code>against</code>।</td></tr>
+</table>
+
+<h2>Key, constraint, normalization, CRUD, join</h2>
+<table>
+  <tr><th style="width:20%">ধারণা</th><th>মানে আর FreshNest-এ</th></tr>
+  <tr><td>Primary key</td><td>প্রতিটা row-এর অনন্য পরিচয়। বেশিরভাগ table-এ <code>id String @default(cuid())</code> (অনুমান করা যায় না); District/Upazila/Product-এ auto-increment Int।</td></tr>
+  <tr><td>Foreign key</td><td>অন্য table-এর PK-কে নির্দেশ করে, ভুল reference ঢুকতে দেয় না। <code>Bid.listingId → Listing.id</code>।</td></tr>
+  <tr><td>Unique</td><td><code>User.phone</code> (এক নম্বরে এক account), <code>Listing.code</code>/<code>Deal.code</code> (FN-1001 আকারে দেখায়), <code>@@unique([districtId, name])</code>।</td></tr>
+  <tr><td>Enum, NOT NULL, Default, Decimal</td><td>status/role enum হওয়ায় ভুল মান ঢোকে না। টাকা <code>Decimal(10,2)</code>, float নয় (rounding ভুল এড়াতে)।</td></tr>
+  <tr><td>Cascade</td><td>User মুছলে তার Notification মুছে যায়; Listing মুছলে তার Bid/Offer (<code>onDelete: Cascade</code>)।</td></tr>
+  <tr><td>Index</td><td>দ্রুত খোঁজার জন্য: <code>@@index([status, scope])</code> Listing-এ, <code>[listingId, pricePerKg]</code> Bid-এ (সর্বোচ্চ bid দ্রুত পেতে), <code>[userId, read]</code> Notification-এ।</td></tr>
+  <tr><td>Normalization</td><td><b>1NF:</b> প্রতিটা ঘরে একটা মান (bid আলাদা row, comma দিয়ে নয়)। <b>2NF/3NF:</b> জেলার নাম Listing-এ বারবার লেখা হয় না, শুধু <code>upazilaId</code>; জেলা আসে Upazila থেকে। Product-এর shelf life Product table-এ একবার। <b>ইচ্ছাকৃত ব্যতিক্রম:</b> Deal-এ <code>pricePerKg</code>, <code>quantityKg</code> আবার রাখা হয়, কারণ deal হওয়ার মুহূর্তের দাম পরে বদলানো যাবে না (ইতিহাস)।</td></tr>
+  <tr><td>CRUD</td><td>Create <code>prisma.bid.create</code> · Read <code>findMany/findUnique</code> · Update <code>deal.update</code> · Delete <code>passwordReset.delete</code>। অনেক জিনিস মোছা হয় না, status বদলায় (WITHDRAWN, CANCELLED), যাতে ইতিহাস থাকে।</td></tr>
+  <tr><td>Join</td><td>Prisma-র <code>include</code> ভেতরে SQL JOIN চালায়। যেমন deal-এর সাথে listing, product, upazila, district একসাথে (<code>services/views.ts</code>-এর <code>dealInclude</code>)।</td></tr>
+  <tr><td>Transaction + lock</td><td><code>prisma.$transaction</code> + <code>SELECT … FOR UPDATE</code>: bid, buy-now, transport booking, sweeper। দুইজন একসাথে করলে একজন অপেক্ষা করে, তাই double booking বা দুইটা deal হয় না।</td></tr>
+  <tr><td>Migration</td><td>Schema বদলালে <code>prisma migrate</code> SQL file বানায়; deploy-এ <code>prisma migrate deploy</code>।</td></tr>
+</table>
+
+<h1><span>7</span>Authentication, Authorization ও Security</h1>
+<div class="grid2">
+  <div class="card"><div class="t">Authentication (তুমি কে?)</div>Phone + password। Register-এ <code>bcrypt.hash(password, 10)</code>, login-এ <code>bcrypt.compare</code>। ঠিক হলে <code>setSession</code>: JWT (<code>{ sub: userId }</code>, 7 দিন) cookie <code>fn_session</code>-এ। ভুল হলে 401 “Wrong phone number or password” (কোনটা ভুল বলে না, যাতে কেউ নম্বর খুঁজতে না পারে)।</div>
+  <div class="card"><div class="t">Authorization (তুমি কী করতে পারো?)</div>Role-Based Access Control (RBAC)। <code>requireRole("DEALER")</code> → ভুল role 403। <code>requireActive</code> → PENDING/REJECTED/SUSPENDED হলে 403 (কারণসহ)। Admin-এর ভেতরে <code>requirePermission("DEALS")</code> আর <code>requireSuperAdmin</code>। আর data-স্তরে: নিজের deal-ই শুধু দেখা যায় (অন্যেরটা 404)।</div>
+</div>
+<h2>Session: কেন JWT, কেন cookie</h2>
+<ul>
+  <li><b>httpOnly cookie:</b> JavaScript token পড়তে পারে না, তাই XSS হলেও token চুরি কঠিন। localStorage-এ রাখলে চুরি সহজ।</li>
+  <li><b>sameSite lax + CORS whitelist:</b> অন্য site থেকে চুপিচুপি request (CSRF) আটকায়। <b>secure</b>: production-এ শুধু HTTPS।</li>
+  <li><b>Same-origin proxy:</b> Vercel <code>/api</code>-কে Render-এ পাঠায়, তাই browser-এর কাছে cookie first-party।</li>
+  <li><b>প্রতি request-এ DB check:</b> <code>loadUser</code> প্রতিবার DB থেকে user আনে। তাই কাউকে ban করলে token-এর মেয়াদ থাকলেও সাথে সাথে আটকে যায় (pure stateless JWT-র দুর্বলতা এভাবে ঢাকা)।</li>
+  <li><b>Socket ticket:</b> Socket সরাসরি Render-এ যায় (অন্য domain), cookie যায় না। তাই <code>/api/auth/socket-token</code> থেকে 2 মিনিটের আলাদা JWT (<code>purpose: "socket"</code>) নেয়।</li>
+</ul>
+<h2>Role আর permission</h2>
+<table>
+  <tr><th style="width:15%">Role</th><th style="width:18%">Register-এর পর</th><th>কী করতে পারে</th></tr>
+  <tr><td><b>Farmer</b></td><td>সাথে সাথে ACTIVE</td><td>Listing (bidding বা নিজের দাম), offer accept/counter/reject, emergency sale শুরু, pickup code দেখানো, rating, report</td></tr>
+  <tr><td><b>Dealer</b></td><td>PENDING → admin verify</td><td>Market দেখা (scope অনুযায়ী), bid, buy now, offer, transport offer বাছাই/counter, delivery code দেওয়া, rating, report</td></tr>
+  <tr><td><b>Transporter</b></td><td>PENDING → admin verify</td><td>Vehicle যোগ (কাগজসহ), কাছের deal-এ offer, counter accept/reject, pickup/deliver code দেওয়া, trip cancel, delivery failure report</td></tr>
+  <tr><td><b>Admin</b></td><td>Super Admin বানায়</td><td>Permission অনুযায়ী: <code>VERIFY</code> (user/vehicle যাচাই), <code>DEALS</code> (failure approve, cancel), <code>REPORTS</code>, <code>ANNOUNCE</code>, <code>ANALYTICS</code>। Super Admin: সব + product, season, setting, team।</td></tr>
+</table>
+<h2>অন্যান্য নিরাপত্তা</h2>
+<table>
+  <tr><th style="width:22%">ঝুঁকি</th><th>FreshNest কীভাবে সামলায়</th></tr>
+  <tr><td>SQL injection</td><td>Prisma সব query parameterized করে। Raw SQL-ও tagged template (<code>$queryRaw`… ${id}`</code>), তাই মান আলাদা parameter হিসেবে যায়, SQL-এর অংশ হয় না।</td></tr>
+  <tr><td>ভুল input</td><td>প্রতিটা route-এ Zod; frontend-এর check bypass করলেও server আটকায়।</td></tr>
+  <tr><td>XSS</td><td>React সব text escape করে দেখায়; cookie httpOnly।</td></tr>
+  <tr><td>Password ফাঁস</td><td>bcrypt hash; <code>publicUser()</code> response থেকে <code>passwordHash</code> সরিয়ে দেয়।</td></tr>
+  <tr><td>Private file</td><td>NID/লাইসেন্স/failure ছবি <code>/api/files/...</code>: login লাগবে, শুধু মালিক, admin বা deal-এর পক্ষ দেখতে পায়; বাকিদের 404।</td></tr>
+  <tr><td>Upload</td><td>Multer type আর 5 MB সীমা যাচাই।</td></tr>
+  <tr><td>হাতবদলে প্রতারণা</td><td>4 অঙ্কের pickup/delivery code, 5 বার ভুল হলে 429 lock।</td></tr>
+  <tr><td>Password reset</td><td>6 অঙ্কের code SMS-এ, DB-তে hash, 5 মিনিট, 5 চেষ্টা, 60 সেকেন্ড পর নতুন, ঘণ্টায় 3টা।</td></tr>
+  <tr><td>Secret</td><td>সব <code>.env</code>/Render-এ; git-এ নেই।</td></tr>
+</table>
+<div class="no"><b>যা নেই (সৎভাবে বলবে):</b> login-এ rate limiting (SMS reset-এ আছে), <code>helmet</code> security header, two-factor login, refresh token rotation, audit-এর বাইরে আলাদা intrusion detection। “এগুলো future work।”</div>

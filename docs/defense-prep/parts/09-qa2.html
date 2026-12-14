@@ -1,0 +1,138 @@
+<h2>চ. Security</h2>
+<div class="qa"><div class="q"><i>50.</i>Authentication আর Authorization-এর পার্থক্য?</div>
+<p class="s"><b>বলো:</b> Authentication = তুমি কে (phone + password, তারপর JWT cookie)। Authorization = তুমি কী করতে পারো (role, status, admin permission, আর data কার)।</p>
+<p class="d"><b>FreshNest:</b> <code>loadUser</code> + <code>requireAuth</code> authentication; <code>requireRole</code>, <code>requireActive</code>, <code>requirePermission</code> আর “নিজের deal কি না” check authorization।</p></div>
+
+<div class="qa"><div class="q"><i>51.</i>Password কীভাবে রাখো? Salt কী?</div>
+<p class="s"><b>বলো:</b> bcrypt hash, cost 10। Salt হলো প্রতিটা password-এর সাথে মেশানো random মান, তাই একই password-এর hash-ও আলাদা হয় আর আগে থেকে বানানো hash table (rainbow table) কাজ করে না। bcrypt salt নিজেই hash-এর ভেতরে রাখে।</p>
+<p class="f"><b>Follow-up:</b> Password ভুলে গেলে admin দেখে দিতে পারে? → না, hash থেকে ফেরত আনা যায় না; SMS code দিয়ে নতুন password।</p></div>
+
+<div class="qa"><div class="q"><i>52.</i>JWT কী? ভেতরে কী থাকে? কেউ বদলে দিলে?</div>
+<p class="s"><b>বলো:</b> তিন অংশ: header.payload.signature। Payload-এ শুধু <code>sub</code> (user id) আর মেয়াদ। কেউ বদলালে signature মিলবে না, <code>jwt.verify</code> ব্যর্থ, user signed-out ধরা হয়।</p>
+<p class="f"><b>Follow-up:</b> JWT কি encrypted? → না, শুধু signed; তাই ভেতরে গোপন কিছু রাখি না।</p></div>
+
+<div class="qa"><div class="q"><i>53.</i>Token cookie-তে কেন, localStorage-এ নয় কেন?</div>
+<p class="s"><b>বলো:</b> httpOnly cookie JavaScript পড়তে পারে না, তাই কোনো script ঢুকলেও (XSS) token চুরি কঠিন। localStorage যেকোনো script পড়তে পারে।</p></div>
+
+<div class="qa"><div class="q"><i>54.</i>Logout কীভাবে? Ban করা user-এর token তো এখনো valid?</div>
+<p class="s"><b>বলো:</b> Logout cookie মুছে দেয়। আর প্রতি request-এ <code>loadUser</code> DB থেকে user আনে, <code>requireAuth</code> BANNED দেখলে 403 দেয়; তাই token থাকলেও ban সাথে সাথে কাজ করে।</p>
+<p class="f"><b>Follow-up:</b> Token চুরি হলে? → 7 দিন পর্যন্ত চলবে; token blacklist/refresh rotation future work।</p></div>
+
+<div class="qa"><div class="q"><i>55.</i>SQL injection কীভাবে আটকাও?</div>
+<p class="s"><b>বলো:</b> Prisma সব query parameterized করে: user-এর মান SQL text-এ জোড়া লাগে না, আলাদা parameter হিসেবে যায়। Raw SQL-ও tagged template <code>$queryRaw`… ${id}`</code>, যেটাও parameterized।</p>
+<p class="f"><b>Follow-up:</b> <code>$queryRawUnsafe</code> ব্যবহার করেছ? → না।</p></div>
+
+<div class="qa"><div class="q"><i>56.</i>XSS আর CSRF কী? কীভাবে সামলাও?</div>
+<p class="s"><b>বলো:</b> XSS = page-এ ক্ষতিকর script ঢোকানো; React সব text escape করে দেখায়, আর cookie httpOnly। CSRF = অন্য site থেকে user-এর নামে request; cookie <code>sameSite: lax</code> আর CORS-এ শুধু আমাদের site।</p></div>
+
+<div class="qa"><div class="q"><i>57.</i>CORS কী?</div>
+<p class="s"><b>বলো:</b> Browser-এর নিয়ম: অন্য domain-এর API ডাকতে server-এর অনুমতি লাগে। আমার server শুধু <code>WEB_ORIGIN</code>-এর তালিকার site-কে cookie সহ অনুমতি দেয় (<code>credentials: true</code>)।</p>
+<p class="f"><b>Follow-up:</b> তাহলে proxy কেন? → Proxy থাকায় browser-এর কাছে API একই site, cookie first-party; CORS মূলত socket আর development-এর জন্য।</p></div>
+
+<div class="qa"><div class="q"><i>58.</i>Pickup/delivery code কেন? কেউ অনুমান করলে?</div>
+<p class="s"><b>বলো:</b> হাতবদলের প্রমাণ: farmer-এর code ছাড়া driver “তুলেছি” বলতে পারে না, dealer-এর code ছাড়া “পৌঁছেছি” বলতে পারে না। 4 অঙ্ক, কিন্তু 5 বার ভুল হলে lock (429), তাই অনুমান কার্যত অসম্ভব।</p>
+<p class="f"><b>Follow-up:</b> Lock হলে? → Farmer/dealer app থেকে code পড়ে শোনাবে; admin reset করতে পারে।</p></div>
+
+<div class="qa"><div class="q"><i>59.</i>Forgot password কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Phone দিলে 6 অঙ্কের code SMS-এ যায়। DB-তে code-এর hash রাখি। 5 মিনিট মেয়াদ, 5 বার ভুল চেষ্টা, 60 সেকেন্ড পর নতুন code, এক নম্বরে ঘণ্টায় 3টা। ঠিক code দিলে নতুন password bcrypt করে রাখি।</p></div>
+
+<div class="qa"><div class="q"><i>60.</i>Admin-দের অনুমতি কীভাবে ভাগ করা?</div>
+<p class="s"><b>বলো:</b> একজন Super Admin সব পারে, অন্য admin-দের permission দেয়: VERIFY, DEALS, REPORTS, ANNOUNCE, ANALYTICS। Route-এ <code>requirePermission("DEALS")</code>। Product, season, setting, team শুধু Super Admin।</p>
+<p class="d"><b>বিস্তারিত:</b> দুই admin একই case-এ কাজ না করতে 15 মিনিটের case lock (423 “Being handled by …”), আর সব সিদ্ধান্ত <code>AdminLog</code>-এ।</p></div>
+
+<div class="qa"><div class="q"><i>61.</i>কোন security জিনিস এখনো নেই?</div>
+<p class="s"><b>বলো:</b> Login-এ rate limiting (SMS-এ আছে), helmet header, two-factor login, refresh token rotation। এগুলো future work হিসেবে রেখেছি।</p></div>
+
+<h2>ছ. Business logic</h2>
+<div class="qa"><div class="q"><i>62.</i>Bidding কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Farmer base price, minimum বাড়তি (default ৳0.50/kg) আর শেষ সময় দেয়; চাইলে buy-now দাম। Dealer পুরো lot-এর জন্য ৳/kg-এ bid করে; প্রতিটা আগের সর্বোচ্চ + বাড়তি। সময় শেষে সর্বোচ্চ bid নিজে থেকেই deal।</p>
+<p class="f"><b>Follow-up:</b> কেউ bid না করলে? → Listing NO_SALE; farmer একবার relist করতে পারে (সময় বাড়ানো, দাম কমানো, বা own price)।</p></div>
+
+<div class="qa"><div class="q"><i>63.</i>দুইজন একই দাম দিলে কে জেতে?</div>
+<p class="s"><b>বলো:</b> আসলে একই দাম দেওয়াই যায় না, কারণ নতুন bid আগের সর্বোচ্চের চেয়ে কমপক্ষে বাড়তি পরিমাণ বেশি হতে হয়। তবু sweeper-এ নিয়ম আছে: দাম বেশি আগে, সমান হলে যে আগে দিয়েছে (<code>createdAt asc</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>64.</i>শেষ মুহূর্তের bid (sniping) সামলাও?</div>
+<p class="s"><b>বলো:</b> এখন সময় বাড়ানোর নিয়ম নেই; শেষ সময় স্থির। Future work: শেষ কয়েক মিনিটে bid এলে কিছু সময় বাড়ানো।</p></div>
+
+<div class="qa"><div class="q"><i>65.</i>Own price mode আর offer কীভাবে?</div>
+<p class="s"><b>বলো:</b> Farmer দাম ঠিক করে দেয়। Dealer কত kg আর কত দামে চায় offer দেয়; farmer accept, reject বা counter করে, dealer counter মানতে পারে। Accept হলে সেই পরিমাণের deal (<code>OFFER</code>), বাকিটা বিক্রির জন্য থাকে।</p></div>
+
+<div class="qa"><div class="q"><i>66.</i>Buy now কীভাবে?</div>
+<p class="s"><b>বলো:</b> Bidding listing-এ farmer চাইলে buy-now দাম দেয়। Dealer সেই দামে পুরো lot সাথে সাথে কিনতে পারে, যতক্ষণ bid সেই দামে পৌঁছায়নি। Transaction-এ listing SOLD + deal (<code>BUY_NOW</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>67.</i>Listing কে দেখবে কীভাবে ঠিক হয় (scope)?</div>
+<p class="s"><b>বলো:</b> তিনটা scope: নিজের উপজেলা, জেলা, সারা দেশ। Farmer চাইলে নির্দিষ্ট জেলা/উপজেলা যোগ করতে পারে। <code>visibleTo(dealer)</code> dealer-এর জায়গা দিয়ে এই নিয়মের query বানায়; market আর bid দুই জায়গায় একই নিয়ম।</p>
+<p class="f"><b>Follow-up:</b> System কি scope suggest করে? → হ্যাঁ: shelf &gt; 14 দিন আর normal storage হলে সারা দেশ, ≤ 2 দিন হলে উপজেলা, বাকি জেলা।</p></div>
+
+<div class="qa"><div class="q"><i>68.</i>“Freshness calculation” কী? সূত্র বলো।</div>
+<p class="s"><b>বলো:</b> Bidding কতক্ষণ চলতে পারবে তার হিসাব, যাতে dealer-এর কাছে পৌঁছানোর পরও 40% shelf life থাকে। সবচেয়ে দেরি = harvest + shelf × 60% − (12 ঘণ্টা transport window + যাত্রার সময়)। সর্বনিম্ন = এখন + 12 ঘণ্টা (দেশজুড়ে 24)।</p>
+<p class="d"><b>উদাহরণ:</b> Shelf 10 দিন, DISTRICT: 144 ঘণ্টা − 18 ঘণ্টা = harvest-এর 126 ঘণ্টা পর পর্যন্ত। সবচেয়ে দেরি যদি সর্বনিম্নের আগে পড়ে (<code>tooShort</code>), farmer-কে scope ছোট করতে বা own price নিতে বলে।</p>
+<p class="f"><b>Follow-up:</b> 40% কেন? → Dealer-কে আবার বিক্রির সময় দিতে; এটা admin setting, বদলানো যায়।</p></div>
+
+<div class="qa"><div class="q"><i>69.</i>Shelf life আর storage তথ্য কোথা থেকে আসে?</div>
+<p class="s"><b>বলো:</b> Admin-এর Product তালিকায় প্রতিটা পণ্যের shelf life আর storage (normal, ventilated, refrigerated) থাকে। তালিকায় না থাকলে farmer নিজে নাম, shelf life, storage দেয় (<code>productInfo()</code>)।</p></div>
+
+<div class="qa"><div class="q"><i>70.</i>কোন গাড়ি লাগবে কীভাবে ঠিক হয়?</div>
+<p class="s"><b>বলো:</b> উপজেলা বা জেলার ভেতরে normal গাড়িই যথেষ্ট; দূরের যাত্রায় পণ্যের দরকারি গাড়ি (যেমন টমেটো দূরে ventilated)। গাড়ির facility দরকারের সমান বা ভালো হতে হবে, capacity যথেষ্ট হতে হবে। Farmer ভালো গাড়ি চাইতে পারে, খারাপ নয়।</p></div>
+
+<div class="qa"><div class="q"><i>71.</i>Transport offer window আর dealer-এর counter কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> Deal হলে 12 ঘণ্টা transporter-রা offer দেয় (দাম, pickup সময়, গাড়ি)। Dealer যেকোনো offer accept করতে পারে, অথবা শুধু দামে একবার counter; transporter 2 ঘণ্টার মধ্যে মানলে সেটাই booked।</p>
+<p class="f"><b>Follow-up:</b> কেউ offer না দিলে? → Window শেষে dealer-কে জানানো হয়; একবার window বাড়ানো যায়, তারপর farmer-এর সাথে কথা বা কারণসহ cancel।</p></div>
+
+<div class="qa"><div class="q"><i>72.</i>একই গাড়ি দুই জায়গায় একই সময়ে book হওয়া কীভাবে আটকাও?</div>
+<p class="s"><b>বলো:</b> Booking-এর সময় Deal row lock নিই, <code>vehicleBusy()</code> দেখে গাড়ি ওই সময় ফাঁকা কি না। Book হলে একই গাড়ির সময় মেলে এমন সব pending offer নিজে থেকে WITHDRAWN হয়।</p></div>
+
+<div class="qa"><div class="q"><i>73.</i>Pickup থেকে delivery পর্যন্ত flow বলো।</div>
+<p class="s"><b>বলো:</b> Booking-এ দুটো আলাদা 4 অঙ্কের code তৈরি; farmer pickup code SMS-এও পায়। মাল তুললে farmer code বলে, driver লেখে → IN_TRANSIT, dealer SMS-এ delivery code পায়। পৌঁছালে dealer মাল দেখে code দেয় → COMPLETED, farmer SMS পায়, তারপর rating।</p></div>
+
+<div class="qa"><div class="q"><i>74.</i>Delivery failure হলে পুরো flow বলো।</div>
+<p class="s"><b>বলো:</b> Driver ছবিসহ report করে (কারণ, জায়গা, অবস্থা, কত kg ভালো, গাড়ি চলে কি না) → admin approve (30 মিনিটে না হলে urgent alert) → deal FAILED → farmer emergency sale শুরু করে (system সময় আর দাম কমানো suggest করে) → প্রথমে ওই উপজেলার dealer, 1 ঘণ্টা bid না এলে জেলা, তারপর প্রতিবেশী জেলা → সর্বোচ্চ bid নিজে EMERGENCY deal → গাড়ি চললে একই গাড়ি দেয়, না চললে local transport, pickup code দিয়ে হাতবদল।</p>
+<p class="f"><b>Follow-up:</b> Farmer সাড়া না দিলে? → “auto” বেছে রাখলে approve-এর 30 মিনিট পর system suggestion অনুযায়ী নিজেই শুরু করে।</p></div>
+
+<div class="qa"><div class="q"><i>75.</i>দুই admin একই failure একসাথে approve করলে?</div>
+<p class="s"><b>বলো:</b> দুই স্তরে আটকানো: case lock (একজন ধরলে অন্যজন 423 পায়), আর update-এ শর্ত <code>where: { id, status: "PENDING" }</code>; দ্বিতীয়জনের update 0 row বদলায়, সে 409 পায়।</p></div>
+
+<div class="qa"><div class="q"><i>76.</i>Unit (kg, mon, ton) কীভাবে সামলাও?</div>
+<p class="s"><b>বলো:</b> Farmer listing-এ unit বাছে, কিন্তু DB-তে সব kg আর ৳/kg-এ। 1 mon = 40 kg, 1 ton = 1000 kg। Dealer farmer-এর unit-এ দাম দেখে আর দেয়; পাঠানোর আগে <code>toPerKg()</code> বদলে নেয়।</p></div>
+
+<div class="qa"><div class="q"><i>77.</i>Season warning কী?</div>
+<p class="s"><b>বলো:</b> শীত, গ্রীষ্ম, বর্ষা (admin বদলাতে পারে)। Normal গাড়ির offer-এ ঝুঁকির মৌসুমে WEATHER_RISK, ভালো আবহাওয়ায় COST_SAVING tag। শুধু সতর্ক করে, আটকায় না। Live weather API future work।</p></div>
+
+<div class="qa"><div class="q"><i>78.</i>Rating আর report কীভাবে?</div>
+<p class="s"><b>বলো:</b> Deal শেষে পক্ষগুলো একে অপরকে rating দেয়। Report-এ কারণ dropdown (দাম বদল, আসেনি, ভুল মান, খারাপ ব্যবহার, ভুয়া review, অন্য), deal-এর সাথে নিজে যুক্ত, ঐচ্ছিক মন্তব্য/ছবি। Admin দেখে warning বা suspension দেয়; সেটা user-এর private “Account standing”-এ দেখায়।</p></div>
+
+<h2>জ. Realtime আর background</h2>
+<div class="qa"><div class="q"><i>79.</i>Sweeper কী কী করে? দুবার চললে কি দুইটা deal হবে?</div>
+<p class="s"><b>বলো:</b> প্রতি 5 সেকেন্ডে: bidding বন্ধ করে deal, offer ও counter expire, transport window শেষের খবর, failure escalate, emergency auto-start ও widen, মিনিটে একবার listing expire। দুবার চললেও না, কারণ lock নিয়ে আবার দেখে status এখনো OPEN কি না (idempotent)।</p></div>
+
+<div class="qa"><div class="q"><i>80.</i>Socket কীভাবে নিরাপদ? কেউ অন্যের room-এ ঢুকলে?</div>
+<p class="s"><b>বলো:</b> Connect-এর সময় 2 মিনিটের ticket (JWT) লাগে, তা থেকে server user চেনে আর শুধু তার নিজের <code>user:ID</code> room-এ ঢোকায়। Listing room-এ শুধু “changed” আসে, কোনো data না; data আনতে আবার API, যেখানে permission check।</p></div>
+
+<div class="qa"><div class="q"><i>81.</i>Notification কীভাবে কাজ করে?</div>
+<p class="s"><b>বলো:</b> <code>notify()</code> Notification table-এ row লেখে আর <code>pingUser</code> দিয়ে user-এর খোলা tab-এ সাথে সাথে পাঠায়; bell-এ unread সংখ্যা বাড়ে। গুরুত্বপূর্ণ জিনিস (code, reset) SMS-এও যায়।</p></div>
+
+<h2>ঝ. Testing</h2>
+<div class="qa"><div class="q"><i>82.</i>কী কী test করেছ?</div>
+<p class="s"><b>বলো:</b> তিন স্তরে। Vitest: 81টা (20 unit + 61 API), এখন code-এ 87। Postman/Newman: 42 request, 119 assertion। Selenium: আসল browser-এ 7টা পুরো flow (এখন 8)। আর রিপোর্টে 40টা system test case, সব pass। Backend line coverage প্রায় 79%।</p></div>
+
+<div class="qa"><div class="q"><i>83.</i>Unit, integration (API) আর E2E test-এর পার্থক্য?</div>
+<p class="s"><b>বলো:</b> Unit = একটা function একা (যেমন <code>deadlineWindow</code>, unit বদল)। API/integration = আসল route + test DB (যেমন কম bid দিলে 400)। E2E = user-এর মতো browser চালিয়ে পুরো flow (register থেকে delivery)।</p>
+<p class="f"><b>Follow-up:</b> 100% coverage নয় কেন? → বাকি অংশের বেশিরভাগ SMS/Cloudinary-র মতো বাইরের service আর বিরল error path।</p></div>
+
+<div class="qa"><div class="q"><i>84.</i>Test-এর জন্য আলাদা database কেন?</div>
+<p class="s"><b>বলো:</b> Test data তৈরি আর মোছে; আসল data নষ্ট হতে দেওয়া যায় না, আর প্রতিবার একই অবস্থা থেকে শুরু হলে test নির্ভরযোগ্য।</p></div>
+
+<h2>ঞ. Deployment</h2>
+<div class="qa"><div class="q"><i>85.</i>কোথায় deploy করেছ? কীভাবে যুক্ত?</div>
+<p class="s"><b>বলো:</b> Frontend Vercel-এ (freshnest-bd.vercel.app), API Render-এ, database Neon-এ (Singapore), ছবি Cloudinary-তে। Vercel <code>/api</code> request Render-এ proxy করে; socket সরাসরি Render-এ।</p>
+<p class="f"><b>Follow-up:</b> প্রথমবার এত ধীর কেন? → Render free tier কিছুক্ষণ ব্যবহার না হলে ঘুমায়, জাগতে কয়েক সেকেন্ড লাগে; তাই “server জাগছে” notice।</p></div>
+
+<div class="qa"><div class="q"><i>86.</i>Android APK কীভাবে বানিয়েছ?</div>
+<p class="s"><b>বলো:</b> Capacitor দিয়ে live site-কে একটা Android app-এ wrap করেছি; GitHub Actions APK build করে। Site update হলে app-এ নিজে থেকে নতুন version।</p></div>
+
+<h2>ট. সীমাবদ্ধতা আর ভবিষ্যৎ</h2>
+<div class="qa"><div class="q"><i>87.</i>Limitation কী কী? ভবিষ্যতে কী করবে?</div>
+<p class="s"><b>বলো:</b> Online payment নেই, GPS tracking নেই, live weather API নেই, mobile push নেই, free hosting তাই প্রথম load ধীর। Future: bKash/SSLCommerz, GPS, weather API, দাম prediction, push notification, login rate limit।</p></div>
+
+<div class="qa"><div class="q"><i>88.</i>10,000 user একসাথে এলে কী হবে? কীভাবে scale করবে?</div>
+<p class="s"><b>বলো:</b> API stateless (state DB-তে), তাই কয়েকটা instance চালানো যায়। তখন লাগবে: Socket.IO-র জন্য Redis adapter (সব instance-এ খবর পৌঁছাতে), sweeper একটাই worker-এ, DB connection pooling আর read replica, ছবি CDN থেকে। এখনকার setup ছোট-মাঝারি ব্যবহারের জন্য।</p></div>

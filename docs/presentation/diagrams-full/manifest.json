@@ -1,0 +1,107 @@
+[
+ {
+  "file": "activity-farmer.png",
+  "kind": "activity",
+  "title": "Farmer",
+  "w": 1621,
+  "h": 767
+ },
+ {
+  "file": "activity-dealer.png",
+  "kind": "activity",
+  "title": "Dealer",
+  "w": 1621,
+  "h": 827
+ },
+ {
+  "file": "activity-transporter.png",
+  "kind": "activity",
+  "title": "Transport Provider",
+  "w": 1621,
+  "h": 931
+ },
+ {
+  "file": "activity-admin.png",
+  "kind": "activity",
+  "title": "Admin",
+  "w": 1621,
+  "h": 827
+ },
+ {
+  "file": "seq-login.png",
+  "kind": "sequence",
+  "title": "Login",
+  "w": 759,
+  "h": 467
+ },
+ {
+  "file": "seq-registration.png",
+  "kind": "sequence",
+  "title": "Registration and Verification",
+  "w": 1095,
+  "h": 853
+ },
+ {
+  "file": "seq-password-reset.png",
+  "kind": "sequence",
+  "title": "Password Reset by SMS",
+  "w": 973,
+  "h": 656
+ },
+ {
+  "file": "seq-bidding.png",
+  "kind": "sequence",
+  "title": "Open Bidding to Deal",
+  "w": 1038,
+  "h": 702
+ },
+ {
+  "file": "seq-offer.png",
+  "kind": "sequence",
+  "title": "Fixed-Price Offer to Deal",
+  "w": 976,
+  "h": 645
+ },
+ {
+  "file": "seq-transport.png",
+  "kind": "sequence",
+  "title": "Transport Booking",
+  "w": 1003,
+  "h": 802
+ },
+ {
+  "file": "seq-handover.png",
+  "kind": "sequence",
+  "title": "Pickup and Delivery",
+  "w": 1059,
+  "h": 752
+ },
+ {
+  "file": "seq-failure.png",
+  "kind": "sequence",
+  "title": "Delivery Failure and Emergency Sale",
+  "w": 1191,
+  "h": 617
+ },
+ {
+  "file": "use-case.png",
+  "kind": "usecase",
+  "title": "Use Case",
+  "w": 1519,
+  "h": 724
+ },
+ {
+  "file": "class-diagram.png",
+  "kind": "class",
+  "title": "Class Diagram",
+  "w": 1827,
+  "h": 816
+ },
+ {
+  "file": "er-diagram.png",
+  "kind": "er",
+  "title": "ER Diagram",
+  "w": 2030,
+  "h": 790
+ }
+]

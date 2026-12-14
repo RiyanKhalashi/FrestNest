@@ -1,0 +1,466 @@
+[
+ {
+  "file": "activity-farmer-1.png",
+  "group": "activity-farmer",
+  "kind": "activity",
+  "title": "Farmer",
+  "part": 1,
+  "of": 3,
+  "w": 1309,
+  "h": 577
+ },
+ {
+  "file": "activity-farmer-2.png",
+  "group": "activity-farmer",
+  "kind": "activity",
+  "title": "Farmer",
+  "part": 2,
+  "of": 3,
+  "w": 1309,
+  "h": 652
+ },
+ {
+  "file": "activity-farmer-3.png",
+  "group": "activity-farmer",
+  "kind": "activity",
+  "title": "Farmer",
+  "part": 3,
+  "of": 3,
+  "w": 1309,
+  "h": 657
+ },
+ {
+  "file": "activity-dealer-1.png",
+  "group": "activity-dealer",
+  "kind": "activity",
+  "title": "Dealer",
+  "part": 1,
+  "of": 3,
+  "w": 1309,
+  "h": 577
+ },
+ {
+  "file": "activity-dealer-2.png",
+  "group": "activity-dealer",
+  "kind": "activity",
+  "title": "Dealer",
+  "part": 2,
+  "of": 3,
+  "w": 1309,
+  "h": 736
+ },
+ {
+  "file": "activity-dealer-3.png",
+  "group": "activity-dealer",
+  "kind": "activity",
+  "title": "Dealer",
+  "part": 3,
+  "of": 3,
+  "w": 1309,
+  "h": 657
+ },
+ {
+  "file": "activity-transporter-1.png",
+  "group": "activity-transporter",
+  "kind": "activity",
+  "title": "Transport Provider",
+  "part": 1,
+  "of": 4,
+  "w": 1309,
+  "h": 661
+ },
+ {
+  "file": "activity-transporter-2.png",
+  "group": "activity-transporter",
+  "kind": "activity",
+  "title": "Transport Provider",
+  "part": 2,
+  "of": 4,
+  "w": 1309,
+  "h": 736
+ },
+ {
+  "file": "activity-transporter-3.png",
+  "group": "activity-transporter",
+  "kind": "activity",
+  "title": "Transport Provider",
+  "part": 3,
+  "of": 4,
+  "w": 1309,
+  "h": 484
+ },
+ {
+  "file": "activity-transporter-4.png",
+  "group": "activity-transporter",
+  "kind": "activity",
+  "title": "Transport Provider",
+  "part": 4,
+  "of": 4,
+  "w": 1309,
+  "h": 489
+ },
+ {
+  "file": "activity-admin-1.png",
+  "group": "activity-admin",
+  "kind": "activity",
+  "title": "Admin",
+  "part": 1,
+  "of": 4,
+  "w": 1309,
+  "h": 577
+ },
+ {
+  "file": "activity-admin-2.png",
+  "group": "activity-admin",
+  "kind": "activity",
+  "title": "Admin",
+  "part": 2,
+  "of": 4,
+  "w": 1309,
+  "h": 484
+ },
+ {
+  "file": "activity-admin-3.png",
+  "group": "activity-admin",
+  "kind": "activity",
+  "title": "Admin",
+  "part": 3,
+  "of": 4,
+  "w": 1309,
+  "h": 568
+ },
+ {
+  "file": "activity-admin-4.png",
+  "group": "activity-admin",
+  "kind": "activity",
+  "title": "Admin",
+  "part": 4,
+  "of": 4,
+  "w": 1309,
+  "h": 573
+ },
+ {
+  "file": "seq-login-1.png",
+  "group": "seq-login",
+  "kind": "sequence",
+  "title": "Login",
+  "part": 1,
+  "of": 2,
+  "w": 944,
+  "h": 385
+ },
+ {
+  "file": "seq-login-2.png",
+  "group": "seq-login",
+  "kind": "sequence",
+  "title": "Login",
+  "part": 2,
+  "of": 2,
+  "w": 1006,
+  "h": 519
+ },
+ {
+  "file": "seq-registration-1.png",
+  "group": "seq-registration",
+  "kind": "sequence",
+  "title": "Registration and Verification",
+  "part": 1,
+  "of": 3,
+  "w": 1317,
+  "h": 679
+ },
+ {
+  "file": "seq-registration-2.png",
+  "group": "seq-registration",
+  "kind": "sequence",
+  "title": "Registration and Verification",
+  "part": 2,
+  "of": 3,
+  "w": 1263,
+  "h": 545
+ },
+ {
+  "file": "seq-registration-3.png",
+  "group": "seq-registration",
+  "kind": "sequence",
+  "title": "Registration and Verification",
+  "part": 3,
+  "of": 3,
+  "w": 1320,
+  "h": 637
+ },
+ {
+  "file": "seq-password-reset-1.png",
+  "group": "seq-password-reset",
+  "kind": "sequence",
+  "title": "Password Reset by SMS",
+  "part": 1,
+  "of": 2,
+  "w": 1184,
+  "h": 553
+ },
+ {
+  "file": "seq-password-reset-2.png",
+  "group": "seq-password-reset",
+  "kind": "sequence",
+  "title": "Password Reset by SMS",
+  "part": 2,
+  "of": 2,
+  "w": 1246,
+  "h": 637
+ },
+ {
+  "file": "seq-bidding-1.png",
+  "group": "seq-bidding",
+  "kind": "sequence",
+  "title": "Open Bidding to Deal",
+  "part": 1,
+  "of": 2,
+  "w": 1296,
+  "h": 679
+ },
+ {
+  "file": "seq-bidding-2.png",
+  "group": "seq-bidding",
+  "kind": "sequence",
+  "title": "Open Bidding to Deal",
+  "part": 2,
+  "of": 2,
+  "w": 1245,
+  "h": 595
+ },
+ {
+  "file": "seq-offer-1.png",
+  "group": "seq-offer",
+  "kind": "sequence",
+  "title": "Fixed-Price Offer to Deal",
+  "part": 1,
+  "of": 3,
+  "w": 1212,
+  "h": 461
+ },
+ {
+  "file": "seq-offer-2.png",
+  "group": "seq-offer",
+  "kind": "sequence",
+  "title": "Fixed-Price Offer to Deal",
+  "part": 2,
+  "of": 3,
+  "w": 1264,
+  "h": 433
+ },
+ {
+  "file": "seq-offer-3.png",
+  "group": "seq-offer",
+  "kind": "sequence",
+  "title": "Fixed-Price Offer to Deal",
+  "part": 3,
+  "of": 3,
+  "w": 1319,
+  "h": 603
+ },
+ {
+  "file": "seq-transport-1.png",
+  "group": "seq-transport",
+  "kind": "sequence",
+  "title": "Transport Booking",
+  "part": 1,
+  "of": 3,
+  "w": 1333,
+  "h": 637
+ },
+ {
+  "file": "seq-transport-2.png",
+  "group": "seq-transport",
+  "kind": "sequence",
+  "title": "Transport Booking",
+  "part": 2,
+  "of": 3,
+  "w": 1384,
+  "h": 517
+ },
+ {
+  "file": "seq-transport-3.png",
+  "group": "seq-transport",
+  "kind": "sequence",
+  "title": "Transport Booking",
+  "part": 3,
+  "of": 3,
+  "w": 1388,
+  "h": 559
+ },
+ {
+  "file": "seq-handover-1.png",
+  "group": "seq-handover",
+  "kind": "sequence",
+  "title": "Pickup and Delivery",
+  "part": 1,
+  "of": 2,
+  "w": 1293,
+  "h": 721
+ },
+ {
+  "file": "seq-handover-2.png",
+  "group": "seq-handover",
+  "kind": "sequence",
+  "title": "Pickup and Delivery",
+  "part": 2,
+  "of": 2,
+  "w": 1293,
+  "h": 637
+ },
+ {
+  "file": "seq-failure-1.png",
+  "group": "seq-failure",
+  "kind": "sequence",
+  "title": "Delivery Failure and Emergency Sale",
+  "part": 1,
+  "of": 2,
+  "w": 1547,
+  "h": 601
+ },
+ {
+  "file": "seq-failure-2.png",
+  "group": "seq-failure",
+  "kind": "sequence",
+  "title": "Delivery Failure and Emergency Sale",
+  "part": 2,
+  "of": 2,
+  "w": 1599,
+  "h": 617
+ },
+ {
+  "file": "use-case-0.png",
+  "group": "use-case",
+  "kind": "usecase",
+  "title": "Overview",
+  "part": 0,
+  "of": 4,
+  "w": 1117,
+  "h": 1198
+ },
+ {
+  "file": "use-case-1.png",
+  "group": "use-case",
+  "kind": "usecase",
+  "title": "Common to every user",
+  "part": 1,
+  "of": 4,
+  "w": 780,
+  "h": 641
+ },
+ {
+  "file": "use-case-2.png",
+  "group": "use-case",
+  "kind": "usecase",
+  "title": "Farmer and Dealer",
+  "part": 2,
+  "of": 4,
+  "w": 1305,
+  "h": 679
+ },
+ {
+  "file": "use-case-3.png",
+  "group": "use-case",
+  "kind": "usecase",
+  "title": "Transport Provider and System Timer",
+  "part": 3,
+  "of": 4,
+  "w": 1375,
+  "h": 565
+ },
+ {
+  "file": "use-case-4.png",
+  "group": "use-case",
+  "kind": "usecase",
+  "title": "Admin",
+  "part": 4,
+  "of": 4,
+  "w": 504,
+  "h": 641
+ },
+ {
+  "file": "er-0.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Overview",
+  "part": 0,
+  "of": 5,
+  "w": 1472,
+  "h": 1036
+ },
+ {
+  "file": "er-1.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Users and places",
+  "part": 1,
+  "of": 5,
+  "w": 815,
+  "h": 568
+ },
+ {
+  "file": "er-2.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Listings and selling",
+  "part": 2,
+  "of": 5,
+  "w": 964,
+  "h": 726
+ },
+ {
+  "file": "er-3.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Deals and transport",
+  "part": 3,
+  "of": 5,
+  "w": 987,
+  "h": 566
+ },
+ {
+  "file": "er-4.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Delivery problems, reviews and reports",
+  "part": 4,
+  "of": 5,
+  "w": 893,
+  "h": 487
+ },
+ {
+  "file": "er-5.png",
+  "group": "er",
+  "kind": "er",
+  "title": "Administration",
+  "part": 5,
+  "of": 5,
+  "w": 782,
+  "h": 327
+ },
+ {
+  "file": "block-diagram.png",
+  "group": "block",
+  "kind": "single",
+  "title": "Block Diagram",
+  "w": 929,
+  "h": 569
+ },
+ {
+  "file": "deployment.png",
+  "group": "deployment",
+  "kind": "single",
+  "title": "Deployment",
+  "w": 959,
+  "h": 499
+ },
+ {
+  "file": "gantt-chart.png",
+  "group": "gantt",
+  "kind": "single",
+  "title": "Gantt Chart",
+  "w": 975,
+  "h": 418
+ }
+]

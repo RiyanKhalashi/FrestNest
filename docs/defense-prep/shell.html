@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>FreshNest Defense Prep (Bangla)</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Nirmala UI", "Vrinda", sans-serif; font-size: 10pt; line-height: 1.5; color: #1f2937; }
+  h1 { font-size: 15pt; color: #fff; background: #1b2f57; margin: 0 0 8px; padding: 5px 12px; border-radius: 5px; break-after: avoid; }
+  h1 span { color: #f3a46b; margin-right: 8px; }
+  .newpage { break-before: page; }
+  h2 { font-size: 11.5pt; color: #1b2f57; margin: 12px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #d6dbe6; break-after: avoid; }
+  h3 { font-size: 10.5pt; color: #b55514; margin: 9px 0 3px; break-after: avoid; }
+  p { margin: 3px 0 5px; }
+  ul, ol { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1px 0; }
+  b.k { color: #1b2f57; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; }
+  code { font-size: 8.8pt; background: #eef1f6; padding: 0 3px; border-radius: 3px; }
+  pre { font-size: 8.4pt; line-height: 1.38; background: #0f1b33; color: #e6ebf5; padding: 7px 10px; border-radius: 5px; margin: 4px 0 6px; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #f3a46b; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.2pt; line-height: 1.4; }
+  th { background: #1b2f57; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
+  td { border-bottom: 1px solid #e1e5ee; padding: 3.5px 6px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #f7f8fb; }
+  td code { font-size: 8.4pt; }
+  .note { background: #fdf0e6; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .note b:first-child { color: #b55514; }
+  .ok { background: #ecf6ef; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .ok b:first-child { color: #22663a; }
+  .no { background: #fbecec; border-radius: 6px; padding: 6px 10px; margin: 6px 0; break-inside: avoid; }
+  .no b:first-child { color: #9b2c2c; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 5px 0 8px; }
+  .card { border: 1px solid #d6dbe6; border-radius: 6px; padding: 6px 9px; break-inside: avoid; font-size: 9.3pt; line-height: 1.42; }
+  .card .t { font-weight: 700; color: #1b2f57; font-size: 10.2pt; margin-bottom: 2px; }
+  .card .t small { color: #b55514; font-weight: 600; font-size: 8.6pt; margin-left: 4px; }
+  .card div { margin: 1px 0; }
+  .card i { font-style: normal; font-weight: 600; color: #b55514; }
+  /* diagrams */
+  .dia { border: 1px solid #d6dbe6; border-radius: 8px; padding: 9px; margin: 6px 0 9px; break-inside: avoid; background: #fbfcfe; }
+  .lane { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+  .bx { border: 1.6px solid #1b2f57; border-radius: 6px; padding: 5px 8px; text-align: center; background: #fff; font-size: 9pt; line-height: 1.35; flex: 1; }
+  .bx b { display: block; color: #1b2f57; font-size: 9.8pt; }
+  .bx.dark { background: #1b2f57; color: #fff; } .bx.dark b { color: #f3a46b; }
+  .bx.soft { border-style: dashed; }
+  .ar { text-align: center; color: #b55514; font-weight: 700; font-size: 9pt; margin: 2px 0; }
+  .arh { align-self: center; color: #b55514; font-weight: 700; font-size: 11pt; flex: 0 0 auto; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 27px; margin: 3px 0; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 19px; height: 19px; border-radius: 50%; background: #1b2f57; color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 19px; }
+  .er { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
+  .ent { border: 1.4px solid #1b2f57; border-radius: 5px; font-size: 8.4pt; line-height: 1.35; break-inside: avoid; background: #fff; }
+  .ent .h { background: #1b2f57; color: #fff; font-weight: 700; padding: 2px 6px; font-size: 9pt; }
+  .ent .r { padding: 1px 6px; border-bottom: 1px solid #eef0f5; }
+  .ent .r:last-child { border-bottom: 0; }
+  .pk { color: #b55514; font-weight: 700; } .fk { color: #2f6db5; font-weight: 600; }
+  /* Q&A */
+  .qa { break-inside: avoid; margin: 0 0 7px; padding: 5px 9px; border-left: 0; border: 1px solid #e1e5ee; border-radius: 6px; }
+  .qa .q { font-weight: 700; color: #1b2f57; font-size: 10pt; }
+  .qa .q i { font-style: normal; color: #b55514; margin-right: 5px; }
+  .qa p { margin: 2px 0; font-size: 9.4pt; line-height: 1.45; }
+  .qa .s b { color: #22663a; } .qa .d b { color: #1b2f57; } .qa .f b { color: #b55514; }
+  .cover { text-align: center; padding-top: 30mm; }
+  .cover .big { font-size: 26pt; font-weight: 800; color: #1b2f57; line-height: 1.2; }
+  .cover .mid { font-size: 14pt; color: #b55514; margin: 6px 0 16px; font-weight: 600; }
+  .cover .meta { color: #5b677a; font-size: 10pt; }
+  .toc { columns: 2; column-gap: 18px; font-size: 9.8pt; margin: 8px 0; }
+  .toc div { break-inside: avoid; padding: 2px 0; border-bottom: 1px dotted #c9cfdb; }
+  .toc span { color: #b55514; font-weight: 700; margin-right: 6px; }
+  .mini { font-size: 8.8pt; color: #5b677a; }
+  .two { columns: 2; column-gap: 16px; }
+  .two li, .two .qa { break-inside: avoid; }
+</style>
+</head>
+<body>
+<!--PARTS-->
+</body>
+</html>

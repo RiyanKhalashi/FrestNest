@@ -1,0 +1,26 @@
+<mxfile host="FreshNest report">
+<diagram id="Open bidding to deal 2" name="Open bidding to deal 2">
+<mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="ld" value="Dealer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=nowrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=50;outlineConnect=0;portConstraint=eastwest;size=52;fontSize=19;" vertex="1" parent="1"><mxGeometry x="73" y="18" width="34" height="566" as="geometry"/></mxCell>
+<mxCell id="lweb" value="Web App" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="235" y="18" width="160" height="566" as="geometry"/></mxCell>
+<mxCell id="lsrv" value="Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="490" y="18" width="160" height="566" as="geometry"/></mxCell>
+<mxCell id="ldb" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="795" y="18" width="160" height="566" as="geometry"/></mxCell>
+<mxCell id="lt" value="Timer (every 5 s)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=50;fontSize=19;" vertex="1" parent="1"><mxGeometry x="1115" y="18" width="160" height="566" as="geometry"/></mxCell>
+<mxCell id="f0" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=26;fontSize=17;fillColor=none;" vertex="1" parent="1"><mxGeometry x="233" y="276" width="1044" height="268" as="geometry"/></mxCell>
+<mxCell id="s1" value="" style="endArrow=none;dashed=1;html=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="233" y="458" as="sourcePoint"/><mxPoint x="1277" y="458" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c1" value="Listings past the deadline?" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="150" as="sourcePoint"/><mxPoint x="875" y="150" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c2" value="Due listings" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endFill=0;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="875" y="192" as="sourcePoint"/><mxPoint x="1195" y="192" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c3" value="Lock listing, take highest bid" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="234" as="sourcePoint"/><mxPoint x="875" y="234" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c4" value="[has bids]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="279" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c5" value="Mark SOLD, create the deal" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="332" as="sourcePoint"/><mxPoint x="875" y="332" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c6" value="Notify winner, farmer, others" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="374" as="sourcePoint"/><mxPoint x="875" y="374" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c7" value="Live update (Socket.IO)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="416" as="sourcePoint"/><mxPoint x="315" y="416" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="c8" value="[no bids]" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="241" y="466" width="360" height="22" as="geometry"/></mxCell>
+<mxCell id="c9" value="Mark NO_SALE, tell the farmer" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=19;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="494" as="sourcePoint"/><mxPoint x="875" y="494" as="targetPoint"/></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

@@ -1,0 +1,54 @@
+<h1><span>3</span>System Architecture</h1>
+<p>FreshNest একটা <b>3-tier, client–server</b> system: <b>Presentation</b> (Next.js, browser-এ), <b>Application</b> (Express API, business rule), <b>Data</b> (PostgreSQL)। Backend একটাই Express app, মানে একটা <b>modular monolith</b>: ভেতরে route, service, job আলাদা folder-এ ভাগ করা, কিন্তু deploy হয় একসাথে।</p>
+
+<div class="dia">
+  <div class="lane">
+    <div class="bx"><b>Farmer · Dealer · Transporter · Admin</b>Browser (desktop/mobile) বা Android APK (Capacitor)</div>
+  </div>
+  <div class="ar">↓ HTTPS: page আনে, <code>/api/...</code> ডাকে (cookie সহ)</div>
+  <div class="lane">
+    <div class="bx dark"><b>Vercel: Next.js frontend</b>React page, component, CSS<br><code>next.config.ts</code> rewrite: <code>/api/*</code> ও <code>/uploads/*</code> → backend</div>
+  </div>
+  <div class="ar">↓ একই <code>/api</code> request, proxy হয়ে যায় (তাই cookie first-party থাকে)</div>
+  <div class="lane">
+    <div class="bx dark" style="flex:2.2"><b>Render: Express API (Node.js)</b>cors → express.json → cookieParser → <b>loadUser</b> → router → guard (requireAuth / requireRole / requireActive) → Zod → <b>service</b> → Prisma<br>একই process-এ: <b>Socket.IO server</b> + <b>sweeper</b> (প্রতি ~5 সেকেন্ড)</div>
+    <div class="arh">⇄</div>
+    <div class="bx" style="flex:1"><b>Socket.IO channel</b>Browser সরাসরি Render-এ যুক্ত হয় (2 মিনিটের ticket দিয়ে); server বলে “বদলেছে”</div>
+  </div>
+  <div class="ar">↓ Prisma (SQL, TLS)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓ HTTPS API</div>
+  <div class="lane">
+    <div class="bx"><b>Neon PostgreSQL</b>22 table, transaction, row lock</div>
+    <div class="bx soft"><b>Cloudinary</b>ছবি, NID, লাইসেন্স</div>
+    <div class="bx soft"><b>BulkSMSBD</b>reset code, pickup/delivery code</div>
+  </div>
+</div>
+
+<table>
+  <tr><th style="width:22%">অংশ</th><th>দায়িত্ব</th><th style="width:28%">কোথায়</th></tr>
+  <tr><td>Next.js frontend</td><td>UI দেখানো, form নেওয়া, API ডাকা, toast, role অনুযায়ী page আটকানো (UX-এর জন্য)</td><td><code>frontend/src/app</code>, <code>components</code>, <code>lib/api.ts</code></td></tr>
+  <tr><td>Express API</td><td>আসল নিরাপত্তা (auth, role, status), validation, business rule, DB-তে লেখা</td><td><code>backend/src/index.ts</code>, <code>routes/</code></td></tr>
+  <tr><td>Services</td><td>Rule আর বারবার লাগা logic: shelf life, deadline, transport booking, emergency sale, notification</td><td><code>backend/src/services/</code></td></tr>
+  <tr><td>Sweeper</td><td>সময়ভিত্তিক কাজ: bidding বন্ধ করে deal, offer expire, failure escalate, emergency tier বাড়ানো</td><td><code>backend/src/jobs/sweeper.ts</code></td></tr>
+  <tr><td>Realtime</td><td>পরিবর্তনের খবর ঠেলে পাঠানো (bid, notification, deal status)</td><td><code>lib/realtime.ts</code>, <code>frontend/src/lib/live.ts</code></td></tr>
+  <tr><td>Database</td><td>সব state (listing, bid, deal, offer, failure, setting) এক জায়গায়</td><td><code>backend/prisma/schema.prisma</code></td></tr>
+</table>
+<div class="note"><b>মূল নীতি:</b> Frontend-এর check শুধু সুবিধার জন্য; সত্যিকারের check সবসময় backend-এ। Socket কখনো data পাঠায় না, শুধু “বদলেছে” বলে; data আসে API দিয়ে, যেখানে permission যাচাই হয়।</div>
+
+<h2>একটা Request-এর পুরো যাত্রা: Dealer একটা bid দিল</h2>
+<p>Examiner “একটা request কীভাবে কাজ করে দেখাও” বললে এই উদাহরণটা বলবে। প্রতিটা ধাপের file দেওয়া আছে।</p>
+<ol class="steps">
+  <li><b>Click:</b> Dealer <b>Market</b> page-এ দাম লিখে <b>Place bid</b> চাপে। <code>BidBox</code> component-এর <code>bid()</code> চলে, <code>busy</code> state true হয়। <span class="mini">(<code>frontend/src/app/dealer/market/page.tsx:39</code>)</span></li>
+  <li><b>Unit বদল:</b> Dealer farmer-এর unit-এ (যেমন mon) দাম দেয়; <code>toPerKg()</code> সেটা ৳/kg বানায়, কারণ server-এ সব kg-তে।</li>
+  <li><b>API call:</b> <code>api("/market/ID/bid", { body: { pricePerKg } })</code> → <code>fetch</code> <b>POST</b>, JSON body, <code>credentials: "include"</code> তাই <code>fn_session</code> cookie যায়। <span class="mini">(<code>lib/api.ts</code>)</span></li>
+  <li><b>Proxy:</b> Vercel-এ <code>next.config.ts</code>-এর rewrite request-টা Render-এর <code>/api/market/ID/bid</code>-এ পাঠায়।</li>
+  <li><b>Middleware:</b> <code>cors</code> origin মেলায় → <code>express.json</code> body পড়ে → <code>cookieParser</code> → <code>loadUser</code> JWT verify করে DB থেকে user এনে <code>req.user</code>-এ রাখে। <span class="mini">(<code>index.ts</code>, <code>lib/auth.ts</code>)</span></li>
+  <li><b>Guard:</b> <code>marketRouter.use(requireAuth, requireRole("DEALER"))</code> → login না থাকলে <b>401</b>, dealer না হলে <b>403</b>। তারপর <code>requireActive</code>: verify না হলে <b>403</b>। <span class="mini">(<code>routes/market.ts</code>)</span></li>
+  <li><b>Validation:</b> Zod <code>pricePerKg</code> যাচাই করে, ভুল হলে <b>400</b>।</li>
+  <li><b>Transaction + lock:</b> <code>prisma.$transaction</code>-এর ভেতরে <code>SELECT id FROM "Listing" WHERE id = … FOR UPDATE</code>। একই listing-এ অন্য bid এখন অপেক্ষা করবে।</li>
+  <li><b>Business rule:</b> Listing এই dealer দেখতে পায় কি না (<code>visibleTo</code>, না হলে <b>404</b>) → bidding খোলা কি না (<b>409</b>) → সর্বনিম্ন bid = এখনকার সর্বোচ্চ + ৳0.50 (না থাকলে base price), কম হলে <b>400</b> → সে-ই আগে থেকে সর্বোচ্চ হলে <b>409</b> → <code>bid.create</code>।</li>
+  <li><b>Commit:</b> Transaction শেষ, lock ছাড়ে। Farmer পায় “New bid” notification, আগের সর্বোচ্চ dealer পায় “You were outbid” (Notification table-এ লেখা + তার <code>user:</code> room-এ ping)।</li>
+  <li><b>Realtime:</b> <code>pingListing(id)</code> room <code>listing:ID</code>-এ “changed” পাঠায়। যারা listing দেখছে, তাদের <code>useListingLive</code> hook আবার API থেকে data আনে।</li>
+  <li><b>Response:</b> <b>200</b> <code>{ ok: true }</code>। Frontend <code>toast("Bid placed. You have the highest bid.")</code> দেখায়, <code>onDone()</code> list আবার আনে।</li>
+  <li><b>পরে:</b> Bidding-এর সময় শেষ হলে sweeper-এর <code>closeBidding</code> সর্বোচ্চ bid থেকে <b>Deal</b> বানায় (<code>source: BID</code>); কোনো bid না থাকলে listing <code>NO_SALE</code>।</li>
+</ol>
+<div class="ok"><b>এক লাইনে:</b> Click → <code>api()</code> → Vercel proxy → Express middleware → auth/role guard → Zod → transaction + row lock → rule check → insert → notification + socket ping → JSON response → toast + re-fetch।</div>
