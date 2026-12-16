@@ -96,7 +96,7 @@ export async function startServers() {
   if (await portBusy(API + "/api/meta/products") || await portBusy(WEB + "/login")) throw new Error("ports 3100/4100 are already in use: stop the old video servers first");
   if (!fs.existsSync(path.join(FRONTEND, ".next/BUILD_ID"))) throw new Error("build the website first: cd frontend && API_URL=http://localhost:4100 NEXT_PUBLIC_SOCKET_URL=http://localhost:4100 npx next build");
   const log = (name) => fs.openSync(path.join(HERE, "out", name + ".log"), "w");
-  kids.push(spawn("npx", ["tsx", "src/index.ts"], { cwd: BACKEND, shell: true, stdio: ["ignore", log("api"), log("api-err")], env: { ...process.env, DATABASE_URL: DB, PORT: "4100", WEB_ORIGIN: WEB } }));
+  kids.push(spawn("npx", ["tsx", "src/index.ts"], { cwd: BACKEND, shell: true, stdio: ["ignore", log("api"), log("api-err")], env: { ...process.env, DATABASE_URL: DB, PORT: "4100", WEB_ORIGIN: WEB, SMS_MODE: "log" } }));
   kids.push(spawn("npx", ["next", "start", "-p", "3100"], { cwd: FRONTEND, shell: true, stdio: ["ignore", log("web"), log("web-err")], env: { ...process.env, API_URL: API } }));
   await waitFor(API + "/api/meta/products", "API");
   await waitFor(WEB + "/login", "website");

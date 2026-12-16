@@ -51,3 +51,16 @@ Same with `en`. Options:
 - `director.mjs`: recording, voice, pointer, click and typing helpers.
 - `prepare.mjs` + `video-data.ts`: the video database (demo data + a few extras) and the two servers.
 - `build.mjs`: the finished videos.
+
+## Defense video (3 minutes, the user's own voice)
+
+`docs/showcase/FreshNest-defense-video.mp4`: a plain browser screen recording (`stage.html` browser mode: a maximised
+Chrome-style window, no captions or title cards) under the user's recorded voice.
+
+```bash
+node defense.mjs          # cuts assets/defense-voice.mp3 by defense-cuts.json, records the 9 sections (out/defense/)
+node defense.mjs --from 5 # replay sections 1-4 quickly, record from 5 on
+node defense-build.mjs    # joins the sections, lays the voice clips under them, prints the length (must stay under 3:00)
+```
+
+A new voice recording needs new cut points in `defense-cuts.json` (one clip per sentence: id, start, end in seconds).

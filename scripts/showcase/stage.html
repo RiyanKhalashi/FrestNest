@@ -112,6 +112,77 @@
   #root.bn .card p { line-height: 1.6; }
   #root.bn .card .ch { font-size: 17px; }
   #root.bn .card .box h3 { font-size: 17px; }
+
+  /* ---------- browser mode (defense video): looks like a screen recording of Chrome on Windows ----------
+     the whole frame is one maximised browser window; no captions, title cards or backdrop */
+  .chrome, .devbar, .cursor .arrow { display: none; }
+  body.browser #root { background: #fff; }
+  body.browser .grain, body.browser .cap, body.browser .card, body.browser .spotclip, body.browser .bar, body.browser .notch, body.browser .status { display: none !important; }
+  body.browser .win, body.browser .win.phone { left: 0; top: 0; width: 1600px; height: 854px; border-radius: 0; padding: 0; background: #fff; box-shadow: none; transition: none; }
+  body.browser .screen, body.browser .win.phone .screen { width: 1600px; height: 781px; border-radius: 0; transition: none; }
+  body.browser #app { width: 1480px; height: 722px; top: 0; left: 0; transform: scale(1.081081); transition: none; }
+  body.browser .cursor svg.old { display: none; }
+  body.browser .cursor .arrow { display: block; }
+  body.browser.touchmode .cursor .arrow { display: none; }
+  body.browser .chrome { display: block; height: 73px; font-family: "Segoe UI", system-ui, sans-serif; color: #1F1F1F; user-select: none; }
+  .chrome .tabs { position: relative; height: 35px; background: #DFE4EA; }
+  .chrome .tab { position: absolute; left: 8px; top: 6px; width: 236px; height: 29px; border-radius: 8px 8px 0 0; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 11px; font-size: 12px; }
+  .chrome .tab:before, .chrome .tab:after { content: ""; position: absolute; bottom: 0; width: 8px; height: 8px; }
+  .chrome .tab:before { left: -8px; background: radial-gradient(circle at 0 0, transparent 8px, #fff 8.5px); }
+  .chrome .tab:after { right: -8px; background: radial-gradient(circle at 100% 0, transparent 8px, #fff 8.5px); }
+  .chrome .fav { width: 15px; height: 15px; border-radius: 4px; flex: none; display: grid; place-items: center; background: linear-gradient(140deg, #1C8A55, #0E3B2A); color: #D7EF7F; }
+  .chrome .fav svg { width: 10px; height: 10px; }
+  .chrome .ttl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chrome .x { width: 16px; height: 16px; display: grid; place-items: center; color: #444; }
+  .chrome .newtab { position: absolute; left: 254px; top: 9px; width: 24px; height: 24px; display: grid; place-items: center; color: #444; }
+  .chrome .ctl { position: absolute; right: 0; top: 0; display: flex; }
+  .chrome .ctl span { width: 46px; height: 32px; display: grid; place-items: center; color: #1F1F1F; }
+  .chrome .tool { height: 38px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 6px; background: #fff; border-bottom: 1px solid #E4E7EB; }
+  .chrome .ib { width: 30px; height: 30px; display: grid; place-items: center; color: #474747; flex: none; }
+  .chrome .ib.off { color: #B6B9BD; }
+  .chrome .omni { flex: 1; height: 29px; margin: 0 6px; border-radius: 15px; background: #EDF1F6; display: flex; align-items: center; gap: 9px; padding: 0 12px 0 5px; font-size: 13.5px; white-space: nowrap; overflow: hidden; }
+  .chrome .omni .info { width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #474747; flex: none; }
+  .chrome .omni .host { color: #1F1F1F; }
+  .chrome .omni .path { color: #6B6F75; }
+  .chrome .omni .star { margin-left: auto; color: #474747; display: grid; place-items: center; }
+  .chrome .avatar { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 11px "Segoe UI", sans-serif; color: #fff; background: #5F6368; margin: 0 4px; flex: none; }
+
+  /* phone check in browser mode: Chrome's device toolbar (DevTools device mode) */
+  body.browser .win.phone .screen { background: #E9ECEF; }
+  body.browser .win.phone .devbar { display: flex; }
+  .devbar { position: absolute; left: 0; right: 0; top: 0; height: 30px; align-items: center; justify-content: center; gap: 18px; background: #F3F4F6; border-bottom: 1px solid #DADCE0; font: 12px "Segoe UI", sans-serif; color: #3C4043; z-index: 2; }
+  .devbar b { font-weight: 600; }
+  .devbar .sep { width: 1px; height: 16px; background: #C9CDD2; }
+  body.browser .win.phone #app { left: 632px; top: 42px; width: 390px; height: 844px; transform: scale(.861); box-shadow: 0 2px 14px rgba(0,0,0,.18); }
+
+  /* Windows 11 taskbar under the maximised window; one Chrome window per role, switched from the taskbar */
+  .taskbar, .thumbs { display: none; }
+  body.browser .taskbar { display: flex; position: absolute; left: 0; top: 854px; width: 1600px; height: 46px; align-items: center; justify-content: center; background: #EDF0F5; border-top: 1px solid #D8DCE2; z-index: 22; font-family: "Segoe UI", system-ui, sans-serif; color: #1F1F1F; }
+  .taskbar .apps { display: flex; align-items: center; gap: 3px; }
+  .taskbar .tb { position: relative; width: 40px; height: 38px; border-radius: 5px; display: grid; place-items: center; }
+  .taskbar .tb.on { background: rgba(255,255,255,.75); }
+  .taskbar .tb .run { position: absolute; bottom: 2px; left: 50%; width: 6px; height: 3px; margin-left: -3px; border-radius: 2px; background: #8A8D92; }
+  .taskbar .tb.on .run { width: 16px; margin-left: -8px; background: #0067C0; }
+  .taskbar .start { display: grid; grid-template-columns: 9px 9px; gap: 1.5px; }
+  .taskbar .start i { width: 9px; height: 9px; border-radius: 1.5px; background: linear-gradient(135deg, #4CC2FF, #0067C0); }
+  .taskbar .search { width: 158px; height: 30px; margin: 0 4px; border-radius: 15px; background: #fff; border: 1px solid #E1E3E6; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 12.5px; color: #5F6368; }
+  .cico { position: relative; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#EA4335 0 60deg, #FBBC04 60deg 180deg, #34A853 180deg 300deg, #EA4335 300deg 360deg); }
+  .cico:before { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: #fff; }
+  .cico:after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: #4285F4; }
+  .cico.sm { width: 13px; height: 13px; flex: none; }
+  .taskbar .term { width: 22px; height: 22px; border-radius: 5px; background: #2B2B2B; color: #fff; font: 700 9px Consolas, monospace; display: grid; place-items: center; }
+  .taskbar .tray { position: absolute; right: 10px; top: 0; height: 46px; display: flex; align-items: center; gap: 12px; font-size: 11.5px; }
+  .taskbar .tray .ic { display: flex; align-items: center; gap: 9px; padding: 6px 9px; }
+  .taskbar .clock { text-align: right; line-height: 1.35; }
+  .thumbs { position: absolute; bottom: 54px; z-index: 24; padding: 6px; gap: 4px; border-radius: 8px; background: rgba(243,244,246,.98); border: 1px solid #D3D6DB; box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    font-family: "Segoe UI", system-ui, sans-serif; opacity: 0; transform: translateY(8px); transition: opacity .16s ease, transform .16s ease; }
+  body.browser .thumbs.show { display: flex; }
+  .thumbs.in { opacity: 1; transform: none; }
+  .thumbs .card2 { width: 204px; padding: 6px 8px 9px; border-radius: 6px; }
+  .thumbs .card2.hov { background: #E2E5EA; }
+  .thumbs .card2 .h { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #1F1F1F; margin-bottom: 7px; white-space: nowrap; overflow: hidden; }
+  .thumbs .card2 .h span { overflow: hidden; text-overflow: ellipsis; }
+  .thumbs .card2 img { display: block; width: 188px; height: 100px; object-fit: cover; object-position: top; border-radius: 3px; background: #fff; }
 </style>
 </head>
 <body>
@@ -119,12 +190,34 @@
 <div class="grain"></div>
 
 <div class="win" id="win">
+  <div class="chrome">
+    <div class="tabs">
+      <div class="tab"><span class="fav" id="fav"></span><span class="ttl" id="tabTitle">FreshNest</span>
+        <span class="x"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.3"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span></div>
+      <span class="newtab"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4"><path d="M7 1.5v11M1.5 7h11"/></svg></span>
+      <div class="ctl">
+        <span><svg width="11" height="11" viewBox="0 0 11 11" stroke="currentColor" stroke-width="1"><path d="M0 5.5h11"/></svg></span>
+        <span><svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1"><rect x=".5" y=".5" width="10" height="10" rx="1"/></svg></span>
+        <span><svg width="11" height="11" viewBox="0 0 11 11" stroke="currentColor" stroke-width="1"><path d="M.5.5l10 10M10.5.5l-10 10"/></svg></span>
+      </div>
+    </div>
+    <div class="tool">
+      <span class="ib"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      <span class="ib off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>
+      <div class="omni"><span class="info"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/></svg></span><span><span class="host">freshnest-bd.vercel.app</span><span class="path" id="path2"></span></span>
+        <span class="star"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></span></div>
+      <span class="avatar" id="avatar">R</span>
+      <span class="ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></span>
+    </div>
+  </div>
   <div class="bar">
     <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
     <div class="url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#157347" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="host">freshnest-bd.vercel.app</span><span class="path" id="path">/</span></div>
     <div class="who" id="who" style="opacity:0"><i id="whoDot">K</i><span id="whoName"></span></div>
   </div>
   <div class="screen"><div class="notch"></div>
+    <div class="devbar"><span>Dimensions: <b>iPhone 12 Pro</b> ▾</span><span>390 × 844</span><span class="sep"></span><span>86% ▾</span><span class="sep"></span><span>No throttling ▾</span></div>
     <div class="status"><b>9:41</b><span>
       <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0E2218"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#0E2218"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#0E2218"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#0E2218"/></svg>
       <svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#0E2218" opacity=".5"/><rect x="2" y="2" width="14" height="8" rx="1.6" fill="#0E2218"/><rect x="21.5" y="4" width="1.8" height="4" rx=".9" fill="#0E2218" opacity=".5"/></svg>
@@ -133,6 +226,29 @@
 </div>
 <div class="spotclip"><div class="spot" id="spot"></div></div>
 
+<div class="taskbar" id="taskbar">
+  <div class="apps">
+    <span class="tb"><span class="start"><i></i><i></i><i></i><i></i></span></span>
+    <span class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</span>
+    <span class="tb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.6"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v10" opacity=".6"/></svg></span>
+    <span class="tb"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2.5 6.5a2 2 0 0 1 2-2h5l2 2h8a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#FFB900"/><path d="M2.5 9.5h19v8.5a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z" fill="#FFD75E"/></svg><span class="run"></span></span>
+    <span class="tb on" id="chromeBtn"><span class="cico"></span><span class="run"></span></span>
+    <span class="tb"><span class="term">&gt;_</span><span class="run"></span></span>
+  </div>
+  <div class="tray">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>
+    <span style="line-height:1.25;text-align:center">ENG<br>US</span>
+    <span class="ic">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="#1F1F1F"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11" stroke-linecap="round"/></svg>
+      <svg width="20" height="16" viewBox="0 0 28 16" fill="none" stroke="#1F1F1F" stroke-width="1.6"><rect x="1" y="2" width="22" height="12" rx="2.5"/><rect x="3.5" y="4.5" width="14" height="7" rx="1" fill="#1F1F1F" stroke="none"/><path d="M25 6v4" stroke-linecap="round"/></svg>
+    </span>
+    <span class="clock"><span id="clkT">1:05 PM</span><br><span id="clkD">16-12-2026</span></span>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+  </div>
+</div>
+<div class="thumbs" id="thumbs"></div>
+
 <div class="cap">
   <div class="txt" id="txt"><div class="k" id="kicker">FreshNest</div><div class="t" id="line"></div></div>
   <div class="brand"><span class="mk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8.5 8.6 5.5 3.5 5.5 3.5 10.5 7 13 12 13zM12 10.5c0-4 3-7 8.5-7 0 4.8-3.3 7-8.5 7z"/></svg></span><span>Fresh<em>Nest</em></span></div>
@@ -140,7 +256,7 @@
 
 <div class="card" id="card"><div class="in" id="cardIn"></div></div>
 
-<div class="cursor" id="cursor"><svg width="26" height="34" viewBox="0 0 26 34"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#0E2218" stroke-width="2" stroke-linejoin="round"/></svg><div class="touch"></div></div>
+<div class="cursor" id="cursor"><svg class="arrow" width="19" height="28" viewBox="0 0 19 28"><path d="M1.5 1.5 L1.5 22.5 L6.6 17.6 L10 25.6 L13.3 24.2 L9.9 16.3 L16.8 16.3 Z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="old" width="26" height="34" viewBox="0 0 26 34"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#fff" stroke="#0E2218" stroke-width="2" stroke-linejoin="round"/></svg><div class="touch"></div></div>
 </div>
 
 <script>
@@ -150,7 +266,15 @@
 
   // keep the address bar in step with the page inside the frame
   setInterval(() => {
-    try { const l = app.contentWindow.location; if (l.href !== "about:blank") $("path").textContent = l.pathname + (l.search.length < 60 ? l.search : ""); } catch (e) { /* not loaded yet */ }
+    try {
+      const l = app.contentWindow.location;
+      if (l.href !== "about:blank") {
+        const p = l.pathname + (l.search.length < 60 ? l.search : "");
+        $("path").textContent = p;
+        $("path2").textContent = p === "/" ? "" : p;
+        $("tabTitle").textContent = app.contentDocument.title || "FreshNest";
+      }
+    } catch (e) { /* not loaded yet */ }
   }, 150);
 
   /** keep a caption on two lines: shrink the text a little when it is long */
@@ -171,7 +295,30 @@
     who(name, color, letter) {
       if (!name) { $("who").style.opacity = 0; return; }
       $("whoName").textContent = name; $("whoDot").textContent = letter; $("whoDot").style.background = color; $("who").style.opacity = 1;
+      $("avatar").textContent = letter; $("avatar").style.background = color;
     },
+    /** browser mode: the frame is a maximised Chrome window (defense video) */
+    browser(on) {
+      document.body.classList.toggle("browser", on); $("fav").innerHTML = LEAF;
+      const tick = () => { const n = new Date(); $("clkT").textContent = n.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); $("clkD").textContent = n.toLocaleDateString("en-US"); };
+      tick(); setInterval(tick, 5000);
+    },
+    /** centre of the Chrome button in the taskbar (stage design coordinates) */
+    chromeBtn() { const r = $("chromeBtn").getBoundingClientRect(); return { x: (r.left + r.width / 2) / 1.2, y: (r.top + r.height / 2) / 1.2 }; },
+    /** the window previews above the Chrome button; returns the centre of each preview */
+    thumbs(cards) {
+      const t = $("thumbs");
+      t.innerHTML = cards.map((c) => `<div class="card2"><div class="h"><span class="cico sm"></span><span>${c.title}</span></div><img src="${c.img || ""}"></div>`).join("");
+      t.classList.add("show"); t.classList.remove("in");
+      const b = $("chromeBtn").getBoundingClientRect(), w = t.offsetWidth;
+      t.style.left = Math.max(8, Math.min(1592 - w, (b.left + b.width / 2) / 1.2 - w / 2)) + "px";
+      requestAnimationFrame(() => t.classList.add("in"));
+      return [...t.children].map((el) => { const r = el.getBoundingClientRect(); return { x: (r.left + r.width / 2) / 1.2, y: (r.top + r.height / 2) / 1.2 }; });
+    },
+    thumbHover(i) { [...$("thumbs").children].forEach((el, k) => el.classList.toggle("hov", k === i)); },
+    thumbsHide() { $("thumbs").classList.remove("show", "in"); },
+    /** hide the pointer at once (for window snapshots) */
+    cursorVis(v) { $("cursor").style.visibility = v ? "" : "hidden"; },
     card(html) { $("cardIn").innerHTML = html; $("card").classList.add("on"); },
     uncard() { $("card").classList.remove("on"); },
     win(show) { $("win").classList.toggle("hide", !show); },
