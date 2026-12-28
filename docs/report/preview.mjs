@@ -16,7 +16,10 @@ import { columnShares, isLabel, isReference, parse, parseInline } from "./markdo
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, "report.json"), "utf8"));
-const OUTPUT = path.join(ROOT, "FreshNest-Report-Preview.pdf");
+const OUTPUT = process.env.REPORT_PREVIEW_OUT ?? path.join(ROOT, "FreshNest-Report-Preview.pdf");
+// For the final submission (final.mjs): titles of extra front pages that come before the declarations. Each is a
+// blank page with the footer (i, ii, ...) and a line in the contents; final.mjs draws the real page onto it.
+const EXTRA_FRONT = process.env.REPORT_EXTRA_FRONT ? JSON.parse(process.env.REPORT_EXTRA_FRONT) : [];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -105,7 +108,7 @@ function cover() {
 }
 
 function declarationPages() {
-  return declarations(meta).map((d, k) =>
+  return EXTRA_FRONT.map(() => '<div class="pb" style="height:1px"></div>').join("") + declarations(meta).map((d, k) =>
     `<h1${k === 0 ? ' class="first"' : ""}>${html(d.title)}</h1><p>${html(d.text)}</p>`
     + `<p class="sig">${SIGNATURE_LINE}</p><p class="plain">${html(d.signature)}</p>`
     + d.fields.map((f, i) => `<p class="plain field"${i === 0 ? ' style="margin-top:15pt"' : ""}>${html(f)}</p>`).join("")).join("");
@@ -153,6 +156,7 @@ function findPage(pages, target, from, exact = false) {
 function locate(list, pages) {
   let from = 0;
   for (const e of list) {
+    if (e.fixed != null) { e.page = from = e.fixed; continue; } // a blank extra front page: its place is known
     const p = findPage(pages, e.find ?? e.text, from, e.exact);
     if (p < 0) { console.warn("Contents: not found in the PDF:", e.text); e.page = null; continue; }
     e.page = p;
@@ -175,6 +179,7 @@ function contentsEntries(files) {
 
 // The front pages listed in the contents, as the batchmate's report does.
 const frontEntries = () => [
+  ...EXTRA_FRONT.map((text, k) => ({ text, fixed: k })),
   ...declarations(meta).map((d) => ({ text: d.title, exact: true })),
   ...parse(read("chapters/00-front.md")).filter((b) => b.type === "heading").map((b) => ({ text: b.text, exact: true })),
   { text: "LIST OF FIGURES", exact: true },
